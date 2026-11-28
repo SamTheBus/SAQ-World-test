@@ -116047,30 +116047,58 @@ function createForestStandsArtV2(env, prior) {
     for (const c of scratch2) c.width = c.height = 1;
     scratch2.length = 0;
   });
+  const building2 = /* @__PURE__ */ new Map();
+  function plateKeyOf(m, key4) {
+    const tiles9 = m.masses.get(key4), code2 = tiles9 && codeAt(m, tiles9[0][0], tiles9[0][1]);
+    if (!tiles9 || !PLATE[code2]) return null;
+    const world2 = tiles9.map(([x, y]) => [x + m.wox, y + m.woy]).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    return { code: code2, world: world2, id: m.seed + "|" + code2 + "|" + key4 + "|" + world2.join(";") };
+  }
+  function addPlate(id2, p) {
+    plates2.set(id2, p);
+    plateBytes += p.bytes;
+    stats3.platesBuilt++;
+    while (plateBytes > PLATE_BYTES && plates2.size > 1) {
+      const [k, old2] = plates2.entries().next().value;
+      plates2.delete(k);
+      plateBytes -= old2.bytes;
+      for (const [list, uk] of old2.users) if (list.get(uk)?.[0]?.img === old2.slices[0]?.img) list.delete(uk);
+      old2.users.length = 0;
+    }
+  }
+  function* plateWork(m, key4) {
+    let local8 = m.plates.get(key4);
+    if (local8 !== void 0) return local8;
+    const k = plateKeyOf(m, key4);
+    if (k && !plates2.has(k.id)) {
+      let job = building2.get(k.id);
+      if (!job) {
+        job = buildPlate(k.code, k.world, m.seed);
+        building2.set(k.id, job);
+      }
+      for (; ; ) {
+        if (plates2.has(k.id)) break;
+        const r = job.next();
+        if (r.done) {
+          building2.delete(k.id);
+          addPlate(k.id, r.value);
+          break;
+        }
+        yield;
+      }
+    }
+    return plateFor(m, key4);
+  }
   function plateFor(m, key4) {
     let local8 = m.plates.get(key4);
     if (local8 !== void 0) return local8;
     local8 = null;
-    const tiles9 = m.masses.get(key4), code2 = tiles9 && codeAt(m, tiles9[0][0], tiles9[0][1]);
-    if (tiles9 && PLATE[code2]) {
-      const world2 = tiles9.map(([x, y]) => [x + m.wox, y + m.woy]).sort((a, b) => a[1] - b[1] || a[0] - b[0]), id2 = m.seed + "|" + code2 + "|" + key4 + "|" + world2.join(";");
-      let p = plates2.get(id2);
-      if (p) {
-        plates2.delete(id2);
-        plates2.set(id2, p);
-      } else {
-        p = buildPlate(code2, world2, m.seed);
-        plates2.set(id2, p);
-        plateBytes += p.bytes;
-        stats3.platesBuilt++;
-        while (plateBytes > PLATE_BYTES && plates2.size > 1) {
-          const [k, old2] = plates2.entries().next().value;
-          plates2.delete(k);
-          plateBytes -= old2.bytes;
-          for (const [list, uk] of old2.users) if (list.get(uk)?.[0]?.img === old2.slices[0]?.img) list.delete(uk);
-          old2.users.length = 0;
-        }
-      }
+    const k = plateKeyOf(m, key4);
+    if (k) {
+      const p = plates2.get(k.id);
+      if (!p) return void 0;
+      plates2.delete(k.id);
+      plates2.set(k.id, p);
       if (!p.users.some(([list, uk]) => list === m.plates && uk === key4)) p.users.push([m.plates, key4]);
       const dx = m.wox * T108, dy = m.woy * T108;
       local8 = p.slices.map((sl) => ({
@@ -116088,7 +116116,7 @@ function createForestStandsArtV2(env, prior) {
     m.plates.set(key4, local8);
     return local8;
   }
-  function buildPlate(code2, tiles9, seed2) {
+  function* buildPlate(code2, tiles9, seed2) {
     const P29 = PLATE[code2], h = P29.h, set = new Set(tiles9.map(([x, y]) => x + "," + y)), rock4 = (x, y) => set.has(x + "," + y), ts = tiles9.map(([x, y]) => ({ x, y, s: standsTileHash(seed2, x, y) }));
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const t of ts) {
@@ -116138,6 +116166,7 @@ function createForestStandsArtV2(env, prior) {
       bg.fillStyle = o < 3 ? tone85(P29.bands[0], -0.25) : P29.bands[band19 % P29.bands.length];
       bg.fill(up2(o));
     }
+    yield;
     {
       const g = bg;
       g.save();
@@ -116200,6 +116229,7 @@ function createForestStandsArtV2(env, prior) {
       bg.fill(blob(rng26(n), (t.x + 0.5) * T108, (t.y + 0.5) * T108 - h, 10 + n % 8, 0.3, 14));
     }
     bg.restore();
+    yield;
     const [out5, og] = mk();
     raw(og, () => {
       for (let i = 0; i < 12; i++) {
@@ -116213,6 +116243,7 @@ function createForestStandsArtV2(env, prior) {
       og.drawImage(body6, 0, 0);
     });
     giveScratch(body6);
+    yield;
     const rows = /* @__PURE__ */ new Map();
     for (const t of ts) {
       if (!rows.has(t.y)) rows.set(t.y, []);
@@ -116268,6 +116299,7 @@ function createForestStandsArtV2(env, prior) {
       }
       slices.push({ row: r, y: (r + 1) * T108, x0, x1, y0, y1, img: cr });
       bytes += cr.width * cr.height * 4;
+      yield;
     }
     giveScratch(out5);
     return { slices, bytes, users: [] };
@@ -116365,7 +116397,7 @@ function createForestStandsArtV2(env, prior) {
   function stampAt(c, s, gx, gy, k = 1) {
     if (s) c.drawImage(s.image, gx - s.ax * k, gy - s.ay * k, s.w * k, s.h * k);
   }
-  function* standsRaster(c, space, bounds3, _layout, ids4) {
+  function* standsRaster(c, space, bounds3, _layout, ids4, build2 = true) {
     const m = modelFor(space);
     if (!m) return false;
     const r = { x0: bounds3.x, y0: bounds3.y, x1: bounds3.x + bounds3.width, y1: bounds3.y + bounds3.height }, blocks2 = blocksAround(m, r, T108 * 3), list = [], flats = [], seen5 = /* @__PURE__ */ new Set();
@@ -116376,7 +116408,8 @@ function createForestStandsArtV2(env, prior) {
         if (seen5.has(key4)) continue;
         seen5.add(key4);
         yield;
-        for (const sl of plateFor(m, key4) ?? []) if (overlaps(sl, r)) list.push(sl);
+        const sls = build2 ? yield* plateWork(m, key4) : plateFor(m, key4);
+        for (const sl of sls ?? []) if (overlaps(sl, r)) list.push(sl);
       }
     }
     list.sort((a, b) => a.gy - b.gy || a.gx - b.gx || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -116401,7 +116434,7 @@ function createForestStandsArtV2(env, prior) {
     return true;
   }
   function standsFallback(c, space, bounds3, ids4) {
-    const work = standsRaster(c, space, bounds3, null, ids4);
+    const work = standsRaster(c, space, bounds3, null, ids4, false);
     let next;
     do {
       next = work.next();
@@ -116457,13 +116490,16 @@ function createForestStandsArtV2(env, prior) {
     let f = fronts.get(tr);
     if (f) return f;
     f = [];
+    let whole = true;
     for (const B9 of blocksAround(m, tr, T108 * 2)) {
       for (const it of B9.items) if (it.gy > tr.gy && touchesTree(tr, it)) f.push(it);
-      for (const key4 of B9.masses)
-        for (const sl of plateFor(m, key4) ?? [])
-          if (sl.gy > tr.gy && !f.includes(sl) && touchesTree(tr, sl)) f.push(sl);
+      for (const key4 of B9.masses) {
+        const sls = plateFor(m, key4);
+        if (sls === void 0) whole = false;
+        for (const sl of sls ?? []) if (sl.gy > tr.gy && !f.includes(sl) && touchesTree(tr, sl)) f.push(sl);
+      }
     }
-    fronts.set(tr, f);
+    if (whole) fronts.set(tr, f);
     return f;
   }
   const bubble = (tr, a) => {
@@ -297365,7 +297401,7 @@ function createSilhouetteShadowsV1(doc, limits = SILHOUETTE_LIMITS) {
     const f = Math.min(1, limits.silhouetteMaxSide / Math.max(image.width, image.height)), c = doc.createElement("canvas");
     c.width = Math.max(1, Math.round(image.width * f));
     c.height = Math.max(1, Math.round(image.height * f));
-    const g = c.getContext("2d");
+    const g = c.getContext("2d", { willReadFrequently: true });
     g.drawImage(image, 0, 0, c.width, c.height);
     g.globalCompositeOperation = "source-in";
     g.fillStyle = SHADOW4;
@@ -297443,7 +297479,23 @@ function createSilhouetteShadowsV1(doc, limits = SILHOUETTE_LIMITS) {
     a.rendered = frameNo;
     stats3.actorRenders++;
     if (caster.kind && !feet.has(caster.kind)) {
-      const row2 = opaqueBottom(g, a.canvas.width, a.canvas.height, 0.3, 0.7), lift = Math.max(limits.maximumFootLift, (caster.radius ?? 10) * 1.6);
+      const mc = doc.createElement("canvas");
+      mc.width = a.canvas.width;
+      mc.height = a.canvas.height;
+      const mg = mc.getContext("2d", { willReadFrequently: true });
+      let row2 = null;
+      try {
+        if (mg) {
+          mg.setTransform(q2, 0, 0, q2, (a.w / 2 - caster.anchorX) * q2, (a.above - caster.anchorY) * q2);
+          caster.render(mg);
+          mg.setTransform(1, 0, 0, 1, 0, 0);
+          row2 = opaqueBottom(mg, mc.width, mc.height, 0.3, 0.7);
+        }
+      } catch {
+        row2 = null;
+      }
+      mc.width = mc.height = 0;
+      const lift = Math.max(limits.maximumFootLift, (caster.radius ?? 10) * 1.6);
       const offset2 = row2 === null ? 0 : row2 / q2 - a.above;
       feet.set(caster.kind, offset2 >= -lift && offset2 <= 12 ? offset2 : 0);
     }
