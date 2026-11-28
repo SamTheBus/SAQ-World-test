@@ -10841,18 +10841,18 @@ function worldGearRarityV4(encounter, hero, role, siteReward, draw2, qualityHund
   }
   requireContract(false, "Loot v4 weights failed");
 }
-var isSourceLootV4 = (hash17) => hash17 === WORLD_LOOT_V3_HASH || hash17 === WORLD_LOOT_V4_HASH;
-function lootGearPerMilleFor(hash17, role, siteReward = null, occurrenceHundredths = 100) {
-  requireContract(isSourceLootV4(hash17), "Loot table");
-  return (hash17 === WORLD_LOOT_V4_HASH ? lootGearPerMilleV4 : lootGearPerMilleV3)(
+var isSourceLootV4 = (hash18) => hash18 === WORLD_LOOT_V3_HASH || hash18 === WORLD_LOOT_V4_HASH;
+function lootGearPerMilleFor(hash18, role, siteReward = null, occurrenceHundredths = 100) {
+  requireContract(isSourceLootV4(hash18), "Loot table");
+  return (hash18 === WORLD_LOOT_V4_HASH ? lootGearPerMilleV4 : lootGearPerMilleV3)(
     role,
     siteReward,
     occurrenceHundredths
   );
 }
-function worldGearRarityFor(hash17, encounter, hero, role, siteReward, draw2, qualityHundredths = 0) {
-  requireContract(isSourceLootV4(hash17), "Loot table");
-  return (hash17 === WORLD_LOOT_V4_HASH ? worldGearRarityV4 : worldGearRarityV3)(
+function worldGearRarityFor(hash18, encounter, hero, role, siteReward, draw2, qualityHundredths = 0) {
+  requireContract(isSourceLootV4(hash18), "Loot table");
+  return (hash18 === WORLD_LOOT_V4_HASH ? worldGearRarityV4 : worldGearRarityV3)(
     encounter,
     hero,
     role,
@@ -19800,10 +19800,10 @@ function rollContentReward(state, player, { sourceEntityId, rank, kind: kind2, o
       "Unknown economic reward classification"
     );
   if (modifiers) validateRewardModifiers(modifiers);
-  const occurrence = (hash17, chance, key6) => {
-    if (!modifiers || modifiers.occurrenceHundredths === 100) return hash17 % 100 < chance;
+  const occurrence = (hash18, chance, key6) => {
+    if (!modifiers || modifiers.occurrenceHundredths === 100) return hash18 % 100 < chance;
     const threshold = chance * modifiers.occurrenceHundredths, whole = Math.floor(threshold / 100);
-    return hash17 % 100 < whole || hash17 % 100 === whole && hashReward(key6 + "/d8-occurrence-fraction") % 100 < threshold % 100;
+    return hash18 % 100 < whole || hash18 % 100 === whole && hashReward(key6 + "/d8-occurrence-fraction") % 100 < threshold % 100;
   };
   const gold = (n) => !modifiers || modifiers.goldHundredths === 100 ? n : multiplyAmount(
     rewardAmount(n),
@@ -21270,9 +21270,9 @@ function townLakeWaterV1(t) {
   if (!t?.lake?.water) return null;
   let m = lakeMasks.get(t);
   if (!m) {
-    const [W5, H5] = t.core;
-    m = new Uint8Array(W5 * H5);
-    for (let y = 0; y < H5; y++) for (let x = 0; x < W5; x++) if (t.lake.water[y]?.[x] === "1") m[y * W5 + x] = 1;
+    const [W5, H6] = t.core;
+    m = new Uint8Array(W5 * H6);
+    for (let y = 0; y < H6; y++) for (let x = 0; x < W5; x++) if (t.lake.water[y]?.[x] === "1") m[y * W5 + x] = 1;
     lakeMasks.set(t, m);
   }
   return m;
@@ -21303,7 +21303,7 @@ var segDist = (pts, x, y, closed = false) => {
   return best;
 };
 var townConnectorsV1 = (t) => t.connectors ?? (t.connector ? [t.connector] : []);
-function streetEnds(streets, W5, H5) {
+function streetEnds(streets, W5, H6) {
   const out = [];
   for (const [pts, w] of streets) {
     if (pts.length < 2) continue;
@@ -21313,7 +21313,7 @@ function streetEnds(streets, W5, H5) {
       while (k >= 0 && k < pts.length && hyp3(pts[k][0] - e[0], pts[k][1] - e[1]) < 0.01) k += end ? -1 : 1;
       if (k < 0 || k >= pts.length) continue;
       const p = pts[k], l = hyp3(e[0] - p[0], e[1] - p[1]), ux = (e[0] - p[0]) / l, uy = (e[1] - p[1]) / l;
-      const tx = ux > 1e-6 ? (W5 - e[0]) / ux : ux < -1e-6 ? -e[0] / ux : Infinity, ty = uy > 1e-6 ? (H5 - e[1]) / uy : uy < -1e-6 ? -e[1] / uy : Infinity, edge = Math.max(0, Math.min(tx, ty));
+      const tx = ux > 1e-6 ? (W5 - e[0]) / ux : ux < -1e-6 ? -e[0] / ux : Infinity, ty = uy > 1e-6 ? (H6 - e[1]) / uy : uy < -1e-6 ? -e[1] / uy : Infinity, edge = Math.max(0, Math.min(tx, ty));
       if (edge <= 3.5) out.push({ e, ux, uy, w, edge });
     }
   }
@@ -21492,8 +21492,8 @@ function townLanesV1(t) {
   let L3 = laneCache.get(t);
   if (L3) return L3;
   L3 = [];
-  const [W5, H5] = t.core, cns = townConnectorsV1(t);
-  for (const { e, ux, uy, w, edge } of streetEnds(t.streets, W5, H5)) {
+  const [W5, H6] = t.core, cns = townConnectorsV1(t);
+  for (const { e, ux, uy, w, edge } of streetEnds(t.streets, W5, H6)) {
     if (cns.some((c) => segDist(c.pts, e[0], e[1]) < w / 2 + 2)) continue;
     const run = edge + LANE;
     L3.push({
@@ -21518,10 +21518,10 @@ var gridCache = /* @__PURE__ */ new WeakMap();
 function townGridV1(t) {
   let G2 = gridCache.get(t);
   if (G2) return G2;
-  const [W5, H5] = t.core;
-  G2 = new Uint8Array(W5 * H5);
+  const [W5, H6] = t.core;
+  G2 = new Uint8Array(W5 * H6);
   const set2 = (x, y, v) => {
-    if (x >= 0 && y >= 0 && x < W5 && y < H5) G2[y * W5 + x] = v;
+    if (x >= 0 && y >= 0 && x < W5 && y < H6) G2[y * W5 + x] = v;
   }, rectDo = (r, v) => {
     for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) set2(x, y, v);
   };
@@ -21529,7 +21529,7 @@ function townGridV1(t) {
     const n = pts.length;
     for (let i = closed ? 0 : 1; i < n; i++) {
       const a = pts[i ? i - 1 : n - 1], b = pts[i];
-      for (let y = Math.max(0, Math.floor(Math.min(a[1], b[1]) - half - 1)); y <= Math.min(H5 - 1, Math.ceil(Math.max(a[1], b[1]) + half + 1)); y++)
+      for (let y = Math.max(0, Math.floor(Math.min(a[1], b[1]) - half - 1)); y <= Math.min(H6 - 1, Math.ceil(Math.max(a[1], b[1]) + half + 1)); y++)
         for (let x = Math.max(0, Math.floor(Math.min(a[0], b[0]) - half - 1)); x <= Math.min(W5 - 1, Math.ceil(Math.max(a[0], b[0]) + half + 1)); x++)
           if (segDist([a, b], x + 0.5, y + 0.5) <= half) G2[y * W5 + x] = v;
     }
@@ -21562,7 +21562,7 @@ function townGridV1(t) {
   }
   const lw = townLakeWaterV1(t);
   if (lw) {
-    for (let i = 0; i < W5 * H5; i++) if (lw[i] && !G2[i]) G2[i] = 4;
+    for (let i = 0; i < W5 * H6; i++) if (lw[i] && !G2[i]) G2[i] = 4;
   }
   for (const f3 of t.features) if (f3.type === "pier") rectDo(f3, 2);
   for (const R2 of townLakePiecesV1(t)) rectDo(R2, 2);
@@ -21593,17 +21593,17 @@ function townStreetPlanV1(t) {
   out = [];
   planCache.set(t, out);
   if (!townNewArtV1(t)) return out;
-  const [W5, H5] = t.core, grid = townGridV1(t), occ = Uint8Array.from(grid), r = frng(fhash(W5, H5, 301)), village = t.size === "village" || t.size === "hamlet";
+  const [W5, H6] = t.core, grid = townGridV1(t), occ = Uint8Array.from(grid), r = frng(fhash(W5, H6, 301)), village = t.size === "village" || t.size === "hamlet";
   const fit = (x, y, w, h) => {
     for (let yy = y; yy < y + h; yy++)
       for (let xx = x; xx < x + w; xx++) {
-        if (xx < 0 || yy < 0 || xx >= W5 || yy >= H5 || occ[yy * W5 + xx]) return false;
+        if (xx < 0 || yy < 0 || xx >= W5 || yy >= H6 || occ[yy * W5 + xx]) return false;
       }
     return true;
   };
   const take = (x, y, w, h) => {
     for (let yy = y - 1; yy <= y + h; yy++)
-      for (let xx = x - 1; xx <= x + w; xx++) if (xx >= 0 && yy >= 0 && xx < W5 && yy < H5) occ[yy * W5 + xx] = 9;
+      for (let xx = x - 1; xx <= x + w; xx++) if (xx >= 0 && yy >= 0 && xx < W5 && yy < H6) occ[yy * W5 + xx] = 9;
   };
   const far = (x, y, d) => out.every((o) => hyp3(o.x - x, o.y - y) >= d);
   const put2 = (kind2, x, y, w, h, d = 3) => {
@@ -21672,11 +21672,11 @@ function townStreetPlanV1(t) {
 }
 var townGardenSideV1 = (b) => b.doorSide === "north" ? "north" : "south";
 function townGardenDepthV1(t, b) {
-  const [W5, H5] = t.core, g = townGridV1(t), south = townGardenSideV1(b) === "south";
+  const [W5, H6] = t.core, g = townGridV1(t), south = townGardenSideV1(b) === "south";
   let d = 0;
   for (let k = 0; k < 3; k++) {
     const y = south ? b.y + b.h + k : b.y - 1 - k;
-    if (y < 0 || y >= H5) break;
+    if (y < 0 || y >= H6) break;
     let ok = true;
     for (let x = b.x; x < b.x + b.w; x++) {
       const v = g[y * W5 + x];
@@ -22013,7 +22013,7 @@ var propCache = /* @__PURE__ */ new WeakMap();
 function townPropsV1(t) {
   let p = propCache.get(t);
   if (p) return p;
-  const tp = townTemplateV1(t), [W5, H5] = t.core;
+  const tp = townTemplateV1(t), [W5, H6] = t.core;
   p = [];
   if (townNewArtV1(t)) {
     propCache.set(t, p);
@@ -22021,7 +22021,7 @@ function townPropsV1(t) {
   }
   for (const b of tp.buildings.filter((b2) => b2.kind === "service")) {
     const x = b.x - 1, y = b.y + b.h - 1;
-    if (x < 1 || y < 1 || x >= W5 - 1 || y >= H5 - 1 || tp.buildings.some((q) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h) || tp.buildings.some((q) => hyp3(q.porch.x + 1 - x, q.porch.y + 1 - y) < 3))
+    if (x < 1 || y < 1 || x >= W5 - 1 || y >= H6 - 1 || tp.buildings.some((q) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h) || tp.buildings.some((q) => hyp3(q.porch.x + 1 - x, q.porch.y + 1 - y) < 3))
       continue;
     p.push({ id: b.id + ":barrel", x, y });
   }
@@ -22033,8 +22033,8 @@ var rasters = /* @__PURE__ */ new WeakMap();
 function townRasterV1(t) {
   let R2 = rasters.get(t);
   if (R2) return R2;
-  const [W5, H5] = t.core;
-  let x0 = 0, y0 = 0, x1 = W5, y1 = H5;
+  const [W5, H6] = t.core;
+  let x0 = 0, y0 = 0, x1 = W5, y1 = H6;
   const lanes = townLanesV1(t);
   for (const [pts, pw] of [...townConnectorsV1(t).map((c) => [c.pts, c.w]), ...lanes.map((l) => [l.pts, l.w])])
     for (const [x, y] of pts) {
@@ -22043,11 +22043,11 @@ function townRasterV1(t) {
       x1 = Math.max(x1, Math.ceil(x + pw));
       y1 = Math.max(y1, Math.ceil(y + pw));
     }
-  const w = x1 - x0, h = y1 - y0, mat = new Uint8Array(w * h), col = new Uint8Array(w * h), deck = new Uint8Array(w * h), deckId = new Uint8Array(w * h), water = new Uint8Array(w * h), idx = (x, y) => (y - y0) * w + (x - x0), inCore = (x, y) => x >= 0 && y >= 0 && x < W5 && y < H5, ok = (x, y) => x >= x0 && y >= y0 && x < x1 && y < y1;
-  for (let y = 0; y < H5; y++) for (let x = 0; x < W5; x++) mat[idx(x, y)] = 1;
+  const w = x1 - x0, h = y1 - y0, mat = new Uint8Array(w * h), col = new Uint8Array(w * h), deck = new Uint8Array(w * h), deckId = new Uint8Array(w * h), water = new Uint8Array(w * h), idx = (x, y) => (y - y0) * w + (x - x0), inCore = (x, y) => x >= 0 && y >= 0 && x < W5 && y < H6, ok = (x, y) => x >= x0 && y >= y0 && x < x1 && y < y1;
+  for (let y = 0; y < H6; y++) for (let x = 0; x < W5; x++) mat[idx(x, y)] = 1;
   const lakeW = new Uint8Array(w * h), lw = townLakeWaterV1(t);
   if (lw) {
-    for (let y = 0; y < H5; y++)
+    for (let y = 0; y < H6; y++)
       for (let x = 0; x < W5; x++)
         if (lw[y * W5 + x]) {
           const i = idx(x, y);
@@ -22324,15 +22324,15 @@ var startCache = /* @__PURE__ */ new WeakMap();
 function townStartV1(t) {
   let s = startCache.get(t);
   if (s) return s;
-  const R2 = townRasterV1(t), reach = townReachV1(t), o = t.origin, [W5, H5] = t.core;
+  const R2 = townRasterV1(t), reach = townReachV1(t), o = t.origin, [W5, H6] = t.core;
   const open = (x, y) => {
     const X = x - R2.x0, Y = y - R2.y0;
-    return x >= 0 && y >= 0 && x < W5 && y < H5 && X >= 0 && Y >= 0 && X < R2.w && Y < R2.h && reach[Y * R2.w + X] === 1;
+    return x >= 0 && y >= 0 && x < W5 && y < H6 && X >= 0 && Y >= 0 && X < R2.w && Y < R2.h && reach[Y * R2.w + X] === 1;
   };
   const board = townStreetPlanV1(t).find((p) => p.kind === "notice"), cf = t.features.find((f3) => f3.type === "green" || f3.type === "plaza");
   const aim = board ? [board.tile.x + 1, board.tile.y + 2] : cf?.type === "green" ? [cf.x, cf.y + cf.ry + 1] : cf ? [cf.x + cf.w / 2, cf.y + cf.h / 2] : t.entry;
   let best = null, bd = 1e9;
-  for (let y = 0; y < H5 - 1; y++)
+  for (let y = 0; y < H6 - 1; y++)
     for (let x = 0; x < W5 - 1; x++) {
       if (!(open(x, y) && open(x + 1, y) && open(x, y + 1) && open(x + 1, y + 1))) continue;
       const d = hyp3(x + 1 - aim[0], y + 1 - aim[1]);
@@ -22373,8 +22373,8 @@ function createGeneratedTownTiles(terrain2, towns) {
   }));
   return (x, y, b0) => {
     for (const { t, b: B2, R: R2, code, keepers } of list2) {
-      const o = t.origin, [W5, H5] = t.core, inB = x >= B2.x && y >= B2.y && x < B2.x + B2.w && y < B2.y + B2.h, i = inB ? (y - B2.y) * R2.w + (x - B2.x) : -1, m = inB ? R2.mat[i] : 0;
-      const mine = m || x >= o.x && y >= o.y && x < o.x + W5 && y < o.y + H5, b = mine && code && b0.biome && b0.biome !== code && b0.walkable ? { ...b0, biome: code } : b0;
+      const o = t.origin, [W5, H6] = t.core, inB = x >= B2.x && y >= B2.y && x < B2.x + B2.w && y < B2.y + B2.h, i = inB ? (y - B2.y) * R2.w + (x - B2.x) : -1, m = inB ? R2.mat[i] : 0;
+      const mine = m || x >= o.x && y >= o.y && x < o.x + W5 && y < o.y + H6, b = mine && code && b0.biome && b0.biome !== code && b0.walkable ? { ...b0, biome: code } : b0;
       if (!m) {
         if (b !== b0) return b;
         continue;
@@ -22547,8 +22547,8 @@ function townStationInsideV1(t, s) {
 function generatedTownChunkBlockers(towns, cx, cy) {
   const x = cx * 32, y = cy * 26, out = [];
   for (const t of towns) {
-    const o = t.origin, [W5, H5] = t.core;
-    if (x + 32 <= o.x || x >= o.x + W5 || y + 26 <= o.y || y >= o.y + H5) continue;
+    const o = t.origin, [W5, H6] = t.core;
+    if (x + 32 <= o.x || x >= o.x + W5 || y + 26 <= o.y || y >= o.y + H6) continue;
     const clip2 = (bx, by, bw, bh) => ({
       x: Math.max(x, bx) - x,
       y: Math.max(y, by) - y,
@@ -22558,7 +22558,7 @@ function generatedTownChunkBlockers(towns, cx, cy) {
     out.push({
       id: t.id + ":clearing:" + cx + "," + cy,
       kind: "civilian-clearing",
-      ...clip2(o.x, o.y, W5, H5),
+      ...clip2(o.x, o.y, W5, H6),
       detail: ""
     });
     for (const b0 of townTemplateV1(t).buildings) {
@@ -24359,7 +24359,7 @@ var RING = [
   [0.7, -0.7],
   [-0.7, -0.7]
 ];
-function createUplandTerraces({ hash: hash17, ground, high, open, biomeAt }) {
+function createUplandTerraces({ hash: hash18, ground, high, open, biomeAt }) {
   const rdeep = (x, y) => {
     let miss = 0;
     for (const r of R_DEEP)
@@ -24374,8 +24374,8 @@ function createUplandTerraces({ hash: hash17, ground, high, open, biomeAt }) {
   };
   const segs = /* @__PURE__ */ new Map();
   function groundMap(xa, ya, xb, yb) {
-    const gx0 = Math.ceil(xa / 3), gy0 = Math.ceil(ya / 3), W5 = Math.floor(xb / 3) - gx0 + 1, H5 = Math.floor(yb / 3) - gy0 + 1, P2 = new Int32Array((W5 + 1) * (H5 + 1));
-    for (let j = 0; j < H5; j++) {
+    const gx0 = Math.ceil(xa / 3), gy0 = Math.ceil(ya / 3), W5 = Math.floor(xb / 3) - gx0 + 1, H6 = Math.floor(yb / 3) - gy0 + 1, P2 = new Int32Array((W5 + 1) * (H6 + 1));
+    for (let j = 0; j < H6; j++) {
       let row2 = 0;
       for (let i = 0; i < W5; i++) {
         if (!ground((gx0 + i) * 3, (gy0 + j) * 3)) row2++;
@@ -24383,7 +24383,7 @@ function createUplandTerraces({ hash: hash17, ground, high, open, biomeAt }) {
       }
     }
     return (b) => {
-      const i0 = Math.max(0, Math.ceil((b.x0 - 3) / 3) - gx0), i1 = Math.min(W5 - 1, Math.floor((b.x1 + 3) / 3) - gx0), j0 = Math.max(0, Math.ceil((b.y0 - 3) / 3) - gy0), j1 = Math.min(H5 - 1, Math.floor((b.y1 + 3) / 3) - gy0);
+      const i0 = Math.max(0, Math.ceil((b.x0 - 3) / 3) - gx0), i1 = Math.min(W5 - 1, Math.floor((b.x1 + 3) / 3) - gx0), j0 = Math.max(0, Math.ceil((b.y0 - 3) / 3) - gy0), j1 = Math.min(H6 - 1, Math.floor((b.y1 + 3) / 3) - gy0);
       if (i1 < i0 || j1 < j0) return true;
       return P2[(j1 + 1) * (W5 + 1) + i1 + 1] - P2[j0 * (W5 + 1) + i1 + 1] - P2[(j1 + 1) * (W5 + 1) + i0] + P2[j0 * (W5 + 1) + i0] === 0;
     };
@@ -24393,7 +24393,7 @@ function createUplandTerraces({ hash: hash17, ground, high, open, biomeAt }) {
     if (segs.has(key5)) return segs.get(key5);
     const out = [];
     const near2 = j & 1 ? [...segment(k, j - 1), ...segment(k, j + 1)] : [];
-    const X0 = k * SEG, X1 = X0 + SEG - 1 - R_MX, Y0 = j * CELL, YA = Y0 - R_WANDER, YB = Y0 + CELL - 1 + R_WANDER, h0 = terraceTileHash(hash17 ^ 739982445, k, j);
+    const X0 = k * SEG, X1 = X0 + SEG - 1 - R_MX, Y0 = j * CELL, YA = Y0 - R_WANDER, YB = Y0 + CELL - 1 + R_WANDER, h0 = terraceTileHash(hash18 ^ 739982445, k, j);
     let cur = X0 + R_MX + h0 % 24, y = Y0 + 40 + (h0 >>> 8) % 31 - 15, minCx = -1e9, clear = null;
     const bad = [], holds = (b, p) => p.x >= b.x0 - 3 && p.x <= b.x1 + 3 && p.y >= b.y0 - 3 && p.y <= b.y1 + 3;
     const fits = (b) => {
@@ -24409,7 +24409,7 @@ function createUplandTerraces({ hash: hash17, ground, high, open, biomeAt }) {
       return true;
     };
     for (let i = 0; cur < X1 - 24 && i < 64; i++) {
-      const h = terraceTileHash(hash17 ^ 1779033703, k * 64 + i, j);
+      const h = terraceTileHash(hash18 ^ 1779033703, k * 64 + i, j);
       if (h % 100 < R_GAP) {
         cur += 30 + (h >>> 8) % 31;
         continue;
@@ -24918,7 +24918,7 @@ var RING2 = [
   [-0.7, -0.7]
 ];
 function createVolcanoes({
-  hash: hash17,
+  hash: hash18,
   ground,
   high,
   open,
@@ -24952,7 +24952,7 @@ function createVolcanoes({
     const key5 = cx + "," + cy;
     if (vcells.has(key5)) return vcells.get(key5);
     let out = null;
-    const h = terraceTileHash(hash17 ^ 31293, cx, cy), x = cx * VCELL + 48 + h % (VCELL - 96), y = cy * VCELL + 44 + (h >>> 8) % (VCELL - 88);
+    const h = terraceTileHash(hash18 ^ 31293, cx, cy), x = cx * VCELL + 48 + h % (VCELL - 96), y = cy * VCELL + 44 + (h >>> 8) % (VCELL - 88);
     if (ground(x, y) && high(x, y) >= VHIGH && h % 100 < VKEEP && deep(x, y))
       for (const n of peak(x, y) ? [4, 3] : [3]) {
         const d = { x, y, n, sh: mix3(h ^ 1540483477), dir: h >>> 20 & 1 ? 1 : -1, kind: "v" };
@@ -24979,7 +24979,7 @@ function createVolcanoes({
     const key5 = cx + "," + cy;
     if (mcells.has(key5)) return mcells.get(key5);
     let out = null;
-    const h = terraceTileHash(hash17 ^ 15889, cx, cy), x = cx * MCELL + 28 + h % (MCELL - 56), y = cy * MCELL + 22 + (h >>> 8) % (MCELL - 44);
+    const h = terraceTileHash(hash18 ^ 15889, cx, cy), x = cx * MCELL + 28 + h % (MCELL - 56), y = cy * MCELL + 22 + (h >>> 8) % (MCELL - 44);
     if (ground(x, y) && h % 100 < MKEEP)
       for (const n of (h >>> 16) % 3 ? [2, 1] : [1]) {
         const d = { x, y, n, sh: mix3(h ^ 461845907), dir: h >>> 20 & 1 ? 1 : -1, kind: "m" }, b = volcanoBox(d);
@@ -25039,7 +25039,7 @@ function createVolcanoes({
   }
   const N_JOG = 8 + CLIFF2 - 1;
   function sitePiece(site) {
-    const bx = site.box, h = terraceTileHash(hash17 ^ 20862, bx.x0, bx.y0), sh = mix3(h ^ 625341585), s = { ...site, ownSet: new Set(site.own), ok: site.own.join(";") };
+    const bx = site.box, h = terraceTileHash(hash18 ^ 20862, bx.x0, bx.y0), sh = mix3(h ^ 625341585), s = { ...site, ownSet: new Set(site.own), ok: site.own.join(";") };
     const chunks = (list2) => ({
       x0: Math.min(...list2.map((c) => c.x)) * 32,
       y0: Math.min(...list2.map((c) => c.y)) * 26,
@@ -25128,7 +25128,7 @@ function createVolcanoes({
     return null;
   }
   function townPiece(t) {
-    const x0 = t.origin.x, y0 = t.origin.y, x1 = x0 + t.core[0] - 1, mx = Math.round((x0 + x1) / 2), h = terraceTileHash(hash17 ^ 28841, x0, y0), sh = mix3(h ^ 1759714724), y1 = y0 + t.core[1] - 1, own3 = [];
+    const x0 = t.origin.x, y0 = t.origin.y, x1 = x0 + t.core[0] - 1, mx = Math.round((x0 + x1) / 2), h = terraceTileHash(hash18 ^ 28841, x0, y0), sh = mix3(h ^ 1759714724), y1 = y0 + t.core[1] - 1, own3 = [];
     for (let cy = Math.floor((y0 - 26) / 26); cy <= Math.floor((y1 + 26) / 26); cy++)
       for (let cx = Math.floor((x0 - 32) / 32); cx <= Math.floor((x1 + 32) / 32); cx++) own3.push(cx + "," + cy);
     const k = t.bounds ?? { x: x0, y: y0, w: t.core[0], h: t.core[1] }, s = {
@@ -27113,7 +27113,7 @@ var LOCAL_WATER_VERSION = "local-water-geometry-v3";
 function createLocalWaterGeometry(p, macro, shoreline, riverSegments) {
   const protectedChunks = shoreline.protectedChunks, cache6 = /* @__PURE__ */ new Map(), coastCache = /* @__PURE__ */ new Map();
   const seed = parseInt(p.seedDigest.slice(0, 8), 16) >>> 0;
-  const hash17 = (x, y, d) => {
+  const hash18 = (x, y, d) => {
     let n = seed ^ Math.imul(x + d, 73856093) ^ Math.imul(y - d, 19349663);
     n ^= n >>> 16;
     n = Math.imul(n, 2146121005);
@@ -27122,7 +27122,7 @@ function createLocalWaterGeometry(p, macro, shoreline, riverSegments) {
     return (n ^ n >>> 16) >>> 0;
   };
   function noise(x, y, size, d) {
-    const xx = x / size, yy = y / size, ix = Math.floor(xx), iy = Math.floor(yy), u = xx - ix, v = yy - iy, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (x2, y2) => hash17(x2, y2, d) / 4294967295;
+    const xx = x / size, yy = y / size, ix = Math.floor(xx), iy = Math.floor(yy), u = xx - ix, v = yy - iy, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (x2, y2) => hash18(x2, y2, d) / 4294967295;
     return (h(ix, iy) * (1 - a) + h(ix + 1, iy) * a) * (1 - b) + (h(ix, iy + 1) * (1 - a) + h(ix + 1, iy + 1) * a) * b;
   }
   const islandStyles = Object.freeze(
@@ -27132,7 +27132,7 @@ function createLocalWaterGeometry(p, macro, shoreline, riverSegments) {
       return Object.freeze({
         landmassId: l.id,
         domain: d % 1e5,
-        expression: l.classId === "minor-island" ? "asymmetric-lobed-small-island" : ["angular-headlands", "asymmetric-coves", "elongated-frontage", "soft-lobes"][hash17(0, 0, d) % 4]
+        expression: l.classId === "minor-island" ? "asymmetric-lobed-small-island" : ["angular-headlands", "asymmetric-coves", "elongated-frontage", "soft-lobes"][hash18(0, 0, d) % 4]
       });
     })
   );
@@ -27158,7 +27158,7 @@ function createLocalWaterGeometry(p, macro, shoreline, riverSegments) {
         }
         const basin = Object.freeze({
           id: "local-lake:" + c[0] + ":" + row2.y,
-          domain: hash17(c[0], row2.y, 701) % 1e5,
+          domain: hash18(c[0], row2.y, 701) % 1e5,
           minX: Math.min(...cells3.map((q) => q[0])) * 64,
           minY: Math.min(...cells3.map((q) => q[1])) * 52,
           maxX: (Math.max(...cells3.map((q) => q[0])) + 1) * 64,
@@ -27223,7 +27223,7 @@ function createLocalWaterGeometry(p, macro, shoreline, riverSegments) {
         }
       }
     if (p.landmasses[c[1]].classId === "minor-island") {
-      const b = p.landmasses[c[1]].bounds, w = (b.maxXExclusive - b.minX) * 64, h = (b.maxYExclusive - b.minY) * 52, cx = (b.minX + b.maxXExclusive) * 32, cy = (b.minY + b.maxYExclusive) * 26, angle = (hash17(2, 3, style.domain) / 4294967295 - 0.5) * 1.2, phase = hash17(5, 7, style.domain) / 4294967295 * Math.PI * 2, dx = px - cx, dy = py - cy, rx = w * (0.35 + 0.07 * noise(cx, cy, 73, style.domain + 61)), ry = h * (0.31 + 0.08 * noise(cx, cy, 83, style.domain + 71)), u = (dx * PM.cos(angle) + dy * PM.sin(angle)) / rx, v = (-dx * PM.sin(angle) + dy * PM.cos(angle)) / ry, theta = PM.atan2(v, u), shape = (1 - PM.hypot(u, v) + 0.16 * PM.sin(3 * theta + phase) + 0.08 * PM.sin(2 * theta - phase) + 0.05 * (noise(px, py, 29, style.domain + 89) - 0.5)) * Math.min(rx, ry);
+      const b = p.landmasses[c[1]].bounds, w = (b.maxXExclusive - b.minX) * 64, h = (b.maxYExclusive - b.minY) * 52, cx = (b.minX + b.maxXExclusive) * 32, cy = (b.minY + b.maxYExclusive) * 26, angle = (hash18(2, 3, style.domain) / 4294967295 - 0.5) * 1.2, phase = hash18(5, 7, style.domain) / 4294967295 * Math.PI * 2, dx = px - cx, dy = py - cy, rx = w * (0.35 + 0.07 * noise(cx, cy, 73, style.domain + 61)), ry = h * (0.31 + 0.08 * noise(cx, cy, 83, style.domain + 71)), u = (dx * PM.cos(angle) + dy * PM.sin(angle)) / rx, v = (-dx * PM.sin(angle) + dy * PM.cos(angle)) / ry, theta = PM.atan2(v, u), shape = (1 - PM.hypot(u, v) + 0.16 * PM.sin(3 * theta + phase) + 0.08 * PM.sin(2 * theta - phase) + 0.05 * (noise(px, py, 29, style.domain + 89) - 0.5)) * Math.min(rx, ry);
       margin = shape * t + distance4 * (1 - t);
     }
     return {
@@ -27348,7 +27348,7 @@ function createLocalWaterGeometry(p, macro, shoreline, riverSegments) {
               if (a < r && b < r)
                 margin = Math.min(margin, (r - PM.hypot(a - r, b - r)) * t + Math.min(a, b) * (1 - t));
             }
-          const basin = lakeByCell.get(key5), cx = (basin.minX + basin.maxX) / 2, cy = (basin.minY + basin.maxY) / 2, rx = (basin.maxX - basin.minX) * 0.47, ry = (basin.maxY - basin.minY) * 0.46, u = (x - cx) / rx, v = (y - cy) / ry, theta = PM.atan2(v, u), phase = hash17(7, 9, basin.domain) / 4294967295 * Math.PI * 2, shape = (1 - PM.hypot(u, v) + 0.1 * PM.sin(3 * theta + phase) + 0.06 * PM.sin(2 * theta - phase) + 0.05 * (noise(x, y, 47, basin.domain) - 0.5)) * Math.min(rx, ry);
+          const basin = lakeByCell.get(key5), cx = (basin.minX + basin.maxX) / 2, cy = (basin.minY + basin.maxY) / 2, rx = (basin.maxX - basin.minX) * 0.47, ry = (basin.maxY - basin.minY) * 0.46, u = (x - cx) / rx, v = (y - cy) / ry, theta = PM.atan2(v, u), phase = hash18(7, 9, basin.domain) / 4294967295 * Math.PI * 2, shape = (1 - PM.hypot(u, v) + 0.1 * PM.sin(3 * theta + phase) + 0.06 * PM.sin(2 * theta - phase) + 0.05 * (noise(x, y, 47, basin.domain) - 0.5)) * Math.min(rx, ry);
           margin = Math.min(margin, shape * t + margin * (1 - t));
           mask[ly * 64 + lx] = margin >= inset ? 1 : 0;
         }
@@ -27463,7 +27463,7 @@ function createLocalShoreline(p, macro) {
   add(p.extraProtected);
   add(p.originZone.runtimeChunks.map((c) => ({ x: c.chunkX, y: c.chunkY })));
   const seed = Number.parseInt(p.seedDigest.slice(0, 8), 16) >>> 0, cache6 = /* @__PURE__ */ new Map();
-  const hash17 = (x, y, domain) => {
+  const hash18 = (x, y, domain) => {
     let n = seed ^ Math.imul(x + domain, 73856093) ^ Math.imul(y - domain, 19349663);
     n ^= n >>> 16;
     n = Math.imul(n, 2146121005);
@@ -27472,7 +27472,7 @@ function createLocalShoreline(p, macro) {
     return (n ^ n >>> 16) >>> 0;
   };
   function noise(x, y, size, domain) {
-    const xx = x / size, yy = y / size, ix = Math.floor(xx), iy = Math.floor(yy), u = xx - ix, v = yy - iy, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (x2, y2) => hash17(x2, y2, domain) / 4294967295;
+    const xx = x / size, yy = y / size, ix = Math.floor(xx), iy = Math.floor(yy), u = xx - ix, v = yy - iy, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (x2, y2) => hash18(x2, y2, domain) / 4294967295;
     return (h(ix, iy) * (1 - a) + h(ix + 1, iy) * a) * (1 - b) + (h(ix, iy + 1) * (1 - a) + h(ix + 1, iy + 1) * a) * b;
   }
   function tile(x, y) {
@@ -53481,6 +53481,154 @@ var ARMOR_TYPE_WAS = Object.freeze({
 });
 var nounLookType = (noun) => BY_NOUN[noun] ?? null;
 
+// src/shared/contracts/bounty_hunts_v1.js
+var BOUNTY_HUNTS_V1 = freezeWire({
+  marks: { lesser: 40, named: 25 },
+  twistPercent: 50,
+  twists: ["enraged", "swift", "dry", "clean"],
+  bonus: { enraged: 20, swift: 15, dry: 15, clean: 15 },
+  enraged: { hp: [3, 2], damage: [5, 4] },
+  swiftTicks: 60 * 60,
+  ledgerMax: 64,
+  marksMax: 999999
+});
+var H5 = BOUNTY_HUNTS_V1;
+var BOUNTY_TWIST_TEXT_V1 = freezeWire({
+  enraged: {
+    name: "Enraged",
+    ask: "It has 50% more health and hits 25% harder",
+    pay: "+20 Marks, its drop rolls twice"
+  },
+  swift: { name: "Swift", ask: "Kill it within 60 s of the fight starting", pay: "+15 Marks" },
+  dry: { name: "Dry", ask: "No potions in the fight", pay: "+15 Marks" },
+  clean: { name: "Clean", ask: "Never get hit by its signature move", pay: "+15 Marks" }
+});
+function hash15(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ h >>> 16, 2246822507);
+  return (h ^ h >>> 13) >>> 0;
+}
+function bountyTwistV1(key5, named) {
+  if (hash15(key5 + "/twist") % 100 >= H5.twistPercent) return null;
+  const kind2 = NAMED_END_TRICKS_V1[named]?.kind, list2 = H5.twists.filter((t) => t !== "clean" || kind2 && kind2 !== "shell");
+  return list2[hash15(key5 + "/twist/kind") % list2.length];
+}
+var bountyMarksV1 = (named) => LESSER_BOSSES_V1[named] ? H5.marks.lesser : H5.marks.named;
+var emptyHunterV1 = () => ({ marks: 0, earned: 0, ledger: {} });
+function validateHunterV1(h) {
+  closedRecord(h, ["marks", "earned", "ledger"]);
+  safeInteger(h.marks, 0, H5.marksMax);
+  safeInteger(h.earned, 0, H5.marksMax * 100);
+  requireContract(
+    h.ledger && typeof h.ledger === "object" && !Array.isArray(h.ledger) && Object.keys(h.ledger).length <= H5.ledgerMax,
+    "Hunter ledger shape"
+  );
+  for (const [id, row2] of Object.entries(h.ledger)) {
+    requireContract(/^[a-z_]{2,40}$/.test(id), "Hunter ledger target");
+    closedRecord(row2, ["hunts", "twists"], ["best"]);
+    safeInteger(row2.hunts, 0, 1e6);
+    safeInteger(row2.twists, 0, 1e6);
+    if (row2.best !== void 0) safeInteger(row2.best, 1, 1e9);
+  }
+}
+function validateBountyFightV1(f3) {
+  closedRecord(f3, ["startTick", "endTick", "potions", "dry", "clean", "boosted"]);
+  for (const t of [f3.startTick, f3.endTick]) if (t !== null) safeInteger(t);
+  safeInteger(f3.potions, 0);
+  requireContract(
+    [f3.dry, f3.clean, f3.boosted].every((v) => typeof v === "boolean"),
+    "Bounty fight flags"
+  );
+}
+var freshFight = () => ({ startTick: null, endTick: null, potions: 0, dry: true, clean: true, boosted: false });
+function targetIn(state, rec, actor) {
+  for (const e of Object.values(state.eliteCombat?.elitesByEntityId ?? {})) {
+    if (e.namedEliteId !== rec.named) continue;
+    const a = state.entitiesById[e.entityId];
+    if (a && a.residency?.spaceInstanceId === actor.residency?.spaceInstanceId) return { e, a };
+  }
+  return null;
+}
+var lastHp = /* @__PURE__ */ new WeakMap();
+function observeBountyFightsV1(state) {
+  const root2 = state.d9World?.quests;
+  if (!root2) return;
+  for (const [playerId, log3] of Object.entries(root2.byPlayer)) {
+    const twisted = log3.active.filter((r) => r.twist && r.named && r.status === "active");
+    if (!twisted.length) continue;
+    const player = state.playersById?.[playerId], actor = player && state.entitiesById[player.entityId];
+    if (!actor) continue;
+    let seen = lastHp.get(state);
+    if (!seen) lastHp.set(state, seen = /* @__PURE__ */ new Map());
+    const hpBefore = seen.get(playerId);
+    seen.set(playerId, structuredClone(actor.hp));
+    for (const rec of twisted) {
+      const t = targetIn(state, rec, actor);
+      if (!t) continue;
+      if (!rec.fight) {
+        if (!t.a.alive || compareCombat(t.a.hp, t.a.maxHp) >= 0) continue;
+        const f4 = rec.fight = freshFight();
+        f4.startTick = state.tick;
+        f4.potions = potionCount(player);
+        if (rec.twist === "enraged" && !f4.boosted) {
+          const [hn, hd] = H5.enraged.hp, [dn, dd] = H5.enraged.damage;
+          t.a.maxHp = combatInteger(multiplyCombat(t.a.maxHp, hn, hd));
+          t.a.hp = combatInteger(multiplyCombat(t.a.hp, hn, hd));
+          t.a.attackDamage = combatInteger(multiplyCombat(t.a.attackDamage, dn, dd));
+          f4.boosted = true;
+        }
+        log3.revision++;
+        continue;
+      }
+      const f3 = rec.fight;
+      if (f3.endTick !== null) continue;
+      if (!t.a.alive) {
+        f3.endTick = state.tick;
+        log3.revision++;
+        continue;
+      }
+      const potions = potionCount(player);
+      if (potions < f3.potions) f3.dry = false;
+      f3.potions = potions;
+      const phase = t.e.namedTrick?.phase;
+      if (f3.clean && hpBefore !== void 0 && phase && phase !== "ready" && actor.alive && compareCombat(actor.hp, hpBefore) < 0)
+        f3.clean = false;
+    }
+  }
+}
+function bountyTwistMetV1(rec) {
+  if (!rec.twist) return null;
+  const f3 = rec.fight;
+  if (!f3 || f3.startTick === null || f3.endTick === null) return false;
+  if (rec.twist === "enraged") return f3.boosted;
+  if (rec.twist === "swift") return f3.endTick - f3.startTick <= H5.swiftTicks;
+  if (rec.twist === "dry") return f3.dry;
+  return f3.clean;
+}
+function payBountyMarksV1(log3, rec) {
+  if (!rec.named) return 0;
+  const h = log3.hunter ??= emptyHunterV1(), met = bountyTwistMetV1(rec) === true, paid = bountyMarksV1(rec.named) + (met ? H5.bonus[rec.twist] : 0);
+  h.marks = Math.min(H5.marksMax, h.marks + paid);
+  h.earned = Math.min(H5.marksMax * 100, h.earned + paid);
+  if (h.ledger[rec.named] || Object.keys(h.ledger).length < H5.ledgerMax) {
+    const row2 = h.ledger[rec.named] ??= { hunts: 0, twists: 0 }, f3 = rec.fight;
+    row2.hunts++;
+    if (met) row2.twists++;
+    if (f3?.startTick !== null && f3?.endTick !== null && f3?.endTick > f3?.startTick) {
+      const took = f3.endTick - f3.startTick;
+      row2.best = row2.best === void 0 ? took : Math.min(row2.best, took);
+    }
+  }
+  return paid;
+}
+function enragedTargetV1(state, from) {
+  if (!from) return false;
+  for (const log3 of Object.values(state.d9World?.quests?.byPlayer ?? {}))
+    if (log3.active.some((r) => r.named === from && r.twist === "enraged" && r.fight?.boosted)) return true;
+  return false;
+}
+
 // src/shared/contracts/unique_rewards_v1.js
 var HUNT_LANDS = Object.fromEntries(
   ["woodland", "grassland", "desert", "frostland", "wetland", "upland", "tropical", "volcanic"].map((b) => [
@@ -53510,8 +53658,10 @@ function uniqueRewardV1(state, source10, cls, key5) {
     const family2 = state.content?.definitionsById?.[state.entitiesById?.[id]?.contentDefinitionId]?.family, biomes = (BIOME_CREATURES_V1_METADATA[family2] ?? TROPICAL_CREATURES_V1_METADATA[family2] ?? OPEN_LAND_CREATURES_V1_METADATA[family2])?.eligibility?.biomes;
     if (biomes?.length === 1) biome = biomes[0];
   }
-  const r = rewardStream("unique-drop-v1/" + key5);
-  return uniqueDropV1({ from, biome, cls }, r.random(), r.random());
+  const r = rewardStream("unique-drop-v1/" + key5), first = uniqueDropV1({ from, biome, cls }, r.random(), r.random());
+  if (first || !enragedTargetV1(state, from)) return first;
+  const again = rewardStream("unique-drop-v1/enraged/" + key5);
+  return uniqueDropV1({ from, biome, cls }, again.random(), again.random());
 }
 
 // src/shared/contracts/hollow_mouth_clearance_v3.js
@@ -54636,7 +54786,7 @@ function initialInventory(p) {
     topologyMigration: null
   };
 }
-function hash15(text) {
+function hash16(text) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) {
     h ^= text.charCodeAt(i);
@@ -54651,7 +54801,7 @@ function defeatReward(state, p, enemy2, ordinal, rewardVersion = PLAYER_INVENTOR
   const level = group?.threatSnapshot?.levelsByEntityId[enemy2.entityId];
   safeInteger(level, 1, 50);
   safeInteger(ordinal, 1, 63);
-  const roll = hash15(`${canonicalStringify(state.campaign.seed)}/${p.playerId}/${enemy2.entityId}/${rewardVersion}`);
+  const roll = hash16(`${canonicalStringify(state.campaign.seed)}/${p.playerId}/${enemy2.entityId}/${rewardVersion}`);
   const gold = { sprout: 5, slime: 5, golem: 7 }[family2] * (rank + 1) + Math.floor((level - 1) / 5);
   const pool = REWARD_POOLS[Math.min(2, rank)], legacy = rewardVersion === "player-inventory-d4-v1", count2 = legacy ? 3 : 7;
   requireContract(legacy || rewardVersion === PLAYER_INVENTORY_VERSION, "Unknown reward policy");
@@ -54854,7 +55004,7 @@ function equippedWeaponVisual(p) {
   if (!p.inventory) return "worn";
   return itemDefinition(p.inventory.itemsById[p.inventory.equipped.weapon])?.weaponVisual ?? "worn";
 }
-function hash16(text) {
+function hash17(text) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) {
     h ^= text.charCodeAt(i);
@@ -54869,7 +55019,7 @@ function defeatReward2(state, p, enemy2, ordinal, rewardVersion = PLAYER_INVENTO
   const level = group?.threatSnapshot?.levelsByEntityId[enemy2.entityId];
   safeInteger(level, 1, 50);
   safeInteger(ordinal, 1, 63);
-  const roll = hash16(`${canonicalStringify(state.campaign.seed)}/${p.playerId}/${enemy2.entityId}/${rewardVersion}`);
+  const roll = hash17(`${canonicalStringify(state.campaign.seed)}/${p.playerId}/${enemy2.entityId}/${rewardVersion}`);
   const gold = { sprout: 5, slime: 5, golem: 7 }[family2] * (rank + 1) + Math.floor((level - 1) / 5);
   const pool = REWARD_POOLS[Math.min(2, rank)], legacy = rewardVersion === "player-inventory-d4-v1", count2 = legacy ? 3 : 7;
   requireContract(legacy || rewardVersion === PLAYER_INVENTORY_VERSION2, "Unknown reward policy");
@@ -59200,6 +59350,15 @@ export {
   itemLookType,
   itemLook,
   nounLookType,
+  BOUNTY_HUNTS_V1,
+  BOUNTY_TWIST_TEXT_V1,
+  bountyTwistV1,
+  bountyMarksV1,
+  validateHunterV1,
+  validateBountyFightV1,
+  observeBountyFightsV1,
+  bountyTwistMetV1,
+  payBountyMarksV1,
   groundOccupancyWindowD9,
   participantGroundCoverageReadyD9,
   groundCoverageMovingInteriorD9,

@@ -11181,8 +11181,8 @@ function createUplandTerraces({ hash: hash21, ground, high, open: open2, biomeAt
   };
   const segs = /* @__PURE__ */ new Map();
   function groundMap(xa, ya, xb, yb) {
-    const gx0 = Math.ceil(xa / 3), gy0 = Math.ceil(ya / 3), W8 = Math.floor(xb / 3) - gx0 + 1, H8 = Math.floor(yb / 3) - gy0 + 1, P2 = new Int32Array((W8 + 1) * (H8 + 1));
-    for (let j = 0; j < H8; j++) {
+    const gx0 = Math.ceil(xa / 3), gy0 = Math.ceil(ya / 3), W8 = Math.floor(xb / 3) - gx0 + 1, H9 = Math.floor(yb / 3) - gy0 + 1, P2 = new Int32Array((W8 + 1) * (H9 + 1));
+    for (let j = 0; j < H9; j++) {
       let row2 = 0;
       for (let i = 0; i < W8; i++) {
         if (!ground((gx0 + i) * 3, (gy0 + j) * 3)) row2++;
@@ -11190,7 +11190,7 @@ function createUplandTerraces({ hash: hash21, ground, high, open: open2, biomeAt
       }
     }
     return (b) => {
-      const i0 = Math.max(0, Math.ceil((b.x0 - 3) / 3) - gx0), i1 = Math.min(W8 - 1, Math.floor((b.x1 + 3) / 3) - gx0), j0 = Math.max(0, Math.ceil((b.y0 - 3) / 3) - gy0), j1 = Math.min(H8 - 1, Math.floor((b.y1 + 3) / 3) - gy0);
+      const i0 = Math.max(0, Math.ceil((b.x0 - 3) / 3) - gx0), i1 = Math.min(W8 - 1, Math.floor((b.x1 + 3) / 3) - gx0), j0 = Math.max(0, Math.ceil((b.y0 - 3) / 3) - gy0), j1 = Math.min(H9 - 1, Math.floor((b.y1 + 3) / 3) - gy0);
       if (i1 < i0 || j1 < j0) return true;
       return P2[(j1 + 1) * (W8 + 1) + i1 + 1] - P2[j0 * (W8 + 1) + i1 + 1] - P2[(j1 + 1) * (W8 + 1) + i0] + P2[j0 * (W8 + 1) + i0] === 0;
     };
@@ -12856,9 +12856,9 @@ function townLakeWaterV1(t) {
   if (!t?.lake?.water) return null;
   let m = lakeMasks.get(t);
   if (!m) {
-    const [W8, H8] = t.core;
-    m = new Uint8Array(W8 * H8);
-    for (let y = 0; y < H8; y++) for (let x = 0; x < W8; x++) if (t.lake.water[y]?.[x] === "1") m[y * W8 + x] = 1;
+    const [W8, H9] = t.core;
+    m = new Uint8Array(W8 * H9);
+    for (let y = 0; y < H9; y++) for (let x = 0; x < W8; x++) if (t.lake.water[y]?.[x] === "1") m[y * W8 + x] = 1;
     lakeMasks.set(t, m);
   }
   return m;
@@ -12889,7 +12889,7 @@ var segDist = (pts, x, y, closed = false) => {
   return best;
 };
 var townConnectorsV1 = (t) => t.connectors ?? (t.connector ? [t.connector] : []);
-function streetEnds(streets, W8, H8) {
+function streetEnds(streets, W8, H9) {
   const out2 = [];
   for (const [pts, w] of streets) {
     if (pts.length < 2) continue;
@@ -12899,7 +12899,7 @@ function streetEnds(streets, W8, H8) {
       while (k >= 0 && k < pts.length && hyp3(pts[k][0] - e[0], pts[k][1] - e[1]) < 0.01) k += end ? -1 : 1;
       if (k < 0 || k >= pts.length) continue;
       const p = pts[k], l = hyp3(e[0] - p[0], e[1] - p[1]), ux = (e[0] - p[0]) / l, uy = (e[1] - p[1]) / l;
-      const tx = ux > 1e-6 ? (W8 - e[0]) / ux : ux < -1e-6 ? -e[0] / ux : Infinity, ty = uy > 1e-6 ? (H8 - e[1]) / uy : uy < -1e-6 ? -e[1] / uy : Infinity, edge = Math.max(0, Math.min(tx, ty));
+      const tx = ux > 1e-6 ? (W8 - e[0]) / ux : ux < -1e-6 ? -e[0] / ux : Infinity, ty = uy > 1e-6 ? (H9 - e[1]) / uy : uy < -1e-6 ? -e[1] / uy : Infinity, edge = Math.max(0, Math.min(tx, ty));
       if (edge <= 3.5) out2.push({ e, ux, uy, w, edge });
     }
   }
@@ -13033,8 +13033,8 @@ function townLanesV1(t) {
   let L3 = laneCache.get(t);
   if (L3) return L3;
   L3 = [];
-  const [W8, H8] = t.core, cns = townConnectorsV1(t);
-  for (const { e, ux, uy, w, edge } of streetEnds(t.streets, W8, H8)) {
+  const [W8, H9] = t.core, cns = townConnectorsV1(t);
+  for (const { e, ux, uy, w, edge } of streetEnds(t.streets, W8, H9)) {
     if (cns.some((c) => segDist(c.pts, e[0], e[1]) < w / 2 + 2)) continue;
     const run = edge + LANE;
     L3.push({
@@ -13059,10 +13059,10 @@ var gridCache = /* @__PURE__ */ new WeakMap();
 function townGridV1(t) {
   let G2 = gridCache.get(t);
   if (G2) return G2;
-  const [W8, H8] = t.core;
-  G2 = new Uint8Array(W8 * H8);
+  const [W8, H9] = t.core;
+  G2 = new Uint8Array(W8 * H9);
   const set2 = (x, y, v) => {
-    if (x >= 0 && y >= 0 && x < W8 && y < H8) G2[y * W8 + x] = v;
+    if (x >= 0 && y >= 0 && x < W8 && y < H9) G2[y * W8 + x] = v;
   }, rectDo = (r, v) => {
     for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) set2(x, y, v);
   };
@@ -13070,7 +13070,7 @@ function townGridV1(t) {
     const n = pts.length;
     for (let i = closed ? 0 : 1; i < n; i++) {
       const a = pts[i ? i - 1 : n - 1], b = pts[i];
-      for (let y = Math.max(0, Math.floor(Math.min(a[1], b[1]) - half - 1)); y <= Math.min(H8 - 1, Math.ceil(Math.max(a[1], b[1]) + half + 1)); y++)
+      for (let y = Math.max(0, Math.floor(Math.min(a[1], b[1]) - half - 1)); y <= Math.min(H9 - 1, Math.ceil(Math.max(a[1], b[1]) + half + 1)); y++)
         for (let x = Math.max(0, Math.floor(Math.min(a[0], b[0]) - half - 1)); x <= Math.min(W8 - 1, Math.ceil(Math.max(a[0], b[0]) + half + 1)); x++)
           if (segDist([a, b], x + 0.5, y + 0.5) <= half) G2[y * W8 + x] = v;
     }
@@ -13103,7 +13103,7 @@ function townGridV1(t) {
   }
   const lw = townLakeWaterV1(t);
   if (lw) {
-    for (let i = 0; i < W8 * H8; i++) if (lw[i] && !G2[i]) G2[i] = 4;
+    for (let i = 0; i < W8 * H9; i++) if (lw[i] && !G2[i]) G2[i] = 4;
   }
   for (const f3 of t.features) if (f3.type === "pier") rectDo(f3, 2);
   for (const R3 of townLakePiecesV1(t)) rectDo(R3, 2);
@@ -13134,17 +13134,17 @@ function townStreetPlanV1(t) {
   out2 = [];
   planCache.set(t, out2);
   if (!townNewArtV1(t)) return out2;
-  const [W8, H8] = t.core, grid = townGridV1(t), occ = Uint8Array.from(grid), r = frng(fhash(W8, H8, 301)), village = t.size === "village" || t.size === "hamlet";
+  const [W8, H9] = t.core, grid = townGridV1(t), occ = Uint8Array.from(grid), r = frng(fhash(W8, H9, 301)), village = t.size === "village" || t.size === "hamlet";
   const fit = (x, y, w, h) => {
     for (let yy = y; yy < y + h; yy++)
       for (let xx = x; xx < x + w; xx++) {
-        if (xx < 0 || yy < 0 || xx >= W8 || yy >= H8 || occ[yy * W8 + xx]) return false;
+        if (xx < 0 || yy < 0 || xx >= W8 || yy >= H9 || occ[yy * W8 + xx]) return false;
       }
     return true;
   };
   const take = (x, y, w, h) => {
     for (let yy = y - 1; yy <= y + h; yy++)
-      for (let xx = x - 1; xx <= x + w; xx++) if (xx >= 0 && yy >= 0 && xx < W8 && yy < H8) occ[yy * W8 + xx] = 9;
+      for (let xx = x - 1; xx <= x + w; xx++) if (xx >= 0 && yy >= 0 && xx < W8 && yy < H9) occ[yy * W8 + xx] = 9;
   };
   const far = (x, y, d) => out2.every((o) => hyp3(o.x - x, o.y - y) >= d);
   const put3 = (kind2, x, y, w, h, d = 3) => {
@@ -13512,7 +13512,7 @@ var propCache = /* @__PURE__ */ new WeakMap();
 function townPropsV1(t) {
   let p = propCache.get(t);
   if (p) return p;
-  const tp = townTemplateV1(t), [W8, H8] = t.core;
+  const tp = townTemplateV1(t), [W8, H9] = t.core;
   p = [];
   if (townNewArtV1(t)) {
     propCache.set(t, p);
@@ -13520,7 +13520,7 @@ function townPropsV1(t) {
   }
   for (const b of tp.buildings.filter((b2) => b2.kind === "service")) {
     const x = b.x - 1, y = b.y + b.h - 1;
-    if (x < 1 || y < 1 || x >= W8 - 1 || y >= H8 - 1 || tp.buildings.some((q) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h) || tp.buildings.some((q) => hyp3(q.porch.x + 1 - x, q.porch.y + 1 - y) < 3))
+    if (x < 1 || y < 1 || x >= W8 - 1 || y >= H9 - 1 || tp.buildings.some((q) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h) || tp.buildings.some((q) => hyp3(q.porch.x + 1 - x, q.porch.y + 1 - y) < 3))
       continue;
     p.push({ id: b.id + ":barrel", x, y });
   }
@@ -13532,8 +13532,8 @@ var rasters = /* @__PURE__ */ new WeakMap();
 function townRasterV1(t) {
   let R3 = rasters.get(t);
   if (R3) return R3;
-  const [W8, H8] = t.core;
-  let x0 = 0, y0 = 0, x1 = W8, y1 = H8;
+  const [W8, H9] = t.core;
+  let x0 = 0, y0 = 0, x1 = W8, y1 = H9;
   const lanes = townLanesV1(t);
   for (const [pts, pw] of [...townConnectorsV1(t).map((c) => [c.pts, c.w]), ...lanes.map((l) => [l.pts, l.w])])
     for (const [x, y] of pts) {
@@ -13542,11 +13542,11 @@ function townRasterV1(t) {
       x1 = Math.max(x1, Math.ceil(x + pw));
       y1 = Math.max(y1, Math.ceil(y + pw));
     }
-  const w = x1 - x0, h = y1 - y0, mat = new Uint8Array(w * h), col = new Uint8Array(w * h), deck = new Uint8Array(w * h), deckId = new Uint8Array(w * h), water = new Uint8Array(w * h), idx = (x, y) => (y - y0) * w + (x - x0), inCore = (x, y) => x >= 0 && y >= 0 && x < W8 && y < H8, ok = (x, y) => x >= x0 && y >= y0 && x < x1 && y < y1;
-  for (let y = 0; y < H8; y++) for (let x = 0; x < W8; x++) mat[idx(x, y)] = 1;
+  const w = x1 - x0, h = y1 - y0, mat = new Uint8Array(w * h), col = new Uint8Array(w * h), deck = new Uint8Array(w * h), deckId = new Uint8Array(w * h), water = new Uint8Array(w * h), idx = (x, y) => (y - y0) * w + (x - x0), inCore = (x, y) => x >= 0 && y >= 0 && x < W8 && y < H9, ok = (x, y) => x >= x0 && y >= y0 && x < x1 && y < y1;
+  for (let y = 0; y < H9; y++) for (let x = 0; x < W8; x++) mat[idx(x, y)] = 1;
   const lakeW = new Uint8Array(w * h), lw = townLakeWaterV1(t);
   if (lw) {
-    for (let y = 0; y < H8; y++)
+    for (let y = 0; y < H9; y++)
       for (let x = 0; x < W8; x++)
         if (lw[y * W8 + x]) {
           const i = idx(x, y);
@@ -13799,15 +13799,15 @@ var startCache = /* @__PURE__ */ new WeakMap();
 function townStartV1(t) {
   let s = startCache.get(t);
   if (s) return s;
-  const R3 = townRasterV1(t), reach = townReachV1(t), o = t.origin, [W8, H8] = t.core;
+  const R3 = townRasterV1(t), reach = townReachV1(t), o = t.origin, [W8, H9] = t.core;
   const open2 = (x, y) => {
     const X = x - R3.x0, Y = y - R3.y0;
-    return x >= 0 && y >= 0 && x < W8 && y < H8 && X >= 0 && Y >= 0 && X < R3.w && Y < R3.h && reach[Y * R3.w + X] === 1;
+    return x >= 0 && y >= 0 && x < W8 && y < H9 && X >= 0 && Y >= 0 && X < R3.w && Y < R3.h && reach[Y * R3.w + X] === 1;
   };
   const board = townStreetPlanV1(t).find((p) => p.kind === "notice"), cf = t.features.find((f3) => f3.type === "green" || f3.type === "plaza");
   const aim = board ? [board.tile.x + 1, board.tile.y + 2] : cf?.type === "green" ? [cf.x, cf.y + cf.ry + 1] : cf ? [cf.x + cf.w / 2, cf.y + cf.h / 2] : t.entry;
   let best = null, bd = 1e9;
-  for (let y = 0; y < H8 - 1; y++)
+  for (let y = 0; y < H9 - 1; y++)
     for (let x = 0; x < W8 - 1; x++) {
       if (!(open2(x, y) && open2(x + 1, y) && open2(x, y + 1) && open2(x + 1, y + 1))) continue;
       const d = hyp3(x + 1 - aim[0], y + 1 - aim[1]);
@@ -13848,8 +13848,8 @@ function createGeneratedTownTiles(terrain2, towns) {
   }));
   return (x, y, b0) => {
     for (const { t, b: B2, R: R3, code, keepers } of list2) {
-      const o = t.origin, [W8, H8] = t.core, inB = x >= B2.x && y >= B2.y && x < B2.x + B2.w && y < B2.y + B2.h, i = inB ? (y - B2.y) * R3.w + (x - B2.x) : -1, m = inB ? R3.mat[i] : 0;
-      const mine = m || x >= o.x && y >= o.y && x < o.x + W8 && y < o.y + H8, b = mine && code && b0.biome && b0.biome !== code && b0.walkable ? { ...b0, biome: code } : b0;
+      const o = t.origin, [W8, H9] = t.core, inB = x >= B2.x && y >= B2.y && x < B2.x + B2.w && y < B2.y + B2.h, i = inB ? (y - B2.y) * R3.w + (x - B2.x) : -1, m = inB ? R3.mat[i] : 0;
+      const mine = m || x >= o.x && y >= o.y && x < o.x + W8 && y < o.y + H9, b = mine && code && b0.biome && b0.biome !== code && b0.walkable ? { ...b0, biome: code } : b0;
       if (!m) {
         if (b !== b0) return b;
         continue;
@@ -14022,8 +14022,8 @@ function townStationInsideV1(t, s) {
 function generatedTownChunkBlockers(towns, cx, cy) {
   const x = cx * 32, y = cy * 26, out2 = [];
   for (const t of towns) {
-    const o = t.origin, [W8, H8] = t.core;
-    if (x + 32 <= o.x || x >= o.x + W8 || y + 26 <= o.y || y >= o.y + H8) continue;
+    const o = t.origin, [W8, H9] = t.core;
+    if (x + 32 <= o.x || x >= o.x + W8 || y + 26 <= o.y || y >= o.y + H9) continue;
     const clip = (bx, by, bw, bh) => ({
       x: Math.max(x, bx) - x,
       y: Math.max(y, by) - y,
@@ -14033,7 +14033,7 @@ function generatedTownChunkBlockers(towns, cx, cy) {
     out2.push({
       id: t.id + ":clearing:" + cx + "," + cy,
       kind: "civilian-clearing",
-      ...clip(o.x, o.y, W8, H8),
+      ...clip(o.x, o.y, W8, H9),
       detail: ""
     });
     for (const b0 of townTemplateV1(t).buildings) {
@@ -19154,8 +19154,8 @@ function materialsFor(t) {
   let m = materialCache.get(t);
   if (m) return m;
   m = /* @__PURE__ */ new Map();
-  const [W8, H8] = t.core, put3 = (x, y, type) => {
-    if (x >= 0 && y >= 0 && x < W8 && y < H8 && m.get(x + "," + y) !== "r") m.set(x + "," + y, type);
+  const [W8, H9] = t.core, put3 = (x, y, type) => {
+    if (x >= 0 && y >= 0 && x < W8 && y < H9 && m.get(x + "," + y) !== "r") m.set(x + "," + y, type);
   };
   for (const [points, width] of t.streets)
     for (let i = 1; i < points.length; i++) {
@@ -22855,18 +22855,18 @@ function createLakeLandingsV1({ asset, terrain: terrain2, routeAt, free }) {
           if (fits(hx, hy, 3, 2, ice)) put3("h", hx, hy);
         }
         if (!pieces.length) return null;
-        const H8 = pieces[0];
+        const H9 = pieces[0];
         for (const [x, y] of [
-          [H8.x + 4, H8.y + 1],
-          [H8.x - 2, H8.y],
-          [H8.x + 1, H8.y + 3],
-          [H8.x - 1, H8.y + 3]
+          [H9.x + 4, H9.y + 1],
+          [H9.x - 2, H9.y],
+          [H9.x + 1, H9.y + 3],
+          [H9.x - 1, H9.y + 3]
         ])
           if (pieces.filter((p) => p.t === "o").length < 2 && fits(x, y, 1, 1, ice)) put3("o", x, y);
         for (const [x, y] of [
-          [H8.x + 3, H8.y + 3],
-          [H8.x - 3, H8.y + 2],
-          [H8.x + 4, H8.y - 1]
+          [H9.x + 3, H9.y + 3],
+          [H9.x - 3, H9.y + 2],
+          [H9.x + 4, H9.y - 1]
         ])
           if (!pieces.some((p) => p.t === "s") && fits(x, y, 2, 1, ice)) put3("s", x, y);
         return seal(c, id2, pieces);
@@ -36787,230 +36787,6 @@ function validateDevGivePayloadV1(payload) {
   safeInteger(payload.inventoryRevision);
 }
 
-// src/shared/contracts/unique_rewards_v1.js
-var HUNT_LANDS = Object.fromEntries(
-  ["woodland", "grassland", "desert", "frostland", "wetland", "upland", "tropical", "volcanic"].map((b) => [
-    b,
-    huntChampionOfV1(b)
-  ])
-);
-
-// src/shared/contracts/class_kit_inventory.js
-var isClassKitSource = (p, sourceEntityId) => Boolean(sourceEntityId) && Boolean(p.inventory?.classKit?.sourceEntityIds.includes(sourceEntityId));
-var classKitPiece = (p, sourceEntityId) => {
-  const ids = p.inventory?.classKit?.sourceEntityIds, i = ids ? ids.indexOf(sourceEntityId) : -1;
-  return i < 0 ? null : CLASS_KIT_PIECES[i];
-};
-function validateClassKit(p, s, validateCommand2) {
-  const i = p.inventory, k = i.classKit;
-  closedRecord(k, [
-    "version",
-    "heroClass",
-    "sourceEntityIds",
-    ...k.arrival !== void 0 ? ["arrival"] : ["command", "authorityOrder", "tick", "revision"]
-  ]);
-  requireContract(k.arrival === void 0 || k.arrival === i.renewal?.arrival?.heroId, "Class kit arrival mismatch");
-  requireContract(
-    s.format === D6_ACTIVITY_FORMAT && k.version === CLASS_KIT_VERSION && i.subweapons,
-    "Invalid class kit version"
-  );
-  requireContract(
-    heroClassOf(p.d8)?.id === k.heroClass && Boolean(CLASS_KITS[k.heroClass]),
-    "Class kit for another class"
-  );
-  requireContract(
-    Array.isArray(k.sourceEntityIds) && k.sourceEntityIds.length === CLASS_KIT_PIECES.length && new Set(k.sourceEntityIds).size === CLASS_KIT_PIECES.length,
-    "Invalid class kit pieces"
-  );
-  for (const [n, id2] of k.sourceEntityIds.entries()) {
-    requireContract(
-      /^ent:[0-9a-f]{32}$/.test(id2) && BigInt("0x" + id2.slice(4)) <= BigInt(s.identitySequence),
-      "Invalid class kit identity fence"
-    );
-    const item2 = i.itemsById[`item:${p.playerId}:${id2}`] ?? i.renewal.groundBySourceId[id2]?.item;
-    requireContract(
-      item2?.definitionId === CLASS_KITS[k.heroClass][CLASS_KIT_PIECES[n]],
-      "Class kit piece lost or replaced"
-    );
-  }
-  if (k.arrival !== void 0) return;
-  validateCommand2(k.command);
-  const c = k.command;
-  requireContract(
-    c.kind === "classkit.claim" && c.playerId === p.playerId && c.sessionId === s.session.sessionId && c.campaignId === s.campaign.campaignId,
-    "Invalid class kit receipt"
-  );
-  safeInteger(k.authorityOrder, 1, s.lastAppliedAuthorityOrder);
-  safeInteger(k.tick, 0, s.tick);
-  safeInteger(k.revision, 1, i.revision);
-  requireContract(c.payload.inventoryRevision + 1 === k.revision, "Class kit revision mismatch");
-  safeInteger(c.clientSequence, 1, s.appliedClientSequences[p.playerId]);
-  safeInteger(c.residencyRevision, 1, s.entitiesById[p.entityId].residency.residencyRevision);
-  requireContract(
-    s.spacesByInstanceId[c.spaceInstanceId]?.spaceRevision === c.spaceRevision,
-    "Invalid class kit space"
-  );
-  const applied = s.appliedCommandsById[c.commandId];
-  if (applied)
-    requireContract(
-      applied.status === "applied" && applied.commandCanonical === canonicalStringify(c) && applied.authorityOrder === k.authorityOrder && applied.tick === k.tick,
-      "Class kit applied receipt mismatch"
-    );
-}
-function validateClassKitProgress(a, b) {
-  if (a.classKit)
-    requireContract(canonicalStringify(a.classKit) === canonicalStringify(b.classKit), "Class kit history rewritten");
-}
-
-// src/shared/contracts/settlement_interiors.js
-var SETTLEMENT_INTERIOR_VERSION = "settlement-interior-binding-v1";
-function createTavernBinding({
-  campaignId,
-  settlementId,
-  buildingId,
-  exteriorSpaceId,
-  frontage: frontage2,
-  exteriorDimensions
-}) {
-  for (const id2 of [campaignId, settlementId, buildingId, exteriorSpaceId])
-    if (typeof id2 !== "string" || !id2 || id2.length > 256) throw new TypeError("Invalid binding identity");
-  if (exteriorDimensions?.[0] !== 14 || exteriorDimensions?.[1] !== 12 || !Number.isFinite(frontage2?.x) || !Number.isFinite(frontage2?.y))
-    throw new TypeError("Invalid fitted tavern exterior");
-  const identity = JSON.stringify([SETTLEMENT_INTERIOR_VERSION, campaignId, settlementId, buildingId]), floorSpaces = Object.freeze(
-    Object.fromEntries(["ground", "upper"].map((id2) => [id2, "settlement-interior:" + identity + ":" + id2]))
-  );
-  return Object.freeze({
-    version: SETTLEMENT_INTERIOR_VERSION,
-    recipeVersion: TAVERN_INTERIOR_V1.version,
-    campaignId,
-    settlementId,
-    buildingId,
-    exteriorSpaceId,
-    frontage: Object.freeze({ ...frontage2 }),
-    floorSpaces,
-    identity
-  });
-}
-
-// src/simulation/settlement_interior_transitions.js
-var TAVERN_RECIPE = Object.freeze({
-  floor: tavernFloor,
-  collision: tavernCollision,
-  labels: Object.freeze({
-    enter: "Tavern \xB7 Enter [E]",
-    exit: "Tavern \xB7 Exit [E]",
-    up: "Guest rooms \xB7 Upstairs [E]",
-    down: "Common room \xB7 Downstairs [E]"
-  })
-});
-
-// src/shared/contracts/town_interiors_v1.js
-var TOWN_INTERIORS_VERSION = "town-interiors-v1";
-var same = (a, b) => canonicalStringify(a) === canonicalStringify(b);
-var token = (campaignId, settlementId, buildingId, label2) => [0, 1, 2, 3].map(
-  (lane) => mixPlan(
-    TOWN_INTERIORS_VERSION + "/" + campaignId + "/" + settlementId + "/" + buildingId + "/" + label2 + "/" + lane
-  ).toString(16).padStart(8, "0")
-).join("");
-var recipes = Object.fromEntries(
-  Object.entries(TOWN_INTERIOR_RECIPES).map(([k, r]) => [
-    k,
-    Object.freeze({
-      floor: (id2) => townRecipeFloor(k, id2),
-      collision: (id2) => townRecipeCollision(k, id2),
-      labels: r.labels
-    })
-  ])
-);
-var catalogFor = null;
-var catalog = [];
-var catalogByKey = /* @__PURE__ */ new Map();
-function townInteriorCatalogV1() {
-  const towns = generatedTownsV1();
-  if (catalogFor !== towns) {
-    catalogFor = towns;
-    catalog = towns.flatMap(
-      (t) => townEntrancesV1(t).map(
-        (e) => Object.freeze({
-          settlementId: t.id,
-          buildingId: e.building,
-          recipe: e.recipe,
-          frontage: Object.freeze({ x: e.x, y: e.y })
-        })
-      )
-    );
-    catalogByKey = new Map(catalog.map((e) => [e.settlementId + "|" + e.buildingId, e]));
-  }
-  return catalog;
-}
-var enabled = (s) => s.d9World?.plannedWorld?.worldMaker !== void 0 && Boolean(s.d9World.plannedWorld);
-function installTownInteriors(s) {
-  requireContract(s.d9World?.plannedWorld && !s.d9World.townInteriors, "Town interiors require a fresh planned world");
-  if (!enabled(s) || !townInteriorCatalogV1().length) return;
-  const id2 = s.campaign.campaignId, byId2 = {};
-  for (const e of townInteriorCatalogV1()) {
-    const t = (label2) => token(id2, e.settlementId, e.buildingId, label2), floorSpaces = {}, floorLogicalIds = {};
-    for (const floor of TOWN_INTERIOR_RECIPES[e.recipe].floors) {
-      floorSpaces[floor] = "spi:" + t(floor);
-      floorLogicalIds[floor] = "spc:" + t("logical/" + floor);
-      s.spacesByInstanceId[floorSpaces[floor]] = {
-        spaceId: floorLogicalIds[floor],
-        spaceInstanceId: floorSpaces[floor],
-        spaceRevision: 1,
-        collision: copyWire(townRecipeCollision(e.recipe, floor))
-      };
-    }
-    byId2["loc:" + t("entrance")] = {
-      settlementId: e.settlementId,
-      buildingId: e.buildingId,
-      recipe: e.recipe,
-      floorSpaces,
-      floorLogicalIds
-    };
-  }
-  s.d9World.townInteriors = { version: TOWN_INTERIORS_VERSION, byId: byId2 };
-}
-var townInteriorSpaceIds = (s) => Object.values(s.d9World?.townInteriors?.byId ?? {}).flatMap((r) => Object.values(r.floorSpaces));
-function validateTownInteriors(s) {
-  const w = s.d9World, r = w?.townInteriors;
-  if (!r) return;
-  requireContract(enabled(s), "Town interiors without a seeded world");
-  closedRecord(r, ["version", "byId"]);
-  requireContract(r.version === TOWN_INTERIORS_VERSION, "Town interiors version");
-  const id2 = s.campaign.campaignId, seen = /* @__PURE__ */ new Set();
-  for (const [siteId2, q] of Object.entries(r.byId)) {
-    closedRecord(q, ["settlementId", "buildingId", "recipe", "floorSpaces", "floorLogicalIds"]);
-    const R3 = TOWN_INTERIOR_RECIPES[q.recipe];
-    requireContract(R3 && typeof q.settlementId === "string" && typeof q.buildingId === "string", "Town interior recipe");
-    const t = (label2) => token(id2, q.settlementId, q.buildingId, label2);
-    requireContract(siteId2 === "loc:" + t("entrance"), "Town interior identity drift");
-    closedRecord(q.floorSpaces, R3.floors);
-    closedRecord(q.floorLogicalIds, R3.floors);
-    for (const floor of R3.floors) {
-      requireContract(
-        q.floorSpaces[floor] === "spi:" + t(floor) && q.floorLogicalIds[floor] === "spc:" + t("logical/" + floor) && !seen.has(q.floorSpaces[floor]),
-        "Town interior floor identity drift"
-      );
-      seen.add(q.floorSpaces[floor]);
-      const space = s.spacesByInstanceId[q.floorSpaces[floor]];
-      requireContract(
-        space && space.spaceId === q.floorLogicalIds[floor] && same(space.collision, townRecipeCollision(q.recipe, floor)),
-        "Town interior floor geometry drift"
-      );
-    }
-  }
-  if (generatedTownsV1().length) {
-    const want = townInteriorCatalogV1();
-    requireContract(
-      want.length === Object.keys(r.byId).length && want.every((e) => {
-        const q = r.byId["loc:" + token(id2, e.settlementId, e.buildingId, "entrance")];
-        return q && q.recipe === e.recipe;
-      }),
-      "Town interiors do not match the towns"
-    );
-  }
-}
-
 // src/shared/contracts/weapon_touches_v1.js
 var WEAPON_STYLES = Object.freeze(["quick", "balanced", "heavy"]);
 var WEAPON_TOUCHES = Object.freeze({
@@ -37239,6 +37015,278 @@ function validatePotionProgress(x, y) {
     "Potion belt regressed"
   );
   return b.capacityUpgrades - a.capacityUpgrades + b.potencyUpgrades - a.potencyUpgrades;
+}
+
+// src/shared/contracts/bounty_hunts_v1.js
+var BOUNTY_HUNTS_V1 = freezeWire({
+  marks: { lesser: 40, named: 25 },
+  twistPercent: 50,
+  twists: ["enraged", "swift", "dry", "clean"],
+  bonus: { enraged: 20, swift: 15, dry: 15, clean: 15 },
+  enraged: { hp: [3, 2], damage: [5, 4] },
+  swiftTicks: 60 * 60,
+  ledgerMax: 64,
+  marksMax: 999999
+});
+var H3 = BOUNTY_HUNTS_V1;
+var BOUNTY_TWIST_TEXT_V1 = freezeWire({
+  enraged: {
+    name: "Enraged",
+    ask: "It has 50% more health and hits 25% harder",
+    pay: "+20 Marks, its drop rolls twice"
+  },
+  swift: { name: "Swift", ask: "Kill it within 60 s of the fight starting", pay: "+15 Marks" },
+  dry: { name: "Dry", ask: "No potions in the fight", pay: "+15 Marks" },
+  clean: { name: "Clean", ask: "Never get hit by its signature move", pay: "+15 Marks" }
+});
+function validateHunterV1(h) {
+  closedRecord(h, ["marks", "earned", "ledger"]);
+  safeInteger(h.marks, 0, H3.marksMax);
+  safeInteger(h.earned, 0, H3.marksMax * 100);
+  requireContract(
+    h.ledger && typeof h.ledger === "object" && !Array.isArray(h.ledger) && Object.keys(h.ledger).length <= H3.ledgerMax,
+    "Hunter ledger shape"
+  );
+  for (const [id2, row2] of Object.entries(h.ledger)) {
+    requireContract(/^[a-z_]{2,40}$/.test(id2), "Hunter ledger target");
+    closedRecord(row2, ["hunts", "twists"], ["best"]);
+    safeInteger(row2.hunts, 0, 1e6);
+    safeInteger(row2.twists, 0, 1e6);
+    if (row2.best !== void 0) safeInteger(row2.best, 1, 1e9);
+  }
+}
+function validateBountyFightV1(f3) {
+  closedRecord(f3, ["startTick", "endTick", "potions", "dry", "clean", "boosted"]);
+  for (const t of [f3.startTick, f3.endTick]) if (t !== null) safeInteger(t);
+  safeInteger(f3.potions, 0);
+  requireContract(
+    [f3.dry, f3.clean, f3.boosted].every((v) => typeof v === "boolean"),
+    "Bounty fight flags"
+  );
+}
+
+// src/shared/contracts/unique_rewards_v1.js
+var HUNT_LANDS = Object.fromEntries(
+  ["woodland", "grassland", "desert", "frostland", "wetland", "upland", "tropical", "volcanic"].map((b) => [
+    b,
+    huntChampionOfV1(b)
+  ])
+);
+
+// src/shared/contracts/class_kit_inventory.js
+var isClassKitSource = (p, sourceEntityId) => Boolean(sourceEntityId) && Boolean(p.inventory?.classKit?.sourceEntityIds.includes(sourceEntityId));
+var classKitPiece = (p, sourceEntityId) => {
+  const ids = p.inventory?.classKit?.sourceEntityIds, i = ids ? ids.indexOf(sourceEntityId) : -1;
+  return i < 0 ? null : CLASS_KIT_PIECES[i];
+};
+function validateClassKit(p, s, validateCommand2) {
+  const i = p.inventory, k = i.classKit;
+  closedRecord(k, [
+    "version",
+    "heroClass",
+    "sourceEntityIds",
+    ...k.arrival !== void 0 ? ["arrival"] : ["command", "authorityOrder", "tick", "revision"]
+  ]);
+  requireContract(k.arrival === void 0 || k.arrival === i.renewal?.arrival?.heroId, "Class kit arrival mismatch");
+  requireContract(
+    s.format === D6_ACTIVITY_FORMAT && k.version === CLASS_KIT_VERSION && i.subweapons,
+    "Invalid class kit version"
+  );
+  requireContract(
+    heroClassOf(p.d8)?.id === k.heroClass && Boolean(CLASS_KITS[k.heroClass]),
+    "Class kit for another class"
+  );
+  requireContract(
+    Array.isArray(k.sourceEntityIds) && k.sourceEntityIds.length === CLASS_KIT_PIECES.length && new Set(k.sourceEntityIds).size === CLASS_KIT_PIECES.length,
+    "Invalid class kit pieces"
+  );
+  for (const [n, id2] of k.sourceEntityIds.entries()) {
+    requireContract(
+      /^ent:[0-9a-f]{32}$/.test(id2) && BigInt("0x" + id2.slice(4)) <= BigInt(s.identitySequence),
+      "Invalid class kit identity fence"
+    );
+    const item2 = i.itemsById[`item:${p.playerId}:${id2}`] ?? i.renewal.groundBySourceId[id2]?.item;
+    requireContract(
+      item2?.definitionId === CLASS_KITS[k.heroClass][CLASS_KIT_PIECES[n]],
+      "Class kit piece lost or replaced"
+    );
+  }
+  if (k.arrival !== void 0) return;
+  validateCommand2(k.command);
+  const c = k.command;
+  requireContract(
+    c.kind === "classkit.claim" && c.playerId === p.playerId && c.sessionId === s.session.sessionId && c.campaignId === s.campaign.campaignId,
+    "Invalid class kit receipt"
+  );
+  safeInteger(k.authorityOrder, 1, s.lastAppliedAuthorityOrder);
+  safeInteger(k.tick, 0, s.tick);
+  safeInteger(k.revision, 1, i.revision);
+  requireContract(c.payload.inventoryRevision + 1 === k.revision, "Class kit revision mismatch");
+  safeInteger(c.clientSequence, 1, s.appliedClientSequences[p.playerId]);
+  safeInteger(c.residencyRevision, 1, s.entitiesById[p.entityId].residency.residencyRevision);
+  requireContract(
+    s.spacesByInstanceId[c.spaceInstanceId]?.spaceRevision === c.spaceRevision,
+    "Invalid class kit space"
+  );
+  const applied = s.appliedCommandsById[c.commandId];
+  if (applied)
+    requireContract(
+      applied.status === "applied" && applied.commandCanonical === canonicalStringify(c) && applied.authorityOrder === k.authorityOrder && applied.tick === k.tick,
+      "Class kit applied receipt mismatch"
+    );
+}
+function validateClassKitProgress(a, b) {
+  if (a.classKit)
+    requireContract(canonicalStringify(a.classKit) === canonicalStringify(b.classKit), "Class kit history rewritten");
+}
+
+// src/shared/contracts/settlement_interiors.js
+var SETTLEMENT_INTERIOR_VERSION = "settlement-interior-binding-v1";
+function createTavernBinding({
+  campaignId,
+  settlementId,
+  buildingId,
+  exteriorSpaceId,
+  frontage: frontage2,
+  exteriorDimensions
+}) {
+  for (const id2 of [campaignId, settlementId, buildingId, exteriorSpaceId])
+    if (typeof id2 !== "string" || !id2 || id2.length > 256) throw new TypeError("Invalid binding identity");
+  if (exteriorDimensions?.[0] !== 14 || exteriorDimensions?.[1] !== 12 || !Number.isFinite(frontage2?.x) || !Number.isFinite(frontage2?.y))
+    throw new TypeError("Invalid fitted tavern exterior");
+  const identity = JSON.stringify([SETTLEMENT_INTERIOR_VERSION, campaignId, settlementId, buildingId]), floorSpaces = Object.freeze(
+    Object.fromEntries(["ground", "upper"].map((id2) => [id2, "settlement-interior:" + identity + ":" + id2]))
+  );
+  return Object.freeze({
+    version: SETTLEMENT_INTERIOR_VERSION,
+    recipeVersion: TAVERN_INTERIOR_V1.version,
+    campaignId,
+    settlementId,
+    buildingId,
+    exteriorSpaceId,
+    frontage: Object.freeze({ ...frontage2 }),
+    floorSpaces,
+    identity
+  });
+}
+
+// src/simulation/settlement_interior_transitions.js
+var TAVERN_RECIPE = Object.freeze({
+  floor: tavernFloor,
+  collision: tavernCollision,
+  labels: Object.freeze({
+    enter: "Tavern \xB7 Enter [E]",
+    exit: "Tavern \xB7 Exit [E]",
+    up: "Guest rooms \xB7 Upstairs [E]",
+    down: "Common room \xB7 Downstairs [E]"
+  })
+});
+
+// src/shared/contracts/town_interiors_v1.js
+var TOWN_INTERIORS_VERSION = "town-interiors-v1";
+var same = (a, b) => canonicalStringify(a) === canonicalStringify(b);
+var token = (campaignId, settlementId, buildingId, label2) => [0, 1, 2, 3].map(
+  (lane) => mixPlan(
+    TOWN_INTERIORS_VERSION + "/" + campaignId + "/" + settlementId + "/" + buildingId + "/" + label2 + "/" + lane
+  ).toString(16).padStart(8, "0")
+).join("");
+var recipes = Object.fromEntries(
+  Object.entries(TOWN_INTERIOR_RECIPES).map(([k, r]) => [
+    k,
+    Object.freeze({
+      floor: (id2) => townRecipeFloor(k, id2),
+      collision: (id2) => townRecipeCollision(k, id2),
+      labels: r.labels
+    })
+  ])
+);
+var catalogFor = null;
+var catalog = [];
+var catalogByKey = /* @__PURE__ */ new Map();
+function townInteriorCatalogV1() {
+  const towns = generatedTownsV1();
+  if (catalogFor !== towns) {
+    catalogFor = towns;
+    catalog = towns.flatMap(
+      (t) => townEntrancesV1(t).map(
+        (e) => Object.freeze({
+          settlementId: t.id,
+          buildingId: e.building,
+          recipe: e.recipe,
+          frontage: Object.freeze({ x: e.x, y: e.y })
+        })
+      )
+    );
+    catalogByKey = new Map(catalog.map((e) => [e.settlementId + "|" + e.buildingId, e]));
+  }
+  return catalog;
+}
+var enabled = (s) => s.d9World?.plannedWorld?.worldMaker !== void 0 && Boolean(s.d9World.plannedWorld);
+function installTownInteriors(s) {
+  requireContract(s.d9World?.plannedWorld && !s.d9World.townInteriors, "Town interiors require a fresh planned world");
+  if (!enabled(s) || !townInteriorCatalogV1().length) return;
+  const id2 = s.campaign.campaignId, byId2 = {};
+  for (const e of townInteriorCatalogV1()) {
+    const t = (label2) => token(id2, e.settlementId, e.buildingId, label2), floorSpaces = {}, floorLogicalIds = {};
+    for (const floor of TOWN_INTERIOR_RECIPES[e.recipe].floors) {
+      floorSpaces[floor] = "spi:" + t(floor);
+      floorLogicalIds[floor] = "spc:" + t("logical/" + floor);
+      s.spacesByInstanceId[floorSpaces[floor]] = {
+        spaceId: floorLogicalIds[floor],
+        spaceInstanceId: floorSpaces[floor],
+        spaceRevision: 1,
+        collision: copyWire(townRecipeCollision(e.recipe, floor))
+      };
+    }
+    byId2["loc:" + t("entrance")] = {
+      settlementId: e.settlementId,
+      buildingId: e.buildingId,
+      recipe: e.recipe,
+      floorSpaces,
+      floorLogicalIds
+    };
+  }
+  s.d9World.townInteriors = { version: TOWN_INTERIORS_VERSION, byId: byId2 };
+}
+var townInteriorSpaceIds = (s) => Object.values(s.d9World?.townInteriors?.byId ?? {}).flatMap((r) => Object.values(r.floorSpaces));
+function validateTownInteriors(s) {
+  const w = s.d9World, r = w?.townInteriors;
+  if (!r) return;
+  requireContract(enabled(s), "Town interiors without a seeded world");
+  closedRecord(r, ["version", "byId"]);
+  requireContract(r.version === TOWN_INTERIORS_VERSION, "Town interiors version");
+  const id2 = s.campaign.campaignId, seen = /* @__PURE__ */ new Set();
+  for (const [siteId2, q] of Object.entries(r.byId)) {
+    closedRecord(q, ["settlementId", "buildingId", "recipe", "floorSpaces", "floorLogicalIds"]);
+    const R3 = TOWN_INTERIOR_RECIPES[q.recipe];
+    requireContract(R3 && typeof q.settlementId === "string" && typeof q.buildingId === "string", "Town interior recipe");
+    const t = (label2) => token(id2, q.settlementId, q.buildingId, label2);
+    requireContract(siteId2 === "loc:" + t("entrance"), "Town interior identity drift");
+    closedRecord(q.floorSpaces, R3.floors);
+    closedRecord(q.floorLogicalIds, R3.floors);
+    for (const floor of R3.floors) {
+      requireContract(
+        q.floorSpaces[floor] === "spi:" + t(floor) && q.floorLogicalIds[floor] === "spc:" + t("logical/" + floor) && !seen.has(q.floorSpaces[floor]),
+        "Town interior floor identity drift"
+      );
+      seen.add(q.floorSpaces[floor]);
+      const space = s.spacesByInstanceId[q.floorSpaces[floor]];
+      requireContract(
+        space && space.spaceId === q.floorLogicalIds[floor] && same(space.collision, townRecipeCollision(q.recipe, floor)),
+        "Town interior floor geometry drift"
+      );
+    }
+  }
+  if (generatedTownsV1().length) {
+    const want = townInteriorCatalogV1();
+    requireContract(
+      want.length === Object.keys(r.byId).length && want.every((e) => {
+        const q = r.byId["loc:" + token(id2, e.settlementId, e.buildingId, "entrance")];
+        return q && q.recipe === e.recipe;
+      }),
+      "Town interiors do not match the towns"
+    );
+  }
 }
 
 // src/shared/contracts/world_time_v1.js
@@ -38285,8 +38333,8 @@ var WOODLAND_FORT_PACKAGE = freezeWire({
   reservedSiteId: null
 });
 var W3 = 48;
-var H3 = 36;
-var tiles2 = Array.from({ length: H3 }, () => Array.from({ length: W3 }, () => "1"));
+var H4 = 36;
+var tiles2 = Array.from({ length: H4 }, () => Array.from({ length: W3 }, () => "1"));
 var block = (x, y, width, height) => {
   for (let yy = y; yy < y + height; yy++) for (let xx = x; xx < x + width; xx++) tiles2[yy][xx] = "0";
 };
@@ -38321,10 +38369,10 @@ var blockers = [
   { kind: "thicket", detail: "fort-edge", x: 38, y: 1, width: 2, height: 2 }
 ];
 for (const b of blockers) block(b.x, b.y, b.width, b.height);
-for (let y = 29; y < H3; y++) for (let x = 22; x <= 25; x++) tiles2[y][x] = "1";
-var collision = { tileSize: 32, width: W3, height: H3, tiles: tiles2.map((row2) => row2.join("")) };
+for (let y = 29; y < H4; y++) for (let x = 22; x <= 25; x++) tiles2[y][x] = "1";
+var collision = { tileSize: 32, width: W3, height: H4, tiles: tiles2.map((row2) => row2.join("")) };
 var terrain = Array.from(
-  { length: H3 },
+  { length: H4 },
   (_, y) => Array.from({ length: W3 }, (_2, x) => {
     const left = y <= 15 ? 16 : y <= 20 ? 10 : y <= 26 ? 7 : 11, right = y <= 15 ? 31 : y <= 20 ? 38 : y <= 26 ? 40 : 36;
     const courtyard = y >= 14 && y <= 29 && x >= left && x <= right;
@@ -50368,7 +50416,7 @@ var SPACE_IDS = freezeWire({
   ne: "spc:7a000000000000000000000000000019"
 });
 var W4 = 32;
-var H4 = 26;
+var H5 = 26;
 var TILE3 = 32;
 var sockets = {
   north: { x: 528, y: 48, anchor: { x: 528, y: 112 }, opposite: "south" },
@@ -50485,17 +50533,17 @@ var groves = {
   ]
 };
 function authorSpace([key9, label2, gridX, gridY, anchorId]) {
-  const town = key9 === "town", tiles3 = Array.from({ length: H4 }, () => Array(W4).fill("1"));
-  const terrain2 = Array.from({ length: H4 }, () => Array(W4).fill(town ? "g" : "f"));
+  const town = key9 === "town", tiles3 = Array.from({ length: H5 }, () => Array(W4).fill("1"));
+  const terrain2 = Array.from({ length: H5 }, () => Array(W4).fill(town ? "g" : "f"));
   const blockers2 = [], exits = [];
   function rect(x, y, width, height, kind2, detail = "") {
     blockers2.push({ x, y, width, height, kind: kind2, detail });
     for (let row2 = y; row2 < y + height; row2++) for (let col = x; col < x + width; col++) tiles3[row2][col] = "2";
   }
   rect(0, 0, W4, 1, town ? "fence" : "thicket");
-  rect(0, H4 - 1, W4, 1, town ? "fence" : "thicket");
-  rect(0, 1, 1, H4 - 2, town ? "fence" : "thicket");
-  rect(W4 - 1, 1, 1, H4 - 2, town ? "fence" : "thicket");
+  rect(0, H5 - 1, W4, 1, town ? "fence" : "thicket");
+  rect(0, 1, 1, H5 - 2, town ? "fence" : "thicket");
+  rect(W4 - 1, 1, 1, H5 - 2, town ? "fence" : "thicket");
   for (const link of links) {
     let [exitId, from, side, reciprocalExitId, to, otherSide, roadSegmentId] = link;
     if (key9 === to)
@@ -50525,7 +50573,7 @@ function authorSpace([key9, label2, gridX, gridY, anchorId]) {
   }
   for (let y = 10; y <= 16; y++) for (let x = 13; x <= 19; x++) if (terrain2[y][x] === "f") terrain2[y][x] = "g";
   if (town) {
-    for (let y = 1; y < H4 - 1; y++) for (let x = 15; x <= 17; x++) terrain2[y][x] = "r";
+    for (let y = 1; y < H5 - 1; y++) for (let x = 15; x <= 17; x++) terrain2[y][x] = "r";
     for (let x = 1; x < W4 - 1; x++) for (let y = 12; y <= 14; y++) terrain2[y][x] = "r";
     [
       [3, 6, "The Alder Inn"],
@@ -50551,7 +50599,7 @@ function authorSpace([key9, label2, gridX, gridY, anchorId]) {
     label: label2,
     kind: town ? "settlement" : "woodland",
     grid: { x: gridX, y: gridY },
-    collision: { tileSize: TILE3, width: W4, height: H4, tiles: tiles3.map((row2) => row2.join("")) },
+    collision: { tileSize: TILE3, width: W4, height: H5, tiles: tiles3.map((row2) => row2.join("")) },
     visual: { terrain: terrain2.map((row2) => row2.join("")), blockers: blockers2, atmosphere: town ? "alderwatch" : key9 },
     anchor: { anchorId, partyPositions: party({ x: 528, y: town ? 368 : 432 }) },
     exits,
@@ -52507,7 +52555,8 @@ function validateQuestsV1(root3) {
   );
   for (const [pid, log3] of Object.entries(q.byPlayer)) {
     requireContract(/^ply:[a-f0-9]{32}$/.test(pid), "Quest player identity");
-    closedRecord(log3, ["revision", "active", "boardDone", "folkDone"], ["etc"]);
+    closedRecord(log3, ["revision", "active", "boardDone", "folkDone"], ["etc", "hunter"]);
+    if (log3.hunter !== void 0) validateHunterV1(log3.hunter);
     if (log3.etc !== void 0) {
       requireContract(
         log3.etc && typeof log3.etc === "object" && !Array.isArray(log3.etc) && Object.keys(log3.etc).length <= QUEST_ITEM_POLICY.leftoverKinds,
@@ -52540,8 +52589,13 @@ function validateQuestsV1(root3) {
           "gold",
           "xp"
         ],
-        ["difficulty", "gearGroup", "level", "family", "need", "have"]
+        ["difficulty", "gearGroup", "level", "family", "need", "have", "named", "twist", "fight"]
       );
+      requireContract(
+        (r.named === void 0 || /^[a-z_]{2,40}$/.test(r.named)) && (r.twist === void 0 || r.named !== void 0 && BOUNTY_HUNTS_V1.twists.includes(r.twist)) && (r.fight === void 0 || r.twist !== void 0),
+        "Quest bounty record"
+      );
+      if (r.fight !== void 0) validateBountyFightV1(r.fight);
       requireContract(
         r.kind === "collect" === (r.family !== void 0) && (r.family === void 0 || Boolean(questItemV1(r.family)) && Number.isSafeInteger(r.need) && r.need >= 1 && r.need <= 99 && Number.isSafeInteger(r.have) && r.have >= 0 && r.have <= r.need),
         "Quest collect record"
@@ -53100,9 +53154,9 @@ var CW4 = 32n;
 var CH4 = 26n;
 var T6 = 32;
 var W5 = BigInt(WOODLAND_CAVE_EXTERIOR.width);
-var H5 = BigInt(WOODLAND_CAVE_EXTERIOR.height);
+var H6 = BigInt(WOODLAND_CAVE_EXTERIOR.height);
 var key6 = (x, y) => x + "," + y;
-var inside4 = (x, y, p) => x >= BigInt(p.tileX) && x < BigInt(p.tileX) + W5 && y >= BigInt(p.tileY) && y < BigInt(p.tileY) + H5;
+var inside4 = (x, y, p) => x >= BigInt(p.tileX) && x < BigInt(p.tileX) + W5 && y >= BigInt(p.tileY) && y < BigInt(p.tileY) + H6;
 var caveParcelOwnsWorldPositionD10 = (parcel2, p) => Boolean(
   parcel2 && inside4(
     BigInt(p.chunkX) * CW4 + BigInt(Math.floor(p.localX / T6)),
@@ -53145,7 +53199,7 @@ async function planWoodlandCaveParcelD10({
     const { x, y, d } = queue[i], at2 = await cell(x, y);
     if (!at2 || at2.page.visual.route.centerline[at2.y]?.[at2.x] !== "1") continue;
     if (d >= minRouteTiles && d <= maxRouteTiles && at2.page.region.biome === "woodland") {
-      const left = x - 5n, top = y - H5, x0 = floorDiv(left, CW4), x1 = floorDiv(left + W5 - 1n, CW4), y0 = floorDiv(top, CH4), y1 = floorDiv(top + H5 - 1n, CH4);
+      const left = x - 5n, top = y - H6, x0 = floorDiv(left, CW4), x1 = floorDiv(left + W5 - 1n, CW4), y0 = floorDiv(top, CH4), y1 = floorDiv(top + H6 - 1n, CH4);
       if (x0 === x1 && y0 === y1) {
         const page = await chunk(x0, y0);
         let valid = Boolean(page), woodland = 0, total = 0;
@@ -53156,14 +53210,14 @@ async function planWoodlandCaveParcelD10({
           tileX: String(left),
           tileY: String(top),
           width: Number(W5),
-          height: Number(H5),
+          height: Number(H6),
           orientation: "north-of-road",
           pages: [],
           routeDistanceTiles: d
         };
         if (page) {
           parcel2.pages.push({ chunkX: String(x0), chunkY: String(y0), baseDigest: page.identity.digest });
-          for (let yy = top - 2n; yy < top + H5 + 2n; yy++)
+          for (let yy = top - 2n; yy < top + H6 + 2n; yy++)
             for (let xx = left - 2n; xx < left + W5 + 2n; xx++) {
               const q = await cell(xx, yy);
               if (!q) {
@@ -53172,14 +53226,14 @@ async function planWoodlandCaveParcelD10({
               }
               total++;
               if (q.page.visual.biomes[q.y][q.x] === "w") woodland++;
-              if (xx >= left && xx < left + W5 && yy >= top && yy < top + H5 && q.page.visual.route.centerline[q.y][q.x] === "1")
+              if (xx >= left && xx < left + W5 && yy >= top && yy < top + H6 && q.page.visual.route.centerline[q.y][q.x] === "1")
                 valid = false;
             }
           for (const s of page.sites ?? []) {
             const sx = BigInt(s.entrance.chunkX) * CW4 + BigInt(Math.floor(s.entrance.localX / T6)), sy = BigInt(s.entrance.chunkY) * CH4 + BigInt(Math.floor(s.entrance.localY / T6));
             if (s.siteId === ruinSocket.siteId || inside4(sx, sy, parcel2)) valid = false;
           }
-          for (let yy = top; yy < top + H5; yy++)
+          for (let yy = top; yy < top + H6; yy++)
             for (let xx = left; xx < left + W5; xx++) {
               const p = normalizeWorldPosition({
                 chunkX: String(floorDiv(xx, CW4)),
@@ -53191,7 +53245,7 @@ async function planWoodlandCaveParcelD10({
             }
         }
         if (valid && excludedParcels.some((other) => {
-          const ax = BigInt(other.tileX), ay = BigInt(other.tileY), aw = BigInt(other.width), ah = BigInt(other.height), overlap = left < ax + aw && left + W5 > ax && top < ay + ah && top + H5 > ay, dx = Number(left + W5 / 2n - (ax + aw / 2n)), dy = Number(top + H5 / 2n - (ay + ah / 2n));
+          const ax = BigInt(other.tileX), ay = BigInt(other.tileY), aw = BigInt(other.width), ah = BigInt(other.height), overlap = left < ax + aw && left + W5 > ax && top < ay + ah && top + H6 > ay, dx = Number(left + W5 / 2n - (ax + aw / 2n)), dy = Number(top + H6 / 2n - (ay + ah / 2n));
           return overlap || Math.hypot(dx, dy) < minimumSeparationTiles;
         }))
           valid = false;
@@ -53264,7 +53318,7 @@ function overlayWoodlandCaveParcelD10(chunk, parcel2) {
       }
   const intersects = (b) => {
     const bx = cx + BigInt(b.x), by = cy + BigInt(b.y);
-    return bx < x0 + W5 && bx + BigInt(b.width) > x0 && by < y0 + H5 && by + BigInt(b.height) > y0;
+    return bx < x0 + W5 && bx + BigInt(b.width) > x0 && by < y0 + H6 && by + BigInt(b.height) > y0;
   }, blockers2 = chunk.visual.blockers.filter((b) => !intersects(b));
   for (const b of WOODLAND_CAVE_EXTERIOR.blockers) {
     const gx = x0 + BigInt(b.x), gy = y0 + BigInt(b.y);
@@ -53306,7 +53360,7 @@ var CW5 = 32n;
 var CH5 = 26n;
 var R2 = 8n;
 var W6 = BigInt(WOODLAND_CAVE_EXTERIOR.width);
-var H6 = BigInt(WOODLAND_CAVE_EXTERIOR.height);
+var H7 = BigInt(WOODLAND_CAVE_EXTERIOR.height);
 var T7 = 32;
 var hash20 = (text) => {
   let n = 2166136261;
@@ -53367,14 +53421,14 @@ async function planWoodlandCaveRegionD12_2({ seed, origin: origin2, regionX, reg
     for (let ox = 0n; ox < R2; ox++) {
       const cx = rx * R2 + ox, cy = ry * R2 + oy, page = await chunk(cx, cy);
       if (!page) continue;
-      for (let y = H6 + 1n; y < CH5 - 1n; y++)
+      for (let y = H7 + 1n; y < CH5 - 1n; y++)
         for (let x = 6n; x < CW5 - 6n; x++)
           if (page.visual.route.centerline[Number(y)]?.[Number(x)] === "1") {
-            const left = cx * CW5 + x - 5n, top = cy * CH5 + y - H6;
-            if (left < regionTileX + BigInt(WOODLAND_CAVE_FAMILY_D12_2.placement.regionInteriorMarginTiles) || left + W6 > regionTileX + R2 * CW5 - BigInt(WOODLAND_CAVE_FAMILY_D12_2.placement.regionInteriorMarginTiles) || top < regionTileY + BigInt(WOODLAND_CAVE_FAMILY_D12_2.placement.regionInteriorMarginTiles) || top + H6 > regionTileY + R2 * CH5 - BigInt(WOODLAND_CAVE_FAMILY_D12_2.placement.regionInteriorMarginTiles))
+            const left = cx * CW5 + x - 5n, top = cy * CH5 + y - H7;
+            if (left < regionTileX + BigInt(WOODLAND_CAVE_FAMILY_D12_2.placement.regionInteriorMarginTiles) || left + W6 > regionTileX + R2 * CW5 - BigInt(WOODLAND_CAVE_FAMILY_D12_2.placement.regionInteriorMarginTiles) || top < regionTileY + BigInt(WOODLAND_CAVE_FAMILY_D12_2.placement.regionInteriorMarginTiles) || top + H7 > regionTileY + R2 * CH5 - BigInt(WOODLAND_CAVE_FAMILY_D12_2.placement.regionInteriorMarginTiles))
               continue;
             let woodland = 0, total = 0, valid = true;
-            for (let yy = top - 2n; yy < top + H6 + 2n; yy++)
+            for (let yy = top - 2n; yy < top + H7 + 2n; yy++)
               for (let xx = left - 2n; xx < left + W6 + 2n; xx++) {
                 const qcx = floorDiv(xx, CW5), qcy = floorDiv(yy, CH5), q = await chunk(qcx, qcy);
                 if (!q) {
@@ -53384,15 +53438,15 @@ async function planWoodlandCaveRegionD12_2({ seed, origin: origin2, regionX, reg
                 const lx = Number(xx - qcx * CW5), ly = Number(yy - qcy * CH5);
                 total++;
                 if (q.visual.biomes[ly][lx] === "w") woodland++;
-                if (xx >= left && xx < left + W6 && yy >= top && yy < top + H6 && q.visual.route.centerline[ly][lx] === "1")
+                if (xx >= left && xx < left + W6 && yy >= top && yy < top + H7 && q.visual.route.centerline[ly][lx] === "1")
                   valid = false;
               }
             if (!valid || woodland * 4 < total * 3) continue;
-            const provisional = { tileX: String(left), tileY: String(top), width: Number(W6), height: Number(H6) };
+            const provisional = { tileX: String(left), tileY: String(top), width: Number(W6), height: Number(H7) };
             if (existingParcels.some((p) => {
               if (!p?.tileX) return false;
-              const ax = BigInt(p.tileX), ay = BigInt(p.tileY), aw = BigInt(p.width ?? (p.pages?.length === 4 ? 48 : 12)), ah = BigInt(p.height ?? (p.pages?.length === 4 ? 36 : 9)), dx = Number(left + W6 / 2n - (ax + aw / 2n)), dy = Number(top + H6 / 2n - (ay + ah / 2n));
-              return left < ax + aw && left + W6 > ax && top < ay + ah && top + H6 > ay || Math.hypot(dx, dy) < WOODLAND_CAVE_FAMILY_D12_2.placement.minimumSeparationTiles;
+              const ax = BigInt(p.tileX), ay = BigInt(p.tileY), aw = BigInt(p.width ?? (p.pages?.length === 4 ? 48 : 12)), ah = BigInt(p.height ?? (p.pages?.length === 4 ? 36 : 9)), dx = Number(left + W6 / 2n - (ax + aw / 2n)), dy = Number(top + H7 / 2n - (ay + ah / 2n));
+              return left < ax + aw && left + W6 > ax && top < ay + ah && top + H7 > ay || Math.hypot(dx, dy) < WOODLAND_CAVE_FAMILY_D12_2.placement.minimumSeparationTiles;
             }))
               continue;
             if (page.sites.some(
@@ -53406,7 +53460,7 @@ async function planWoodlandCaveRegionD12_2({ seed, origin: origin2, regionX, reg
             const nearDistance = existingParcels.length ? Math.min(
               ...existingParcels.filter((p) => p?.tileX !== void 0).map((p) => {
                 const px = BigInt(p.tileX) + BigInt(p.width ?? 12) / 2n, py = BigInt(p.tileY) + BigInt(p.height ?? 9) / 2n;
-                return Math.hypot(Number(left + W6 / 2n - px), Number(top + H6 / 2n - py));
+                return Math.hypot(Number(left + W6 / 2n - px), Number(top + H7 / 2n - py));
               })
             ) : Infinity;
             candidates.push({
@@ -53416,7 +53470,7 @@ async function planWoodlandCaveRegionD12_2({ seed, origin: origin2, regionX, reg
               road: { x: cx * CW5 + x, y: cy * CH5 + y },
               score: hash20(`${seed}/${regionX}/${regionY}/${left}/${top}`),
               nearDistance,
-              direction: compass(left + W6 / 2n, top + H6 / 2n, centerX, centerY)
+              direction: compass(left + W6 / 2n, top + H7 / 2n, centerX, centerY)
             });
           }
     }
@@ -53426,7 +53480,7 @@ async function planWoodlandCaveRegionD12_2({ seed, origin: origin2, regionX, reg
   const chosen = [];
   for (const c of candidates) {
     if (chosen.some((p) => {
-      const dx = Number(c.left + W6 / 2n - (p.left + W6 / 2n)), dy = Number(c.top + H6 / 2n - (p.top + H6 / 2n));
+      const dx = Number(c.left + W6 / 2n - (p.left + W6 / 2n)), dy = Number(c.top + H7 / 2n - (p.top + H7 / 2n));
       return Math.hypot(dx, dy) < WOODLAND_CAVE_FAMILY_D12_2.placement.minimumSeparationTiles || desired > 1 && p.direction === c.direction;
     }))
       continue;
@@ -53492,7 +53546,7 @@ async function planWoodlandCaveRegionD12_2({ seed, origin: origin2, regionX, reg
       tileX: String(c.left),
       tileY: String(c.top),
       width: Number(W6),
-      height: Number(H6),
+      height: Number(H7),
       orientation: "north-of-road",
       pages: [{ chunkX: c.page.chunkX, chunkY: c.page.chunkY, baseDigest: c.page.identity.digest }],
       roadAnchor: { tileX: String(c.road.x), tileY: String(c.road.y) },
@@ -61884,7 +61938,7 @@ function validateSeatChangeV1(a, b) {
 
 // src/shared/generation/site_discovery_d9.js
 var W7 = 32n;
-var H7 = 26n;
+var H8 = 26n;
 var stepForSide = (side) => side === "west" ? [-1n, 0n] : side === "east" ? [1n, 0n] : side === "north" ? [0n, -1n] : [0n, 1n];
 var key8 = (x, y) => x + "," + y;
 var chunkKey = (x, y) => x + "," + y;
@@ -61907,7 +61961,7 @@ async function findWoodlandSiteCluesD9({ seed, origin: origin2, maxRouteTiles = 
   );
   const chunks2 = /* @__PURE__ */ new Map(), graphs = /* @__PURE__ */ new Map();
   async function chunkAt(gx, gy) {
-    const cx = floorDiv(gx, W7), cy = floorDiv(gy, H7), id2 = chunkKey(cx, cy);
+    const cx = floorDiv(gx, W7), cy = floorDiv(gy, H8), id2 = chunkKey(cx, cy);
     if (cx >= 0n && cy >= 0n && cx < BigInt(origin2.originWidthChunks) && cy < BigInt(origin2.originHeightChunks))
       return null;
     if (!chunks2.has(id2))
@@ -61936,7 +61990,7 @@ async function findWoodlandSiteCluesD9({ seed, origin: origin2, maxRouteTiles = 
   async function graphAt(cx, cy) {
     const id2 = chunkKey(cx, cy);
     if (graphs.has(id2)) return graphs.get(id2);
-    const chunk = await chunkAt(cx * W7, cy * H7);
+    const chunk = await chunkAt(cx * W7, cy * H8);
     if (!chunk) {
       graphs.set(id2, null);
       return null;
@@ -61969,9 +62023,9 @@ async function findWoodlandSiteCluesD9({ seed, origin: origin2, maxRouteTiles = 
     return graph;
   }
   async function search(opening) {
-    const start = centerOutside(opening), cx = floorDiv(start.x, W7), cy = floorDiv(start.y, H7), graph = await graphAt(cx, cy);
+    const start = centerOutside(opening), cx = floorDiv(start.x, W7), cy = floorDiv(start.y, H8), graph = await graphAt(cx, cy);
     requireContract(graph, "Origin egress points into reserved history");
-    const sx = Number(start.x - cx * W7), sy = Number(start.y - cy * H7);
+    const sx = Number(start.x - cx * W7), sy = Number(start.y - cy * H8);
     requireContract(
       graph.chunk.visual.route.centerline[sy]?.[sx] === "1",
       "Origin egress is not connected to its generated route"
@@ -61993,7 +62047,7 @@ async function findWoodlandSiteCluesD9({ seed, origin: origin2, maxRouteTiles = 
       if (!currentGraph) continue;
       const point13 = currentGraph.points[current.pointName];
       if (point13?.site) {
-        const targetX = current.cx * W7 + BigInt(point13.x), targetY = current.cy * H7 + BigInt(point13.y);
+        const targetX = current.cx * W7 + BigInt(point13.x), targetY = current.cy * H8 + BigInt(point13.y);
         return freezeWire({
           side: opening.side,
           start: { tileX: String(start.x), tileY: String(start.y) },
@@ -62077,7 +62131,7 @@ async function planFunctionalSiteBootstrapD9({ seed, origin: origin2, maxRouteTi
     queue.push({ x, y, d, side });
   };
   for (const opening of [...origin2.egress.openings].sort((a, b) => a.side.localeCompare(b.side))) {
-    const start2 = centerOutside(opening), cx = floorDiv(start2.x, W7), cy = floorDiv(start2.y, H7), chunk = await chunkAt(cx, cy), x = Number(start2.x - cx * W7), y = Number(start2.y - cy * H7);
+    const start2 = centerOutside(opening), cx = floorDiv(start2.x, W7), cy = floorDiv(start2.y, H8), chunk = await chunkAt(cx, cy), x = Number(start2.x - cx * W7), y = Number(start2.y - cy * H8);
     requireContract(
       chunk && chunk.visual.route.centerline[y]?.[x] === "1",
       "Origin egress is not connected to its generated route"
@@ -62087,7 +62141,7 @@ async function planFunctionalSiteBootstrapD9({ seed, origin: origin2, maxRouteTi
   search: for (let cursor = 0; cursor < queue.length; cursor++) {
     const current = queue[cursor], id2 = key8(current.x, current.y), best = seen.get(id2);
     if (!best || best.d !== current.d || best.side !== current.side || current.d > maxRouteTiles) continue;
-    const cx = floorDiv(current.x, W7), cy = floorDiv(current.y, H7), chunk = await chunkAt(cx, cy), x = Number(current.x - cx * W7), y = Number(current.y - cy * H7);
+    const cx = floorDiv(current.x, W7), cy = floorDiv(current.y, H8), chunk = await chunkAt(cx, cy), x = Number(current.x - cx * W7), y = Number(current.y - cy * H8);
     if (!chunk || chunk.visual.route.centerline[y]?.[x] !== "1") continue;
     for (const site of chunk.sites ?? []) {
       const sx = Math.floor(site.entrance.localX / D9_PROFILE.tileSize), sy = Math.floor(site.entrance.localY / D9_PROFILE.tileSize);
@@ -62112,9 +62166,9 @@ async function planFunctionalSiteBootstrapD9({ seed, origin: origin2, maxRouteTi
       [0n, 1n],
       [0n, -1n]
     ]) {
-      const nx = current.x + dx, ny = current.y + dy, ncx = floorDiv(nx, W7), ncy = floorDiv(ny, H7), next = await chunkAt(ncx, ncy);
+      const nx = current.x + dx, ny = current.y + dy, ncx = floorDiv(nx, W7), ncy = floorDiv(ny, H8), next = await chunkAt(ncx, ncy);
       if (!next) continue;
-      const lx = Number(nx - ncx * W7), ly = Number(ny - ncy * H7);
+      const lx = Number(nx - ncx * W7), ly = Number(ny - ncy * H8);
       if (next.visual.route.centerline[ly]?.[lx] === "1") enqueue(nx, ny, current.d + 1, current.side, id2);
     }
   }
@@ -62158,7 +62212,7 @@ async function planFunctionalSiteBootstrapD9({ seed, origin: origin2, maxRouteTi
   route.reverse();
   const target = bootstrap ?? existing.site, targetCell = {
     x: BigInt(target.entrance.chunkX) * W7 + BigInt(Math.floor(target.entrance.localX / D9_PROFILE.tileSize)),
-    y: BigInt(target.entrance.chunkY) * H7 + BigInt(Math.floor(target.entrance.localY / D9_PROFILE.tileSize))
+    y: BigInt(target.entrance.chunkY) * H8 + BigInt(Math.floor(target.entrance.localY / D9_PROFILE.tileSize))
   }, start = route[0];
   const clue = {
     side: selected.side,

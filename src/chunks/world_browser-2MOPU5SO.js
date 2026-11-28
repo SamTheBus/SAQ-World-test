@@ -1,7 +1,7 @@
 import {
   createLocalIndexedDbCampaignStore,
   createWorldSimulation
-} from "./chunk-C3DQY4NZ.js";
+} from "./chunk-7RBYMCNC.js";
 
 // src/host/local_authority_host.js
 function createLocalAuthorityHost(initialState) {

@@ -90,6 +90,8 @@ import {
   BOSS_STATUS_D12_5A_VERSION,
   BOSS_TIER_BONUS,
   BOSS_TIER_KILLS,
+  BOUNTY_HUNTS_V1,
+  BOUNTY_TWIST_TEXT_V1,
   BREATH_REST_TICKS,
   BRIMSTONE,
   BRIMSTONE_ID,
@@ -1005,6 +1007,9 @@ import {
   bossPageFor,
   bossTier,
   boundedCombatInteger,
+  bountyMarksV1,
+  bountyTwistMetV1,
+  bountyTwistV1,
   brimstoneLineClear,
   brimstoneVentArms,
   brimstoneVentContains,
@@ -1339,6 +1344,7 @@ import {
   normalizeWorldPosition,
   noteAreaBossV1,
   nounLookType,
+  observeBountyFightsV1,
   observeSiteRunEpisodesD13B,
   oldwardAreaDefinition,
   oldwardSpace,
@@ -1365,6 +1371,7 @@ import {
   participantGroundCoverageReadyD9,
   participantGroundCoverageRefreshDueD9,
   participantWindowsD9,
+  payBountyMarksV1,
   pendingPrimaryHits,
   personalFinaleClaimD13D_G1,
   pipCostFor,
@@ -1624,6 +1631,7 @@ import {
   validateBestiaryBonusV1,
   validateBestiaryRootV1,
   validateBossCombatD12_5A,
+  validateBountyFightV1,
   validateCampaignState,
   validateCampaignTavern,
   validateClassSkillState,
@@ -1644,6 +1652,7 @@ import {
   validateFunctionalSiteStateD9,
   validateHex,
   validateHuntV1,
+  validateHunterV1,
   validateId,
   validateInteger,
   validateInventoryProgress,
@@ -1722,7 +1731,7 @@ import {
   worldTimeAtTick,
   wrathDamageV1,
   xpAtLevel
-} from "./chunk-C3DQY4NZ.js";
+} from "./chunk-7RBYMCNC.js";
 
 // src/storage/bestiary_store_v1.js
 var bestiaryStoreKey = (channel2) => `${channel2}saq-world-bestiary-v1`;
@@ -152198,7 +152207,8 @@ function validateQuestsV1(root6) {
   );
   for (const [pid, log2] of Object.entries(q2.byPlayer)) {
     requireContract(/^ply:[a-f0-9]{32}$/.test(pid), "Quest player identity");
-    closedRecord(log2, ["revision", "active", "boardDone", "folkDone"], ["etc"]);
+    closedRecord(log2, ["revision", "active", "boardDone", "folkDone"], ["etc", "hunter"]);
+    if (log2.hunter !== void 0) validateHunterV1(log2.hunter);
     if (log2.etc !== void 0) {
       requireContract(
         log2.etc && typeof log2.etc === "object" && !Array.isArray(log2.etc) && Object.keys(log2.etc).length <= QUEST_ITEM_POLICY.leftoverKinds,
@@ -152231,8 +152241,13 @@ function validateQuestsV1(root6) {
           "gold",
           "xp"
         ],
-        ["difficulty", "gearGroup", "level", "family", "need", "have"]
+        ["difficulty", "gearGroup", "level", "family", "need", "have", "named", "twist", "fight"]
       );
+      requireContract(
+        (r.named === void 0 || /^[a-z_]{2,40}$/.test(r.named)) && (r.twist === void 0 || r.named !== void 0 && BOUNTY_HUNTS_V1.twists.includes(r.twist)) && (r.fight === void 0 || r.twist !== void 0),
+        "Quest bounty record"
+      );
+      if (r.fight !== void 0) validateBountyFightV1(r.fight);
       requireContract(
         r.kind === "collect" === (r.family !== void 0) && (r.family === void 0 || Boolean(questItemV1(r.family)) && Number.isSafeInteger(r.need) && r.need >= 1 && r.need <= 99 && Number.isSafeInteger(r.have) && r.have >= 0 && r.have <= r.need),
         "Quest collect record"
@@ -152351,7 +152366,10 @@ function bountyOffersForV1(state2, settlementId) {
         state2.d9World.plannedWorld.assetHash,
         settlementId,
         day
-      )
+      ).map((o) => {
+        const twist = bountyTwistV1(state2.d9World.plannedWorld.assetHash + "/" + o.id, o.named);
+        return twist ? { ...o, twist } : o;
+      })
     );
   }
   return bountyCache.get(key4);
@@ -152543,7 +152561,9 @@ function applyQuestActionV1(state2, player, payload) {
       difficulty: o.difficulty,
       gearGroup: o.gearGroup,
       level,
-      ...o.kind === "collect" ? { family: o.family, need: o.need, have: 0 } : {}
+      ...o.kind === "collect" ? { family: o.family, need: o.need, have: 0 } : {},
+      ...o.bounty && o.named ? { named: o.named } : {},
+      ...o.bounty && o.named && o.twist ? { twist: o.twist } : {}
     });
     return null;
   }
@@ -152572,6 +152592,7 @@ function applyQuestActionV1(state2, player, payload) {
     return null;
   }
   const xp = pay3(state2, player, rec);
+  payBountyMarksV1(log2, rec);
   finish(log2, rec, state2.tick);
   return xp;
 }
@@ -152666,6 +152687,7 @@ function shown(state2, rec, player) {
     gear: gearShown(lv, recDifficulty(rec), rec.gearGroup ?? "any", player),
     where: whereOf(rec, n),
     ...collectShown(rec),
+    ...bountyShown(rec),
     target: {
       id: rec.target,
       x: circle6.x,
@@ -152686,6 +152708,14 @@ function whereOf(o, n) {
   const label7 = o.kind === "carry" ? n.dest ?? "A town to the " + dir : o.kind === "collect" ? (questItemV1(o.family)?.creatures ?? "They") + " roam" : WHERE_LABEL[o.kind] ?? n.label ?? "";
   return { label: label7, dir, feet };
 }
+var bountyShown = (r) => {
+  if (!r.named) return {};
+  const t = r.twist ? BOUNTY_TWIST_TEXT_V1[r.twist] : null, met = r.status === "ready" ? bountyTwistMetV1(r) : null;
+  return {
+    marks: bountyMarksV1(r.named),
+    ...t ? { twist: { id: r.twist, name: t.name, ask: t.ask, pay: t.pay, bonus: BOUNTY_HUNTS_V1.bonus[r.twist], met } } : {}
+  };
+};
 var offerShown = (state2, o, player, stateOf) => {
   const level = questLevelV1(player.progression?.level ?? 1), reward = questRewardV1(o.source, o.kind, level, o.difficulty), n = names(state2, o), text3 = questTextV1({ ...o, status: "active" }, n);
   return {
@@ -152701,7 +152731,8 @@ var offerShown = (state2, o, player, stateOf) => {
     gear: gearShown(level, o.difficulty, o.gearGroup, player),
     state: stateOf,
     where: whereOf(o, n),
-    ...collectShown({ ...o, have: 0 })
+    ...collectShown({ ...o, have: 0 }),
+    ...o.bounty ? bountyShown(o) : {}
   };
 };
 function local3(state2, tile2) {
@@ -152721,6 +152752,7 @@ function projectQuestsV1(state2, player, actor, serviceNpcs = []) {
     revision: log2.revision,
     active: log2.active.map((r) => shown(state2, r, player)),
     leftovers,
+    hunter: { marks: log2.hunter?.marks ?? 0, earned: log2.hunter?.earned ?? 0 },
     boards: [],
     folk: {}
   };
@@ -175306,6 +175338,7 @@ function createActivitySimulation(initialState, { measure: measure2 = (_name, fn
         }
       }
       completeWorldEvents(state2);
+      observeBountyFightsV1(state2);
       advanceQuestsV1(state2);
       for (const p of syncVigorV1(state2)) progression.resolvedStats(p.entityId);
       observeSiteRunEpisodesD13B(state2);
@@ -185325,6 +185358,16 @@ var CSS3 = `
 .qb-drops{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:5px;background:#e9d9b4;font-size:13px;line-height:1.3}
 .qb-drops em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a5a2e}
 .qb-drops b{color:#8a2f12}
+.qb-twist{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:6px;background:#8c2414;color:#f6e7c4;font-size:13px;line-height:1.3}
+.qb-twist em{font-style:normal;font-weight:800;letter-spacing:.04em;color:#ffd38a}
+.qb-twist b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.qb-twist.is-met{background:#2f6b33}.qb-twist.is-met em{color:#c9f2a8}
+.qb-twist.is-missed{background:#5a4a3c}
+.qb-marks{display:flex;align-items:center;gap:7px;margin:0;padding:5px 9px;border-radius:6px;background:#f3e3c4;color:#3a2a1c;font-size:13px}
+.qb-marks b{color:#8c2414;font-weight:800}
+.qb-marks small{opacity:.75}
+.qb-markic{display:grid;width:20px;height:20px}.qb-markic svg{width:20px;height:20px}
+.qb-have{background:#2a1d12;color:#f3e3c4}.qb-have b{color:#ffb39a}
 .qb-diff{position:absolute;right:12px;top:12px;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;font-size:11px;font-weight:800;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
 .qb-diff.easy{color:#2f7a3a;background:#e3f2dc}.qb-diff.normal{color:#9a6a12;background:#fbeccc}.qb-diff.hard{color:#a8322d;background:#f8dcd6}
 .qb-card.has-diff .qb-kind{padding-right:84px}
@@ -185558,6 +185601,26 @@ function createQuestUiV1({
     return s.firstChild;
   };
   const bagIds = () => new Set(Object.keys(readModel().inventory?.itemsById ?? {}));
+  const MARK_SVG = '<svg viewBox="0 0 24 24" fill="#e2564a" stroke="#2a1d12" stroke-width="1.2"><path d="M12 2l3 5 6 1-4 5 1 7-6-3-6 3 1-7-4-5 6-1z"/><circle cx="12" cy="11" r="2.6" fill="#ffe2a8"/></svg>';
+  function marksLine(o) {
+    const m = el3("p", null, "qb-marks");
+    const ic = el3("span", null, "qb-markic");
+    ic.innerHTML = MARK_SVG;
+    m.append(ic, el3("b", "+" + o.marks + " Marks"));
+    if (o.twist) m.append(el3("small", "+" + o.twist.bonus + " with the twist"));
+    return m;
+  }
+  function twistLine(o) {
+    const t = el3(
+      "div",
+      null,
+      "qb-twist" + (o.twist.met === true ? " is-met" : o.twist.met === false ? " is-missed" : "")
+    );
+    t.append(el3("em", "Twist: " + o.twist.name), el3("span", o.twist.ask + ". " + o.twist.pay + "."));
+    if (o.twist.met === true) t.append(el3("b", "Twist met"));
+    else if (o.twist.met === false) t.append(el3("b", "Twist missed: base reward only"));
+    return t;
+  }
   function gotReward(a, before) {
     let tries = 0;
     const look = () => {
@@ -185587,6 +185650,10 @@ function createQuestUiV1({
       "+" + Number(a.xp).toLocaleString("en-US") + " XP",
       "Experience"
     );
+    if (a.marks) {
+      const paid = a.marks + (a.twist?.met ? a.twist.bonus : 0);
+      row2("qz-marks", MARK_SVG, "+" + paid + " Marks", a.twist?.met ? "Bounty Marks, twist met" : "Bounty Marks");
+    }
     if (item2) {
       const d = itemDefinition(item2) ?? {}, tier2 = item2.generated?.rarityTier ?? d.rarityTier ?? 0, url = itemIconUrl(item2, doc), img = url ? el3("img") : null;
       if (img) {
@@ -185819,7 +185886,10 @@ function createQuestUiV1({
         act(carry ? "deliver" : "turnIn", a.id, () => gotReward(a, before));
       });
       go.classList.add("qb-take");
-      c.append(rewardPanel(a.gold, a.xp, a.gear, { diff: a.difficulty }), go);
+      if (a.twist) c.append(twistLine(a));
+      c.append(rewardPanel(a.gold, a.xp, a.gear, { diff: a.difficulty }));
+      if (a.marks) c.append(marksLine({ ...a, twist: a.twist?.met ? a.twist : null }));
+      c.append(go);
     }
     const offerCard = (o, label7) => {
       const open3 = o.state !== "taken" && o.state !== "done", c = card(
@@ -185835,6 +185905,7 @@ function createQuestUiV1({
         d.append(el3("em", "Can drop"), el3("b", o.drops.join(", ")));
         c.append(d);
       }
+      if (o.twist && open3) c.append(twistLine(o));
       if (o.state === "taken") {
         stamp8(c, "Taken", "taken");
         const on = cur?.id === o.id;
@@ -185856,6 +185927,7 @@ function createQuestUiV1({
       } else {
         if (o.difficulty) c.prepend(el3("span", DIFF_LABEL[o.difficulty], "qb-diff " + o.difficulty));
         c.append(steps7(o), rewardPanel(o.gold, o.xp, o.gear, { grow: true }));
+        if (o.marks) c.append(marksLine(o));
         const go = button3(
           o.bounty ? "Take this bounty" : "Take this quest",
           () => act("take", o.id, () => {
@@ -185886,6 +185958,13 @@ function createQuestUiV1({
             "qb-lede"
           )
         );
+        if (q2.hunter) {
+          const have = el3("p", null, "qb-marks qb-have");
+          const ic = el3("span", null, "qb-markic");
+          ic.innerHTML = MARK_SVG;
+          have.append(ic, el3("b", q2.hunter.marks + " Marks"), el3("small", "Bounties pay Marks"));
+          body6.append(have);
+        }
         for (const o of b.bounties) offerCard(o, "Bounty");
       }
     } else {
@@ -186296,7 +186375,9 @@ function createQuestUiV1({
     );
     step3.append(el3("span", null, "dot"), sv);
     d.append(step3);
+    if (a.twist) d.append(twistLine(a));
     d.append(rewardPanel(a.gold, a.xp, a.gear, { diff: a.difficulty, grow: !ready }));
+    if (a.marks) d.append(marksLine(a));
     const acts = el3("div", null, "qp-acts"), btn = (label7, cls, fn) => {
       const b = el3("button", label7, cls);
       b.type = "button";
