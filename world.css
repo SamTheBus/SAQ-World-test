@@ -2787,3 +2787,9 @@ html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-text::after{con
 .moment-v2-chip[data-reward=attribute] .moment-v2-chip-words b{color:color-mix(in srgb,var(--chip) 45%,#fff)}
 .moment-v2-chip-words small{font:800 11.5px/1.2 var(--ui2-body);color:#dde2ec;white-space:nowrap;margin-top:2px}
 @keyframes mo2-chip{from{opacity:0;transform:translateY(10px) scale(.7)}}
+/* Map boss faces (Sammy 2026-11-28): a boss not beaten yet is a gray silhouette with a "Not beaten yet" line; once
+   beaten the card lists what it can drop. */
+html body .m2-sheet .m2-boss>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body .m2-sheet .m2-boss small.m2-boss-note{color:#aab2bf!important;font-weight:800!important}
+html body .m2-sheet .m2-boss-drops{margin:3px 0 0;display:flex;flex-direction:column;gap:1px;font:800 12.5px/1.3 var(--ui2-body);color:#ffcf9a}
+html body .m2-sheet .m2-boss-drops em{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ui2-gold-hi)}

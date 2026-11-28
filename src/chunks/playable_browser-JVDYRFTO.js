@@ -279049,14 +279049,22 @@ function bounds2(c) {
       }
   return x1 < 0 ? null : { x0, y0, x1, y1 };
 }
-function bossPortraitV1(boss, size, { document: doc = globalThis.document, ratio = 1, square = false } = {}) {
+function bossPortraitV1(boss, size, { document: doc = globalThis.document, ratio = 1, square = false, silhouette = false } = {}) {
   if (!boss || !boss.bossId && !boss.family && !boss.creature) return null;
-  const px7 = Math.max(8, Math.round(size * ratio)), key4 = (boss.creature ? "c:" + boss.creature : boss.family ?? boss.bossId) + "/" + px7 + (square ? "/sq" : "");
+  const px7 = Math.max(8, Math.round(size * ratio)), key4 = (boss.creature ? "c:" + boss.creature : boss.family ?? boss.bossId) + "/" + px7 + (square ? "/sq" : "") + (silhouette ? "/sil" : "");
   if (cache7.has(key4)) return cache7.get(key4);
   let out5 = null;
   const stage2 = make(doc, STAGE, STAGE);
   if (stage2 && paintBoss(stage2.getContext("2d"), boss)) {
     const b = bounds2(stage2);
+    if (b && silhouette) {
+      const sc2 = stage2.getContext("2d");
+      sc2.save();
+      sc2.globalCompositeOperation = "source-in";
+      sc2.fillStyle = "#8a9099";
+      sc2.fillRect(0, 0, stage2.width, stage2.height);
+      sc2.restore();
+    }
     if (b) {
       out5 = make(doc, px7, px7);
       const x = out5.getContext("2d"), R19 = px7 / 2, w = b.x1 - b.x0, h = b.y1 - b.y0, side = Math.max(Math.min(w, h * 1.75), h * 0.92) * 1.06, cx = (b.x0 + b.x1) / 2 + (w > side ? (w - side) * 0.25 : 0), cy2 = b.y0 + Math.min(h, side) * 0.5;
@@ -279069,8 +279077,8 @@ function bossPortraitV1(boss, size, { document: doc = globalThis.document, ratio
         x.arc(R19, R19, R19 * 0.86, 0, Math.PI * 2);
         x.clip();
         const g = x.createRadialGradient(R19, R19 * 0.8, R19 * 0.1, R19, R19, R19);
-        g.addColorStop(0, "#5b4a35");
-        g.addColorStop(1, "#241a12");
+        g.addColorStop(0, silhouette ? "#4a4f57" : "#5b4a35");
+        g.addColorStop(1, silhouette ? "#1d2026" : "#241a12");
         x.fillStyle = g;
         x.fillRect(0, 0, px7, px7);
         x.imageSmoothingEnabled = true;
@@ -279082,7 +279090,7 @@ function bossPortraitV1(boss, size, { document: doc = globalThis.document, ratio
         x.arc(R19, R19, R19 * 0.88, 0, Math.PI * 2);
         x.stroke();
         x.lineWidth = Math.max(1, px7 * 0.04);
-        x.strokeStyle = "#e2b85a";
+        x.strokeStyle = silhouette ? "#a7adb6" : "#e2b85a";
         x.beginPath();
         x.arc(R19, R19, R19 * 0.88, 0, Math.PI * 2);
         x.stroke();
@@ -293016,8 +293024,8 @@ function siteBossV1(site) {
       else if (fam === "cave" && tier2 !== "small" && arachnidTreantCaveHereV1(r)) out5 = world("arachnid_treant");
       else {
         const e = siteEndSpecV1(last), lesser = e?.named && LESSER_BOSSES_V1[e.named], elite = e?.named && NAMED_ELITES_V1[e.named];
-        if (lesser) out5 = { family: lesser.family, name: title(lesser.label), rank: "lesser" };
-        else if (elite) out5 = { creature: elite.family, name: title(elite.label), rank: "named" };
+        if (lesser) out5 = { id: lesser.id, family: lesser.family, name: title(lesser.label), rank: "lesser" };
+        else if (elite) out5 = { id: elite.id, creature: elite.family, name: title(elite.label), rank: "named" };
       }
     }
   } catch {
@@ -293027,6 +293035,17 @@ function siteBossV1(site) {
   return out5;
 }
 var resetSiteBossesV1 = () => cache10.clear();
+function siteBossBeatenV1(boss, album) {
+  if (!boss || !album?.bosses) return false;
+  const page = boss.rank === "lesser" ? boss.id : boss.bossId ? bossPageFor(boss.bossId) ?? boss.bossId : null;
+  return Boolean(page && album.bosses[page] > 0);
+}
+function siteBossUniquesV1(boss) {
+  const id2 = boss?.id ?? boss?.bossId;
+  if (!id2) return [];
+  const page = bossPageFor(id2) ?? id2;
+  return Object.values(UNIQUE_ITEMS).filter((u) => u.from === id2 || u.from && (bossPageFor(u.from) ?? u.from) === page).map((u) => u.name);
+}
 
 // src/client/atlas_map_v2.js
 var KNEEL_MS = 3e3;
@@ -293338,8 +293357,10 @@ function createAtlasMapV2({
         band: s.band,
         site: s,
         done: seen6 && states[s.id]?.state === "completed",
-        // Sammy 2026-11-24: a found dungeon's lesser boss or named enemy shows at once; other bosses once cleared.
-        boss: seen6 && (states[s.id]?.state === "completed" || siteBossV1(s)?.rank) ? siteBossV1(s) : null,
+        // Sammy 2026-11-28: every found dungeon shows its boss, a gray silhouette until beaten; colored with the
+        // green tick once this site is cleared (colored too once that boss has fallen anywhere).
+        boss: seen6 ? siteBossV1(s) : null,
+        bossLit: seen6 && (states[s.id]?.state === "completed" || siteBossBeatenV1(siteBossV1(s), model.bestiary?.album)),
         travel: seen6,
         rumored: !seen6
       });
@@ -294116,15 +294137,28 @@ function createAtlasMapV2({
     sheet3.append(status);
     if (m.unknown) sheet3.append(el3("p", "m2-note", "Reach it to learn its name and unlock fast travel."));
     if (m.kind === "site" && m.boss) {
-      const pic = bossPortraitV1(m.boss, 52, { document: doc, ratio: Math.min(2, env.devicePixelRatio || 1) }), row2 = el3("div", "m2-boss"), words = el3("div");
+      const pic = bossPortraitV1(m.boss, 52, {
+        document: doc,
+        ratio: Math.min(2, env.devicePixelRatio || 1),
+        silhouette: !m.bossLit
+      }), row2 = el3("div", "m2-boss"), words = el3("div");
       words.append(
         el3(
           "small",
           void 0,
           m.boss.rank === "lesser" ? "Lesser boss" : m.boss.rank === "named" ? "Named enemy" : "Boss"
         ),
-        el3("strong", void 0, m.boss.name)
+        el3("strong", void 0, m.bossLit || m.boss.rank ? m.boss.name : "Unknown boss")
       );
+      if (!m.bossLit) words.append(el3("small", "m2-boss-note", "Not beaten yet"));
+      else {
+        const drops2 = siteBossUniquesV1(m.boss);
+        if (drops2.length) {
+          const d2 = el3("p", "m2-boss-drops");
+          d2.append(el3("em", void 0, "Can drop"), el3("span", void 0, drops2.join(", ")));
+          words.append(d2);
+        }
+      }
       if (pic) {
         const c = el3("canvas");
         c.width = pic.width;
@@ -294291,7 +294325,7 @@ function createAtlasMapV2({
         c.arc(q2.x, q2.y, r + 7.6, 0, 7);
         c.stroke();
       }
-      const face5 = m.boss && !far2 ? bossPortraitV1(m.boss, 30, { document: doc, ratio }) : null;
+      const face5 = m.boss && !far2 ? bossPortraitV1(m.boss, 30, { document: doc, ratio, silhouette: !m.bossLit }) : null;
       if (face5) {
         c.drawImage(face5, q2.x - 15, q2.y - 15, 30, 30);
         if (m.done) doneTick(c, q2.x, q2.y, 13);
