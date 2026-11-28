@@ -143564,6 +143564,19 @@ var huntSpecV1 = (site) => site?.tier === "small" && ["fort", "ruin", "crypt"].i
   biome: site.biome
 }) : null;
 var huntableSiteV1 = (site) => huntSpecV1(site)?.role === "elite";
+var bountySpecV1 = (site) => {
+  if (!site || typeof site.reservationId !== "string" || !["fort", "ruin", "crypt", "cave"].includes(site.family))
+    return null;
+  const floorCount = multiroomFloorCountV1(site.tier, true), spec = siteEndSpecV1({
+    family: site.family,
+    tier: site.tier,
+    index: floorCount - 1,
+    floorCount,
+    reservationId: site.reservationId,
+    biome: site.biome
+  });
+  return spec?.named && (NAMED_ELITES_V1[spec.named] || LESSER_BOSSES_V1[spec.named]) ? spec : null;
+};
 var AFFIX_WORDS = {
   swift_commander: "Swift",
   iron_citadel: "Ironhide",
@@ -143578,7 +143591,12 @@ var AFFIX_WORDS = {
 var aOrAn = (w) => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
 function huntTargetV1(site) {
   const spec = huntSpecV1(site);
-  if (spec?.role !== "elite") return null;
+  if (spec?.role !== "elite") {
+    const lesser = LESSER_BOSSES_V1[bountySpecV1(site)?.named];
+    if (!lesser) return null;
+    const name = titleCase(lesser.label);
+    return { kind: name, a: name, the: name, it: "it", It: "It" };
+  }
   if (spec.named) {
     const name = titleCase(NAMED_ELITES_V1[spec.named].label), her = spec.named === "queen_kheptra";
     return { kind: name, a: name, the: name, it: her ? "her" : "it", It: her ? "She" : "It" };
@@ -143724,13 +143742,16 @@ function boardOffersV1(view3, seed2, settlementId, day) {
   }
   return out5;
 }
-var BOUNTY_POLICY = freezeWire({ level: 10, count: 3, firstNote: 5 });
+var BOUNTY_POLICY = freezeWire({ level: 10, count: 4, lesser: 3, named: 1, firstNote: 5 });
 function bountyOffersV1(view3, seed2, settlementId, day) {
   const town = view3.settlements.find((s) => s.id === settlementId);
   if (!town) return [];
-  const land = view3.land?.get(town.id) ?? landOf(view3, town), named2 = view3.sites.filter((s) => huntSpecV1(s)?.named), same12 = named2.filter((s) => !land || !s.landmassId || s.landmassId === land);
+  const land = view3.land?.get(town.id) ?? landOf(view3, town), all = view3.sites.map((s) => ({ s, named: bountySpecV1(s)?.named })).filter((t) => t.named), same12 = all.filter((t) => !land || !t.s.landmassId || t.s.landmassId === land), pool4 = same12.length ? same12 : all;
   const far2 = (s) => Math.hypot(s.x - town.x, s.y - town.y);
-  return (same12.length ? same12 : named2).sort((a, b) => far2(a) - far2(b) || a.siteId.localeCompare(b.siteId)).slice(0, BOUNTY_POLICY.count).map((t, i) => ({
+  pool4.sort((a, b) => far2(a.s) - far2(b.s) || a.s.siteId.localeCompare(b.s.siteId));
+  const seen5 = /* @__PURE__ */ new Set(), lairs = pool4.filter((t) => !seen5.has(t.named) && seen5.add(t.named)), lesser = lairs.filter((t) => LESSER_BOSSES_V1[t.named]).slice(0, BOUNTY_POLICY.lesser), named2 = lairs.filter((t) => NAMED_ELITES_V1[t.named]).slice(0, BOUNTY_POLICY.named), picked = [...lesser, ...named2];
+  for (const t of lairs) if (picked.length < BOUNTY_POLICY.count && !picked.includes(t)) picked.push(t);
+  return picked.sort((a, b) => far2(a.s) - far2(b.s) || a.s.siteId.localeCompare(b.s.siteId)).slice(0, BOUNTY_POLICY.count).map(({ s: t, named: named3 }, i) => ({
     id: boardOfferIdV1(settlementId, day, BOUNTY_POLICY.firstNote + i),
     source: "board",
     giver: settlementId,
@@ -143743,7 +143764,8 @@ function bountyOffersV1(view3, seed2, settlementId, day) {
     difficulty: "hard",
     gearGroup: "any",
     bounty: true,
-    named: huntSpecV1(t).named
+    named: named3,
+    ...LESSER_BOSSES_V1[named3] ? { lesser: true } : {}
   }));
 }
 function folkOfferV1(view3, seed2, npc, npcsOfTown) {
