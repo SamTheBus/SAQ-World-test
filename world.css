@@ -2807,4 +2807,4 @@ html body[data-rpg-interaction] #rpg-interaction-v2 .interaction-copy small[hidd
 html body[data-rpg-interaction] #rpg-interaction-v2 .interaction-copy strong{font-size:15px!important;-webkit-text-stroke:3px var(--ui2-ink)!important;overflow-wrap:normal!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body[data-rpg-interaction] #rpg-interaction-v2>.interaction-bar{left:16px!important;right:16px!important;bottom:3px!important}
 @media(pointer:coarse){html body[data-rpg-interaction] #rpg-interaction-v2 kbd{display:none!important}html body[data-rpg-interaction] #rpg-interaction-v2{padding-left:14px!important}}
-@media(max-width:600px){html body[data-rpg-interaction] #rpg-interaction-v2{top:62%!important;bottom:auto!important}}
+@media(max-width:600px){html body[data-rpg-interaction] #rpg-interaction-v2{top:63%!important;bottom:auto!important;max-width:210px!important;min-height:40px!important;padding:5px 16px 5px 12px!important}}
