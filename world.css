@@ -2793,3 +2793,18 @@ html body .m2-sheet .m2-boss>div{display:flex;flex-direction:column;gap:2px;min-
 html body .m2-sheet .m2-boss small.m2-boss-note{color:#aab2bf!important;font-weight:800!important}
 html body .m2-sheet .m2-boss-drops{margin:3px 0 0;display:flex;flex-direction:column;gap:1px;font:800 12.5px/1.3 var(--ui2-body);color:#ffcf9a}
 html body .m2-sheet .m2-boss-drops em{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ui2-gold-hi)}
+
+/* Interact button v4 (Sammy 2026-12-01: "Move the pick up button out of the way and modernize its look. theres a bunch of unnecessary shit"). One small slate pill: a bare brass icon and what it does. No TAP chip, no caption, no icon box. Upright phones: centered just under the hero, clear of both thumbs (it used to sit bottom left, under the move thumb). */
+html body[data-rpg-interaction] #rpg-interaction-v2{left:50%!important;right:auto!important;top:auto!important;bottom:calc(24px + var(--world-safe-bottom))!important;transform:translateX(-50%)!important;gap:8px!important;width:max-content!important;min-width:0!important;max-width:min(320px,calc(100vw - 32px))!important;min-height:44px!important;padding:6px 18px 6px 12px!important;border:2px solid var(--ui2-ink)!important;border-radius:999px!important;background:#1b2731ee!important;box-shadow:inset 0 0 0 1px #d4b98a66,0 2px 0 var(--ui2-ink)!important;overflow:visible}
+html body[data-rpg-interaction] #rpg-interaction-v2:active{transform:translate(-50%,2px)!important}
+html body[data-rpg-interaction] #rpg-interaction-v2 kbd{width:24px!important;height:24px!important;flex:none}
+html body[data-rpg-interaction] #rpg-interaction-v2 kbd::before{content:none!important}
+html body[data-rpg-interaction] #rpg-interaction-v2 kbd b{font-size:12px!important;-webkit-text-stroke:2.5px #5a3410!important}
+html body[data-rpg-interaction] #rpg-interaction-v2 .interaction-icon{width:22px!important;height:22px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body[data-rpg-interaction] #rpg-interaction-v2 .interaction-icon svg{width:22px;height:22px;stroke:#f0c862}
+html body[data-rpg-interaction] #rpg-interaction-v2 .interaction-copy{gap:2px!important}
+html body[data-rpg-interaction] #rpg-interaction-v2 .interaction-copy small[hidden]{display:none!important}
+html body[data-rpg-interaction] #rpg-interaction-v2 .interaction-copy strong{font-size:15px!important;-webkit-text-stroke:3px var(--ui2-ink)!important;overflow-wrap:normal!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body[data-rpg-interaction] #rpg-interaction-v2>.interaction-bar{left:16px!important;right:16px!important;bottom:3px!important}
+@media(pointer:coarse){html body[data-rpg-interaction] #rpg-interaction-v2 kbd{display:none!important}html body[data-rpg-interaction] #rpg-interaction-v2{padding-left:14px!important}}
+@media(max-width:600px){html body[data-rpg-interaction] #rpg-interaction-v2{top:62%!important;bottom:auto!important}}
