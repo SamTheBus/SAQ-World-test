@@ -1,6 +1,6 @@
 {
-  "runtimeId": "de9d68e6d079f674",
-  "runtimeSha256": "de9d68e6d079f67403b50971f96d4703fb36b4743dd4074173f9eaab1d72cbe5",
+  "runtimeId": "c0bbf8b85146c484",
+  "runtimeSha256": "c0bbf8b85146c4846abca4f61c0dde1912a12d6b4c090e3ccce85dd6a9ef728d",
   "files": [
     {
       "path": ".nojekyll",
@@ -550,7 +550,7 @@
     {
       "path": "index.html",
       "bytes": 13989,
-      "sha256": "ef651b631b0d3df601c7e1616e0328cf1e9adc54a6e918448b156f0fbb91a62e"
+      "sha256": "882e882cf04c3fe96c86ea1775e328af8076c8af7568dd79ba9ad5e8ed957d2d"
     },
     {
       "path": "manifest.webmanifest",
@@ -564,8 +564,8 @@
     },
     {
       "path": "save-worker.js",
-      "bytes": 1736410,
-      "sha256": "718b4ea19178270234da5dc25be83d53e5fe756cccb7c66f4b0275241192969d"
+      "bytes": 1736601,
+      "sha256": "82eec3ea2d90b466c3708f1d22b0192a8f6b2a29cb0076473454d859614082e0"
     },
     {
       "path": "src/chunks/chunk-KFZSWV5Z.js",
@@ -583,9 +583,9 @@
       "sha256": "3848df08f3aca946e037032c54c01c1558c88f6ba0cee5b78f28a280bea56147"
     },
     {
-      "path": "src/chunks/playable_browser-VSAQVVOR.js",
-      "bytes": 9292419,
-      "sha256": "004e95cd7fd91aed9a6a4c88fa1a6b0aa158e14403f59c972b02189808a626d2"
+      "path": "src/chunks/playable_browser-IBFLSZTP.js",
+      "bytes": 9293256,
+      "sha256": "5415dfeb6999c7f127edd7c962b58c66a258ba173b250ea3dc66a9d8575ed15c"
     },
     {
       "path": "src/chunks/world_browser-LH6V62XV.js",
@@ -605,7 +605,7 @@
     {
       "path": "src/entrypoints/browser_boot.js",
       "bytes": 1570,
-      "sha256": "bf4f8808196b2057b4fa9b6fd5bb09e4b6ee44637b00d6b3a4837e74821ff021"
+      "sha256": "9a20d94a7d8543ad7c5409e657c36bd31f21136071f80c5933f81bb8350d4377"
     },
     {
       "path": "world-maker-worker.js",
