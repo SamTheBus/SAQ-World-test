@@ -1530,6 +1530,7 @@ body #world-inventory #world-equipment,body #world-inventory #world-items{displa
 #world-inventory #world-progression-view .cs-aug[data-open="false"]{opacity:.5}
 .cs-aug i{width:14px;height:14px;flex:none;margin-top:1px;border-radius:4px;border:1.5px solid #56636f;box-sizing:border-box}
 .cs-aug[data-on="true"] i{background:#b7a077;border-color:#f2dfae}
+.cs-aug em.cs-roll{display:flex;gap:8px;align-items:baseline;font-style:normal;font-weight:700;color:#9fd6a8}.cs-aug em.cs-roll span{font-weight:600;font-size:11px;color:#8c98a4}.cs-aug[data-perfect="true"] em.cs-roll{color:#ffd76e}.cs-aug[data-perfect="true"] em.cs-roll span{color:#ffd76e;letter-spacing:.06em;text-transform:uppercase}
 .cs-aug i.cs-amk{position:relative;width:32px;height:32px;margin-top:0;border:0;border-radius:50%;font-style:normal}.cs-aug i.cs-amk svg{display:block;width:100%;height:100%}.cs-aug[data-on="true"] i.cs-amk{background:none;box-shadow:0 0 0 2px #f2dfae}.cs-aug[data-on="true"] i.cs-amk::after{content:"\2713";position:absolute;right:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;background:#b7a077;color:#1b1610;font:900 10px/14px system-ui,sans-serif;text-align:center}
 .cs-aug b{display:block;font:700 12px/1.2 system-ui,sans-serif;color:#eee7d9}
 .cs-aug .cs-rar{display:block;margin-bottom:2px;font:800 9px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--r,#8e979c) 75%,#fff)}
