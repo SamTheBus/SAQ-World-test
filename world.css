@@ -2035,7 +2035,7 @@ body #world-inventory .hero-slots .hero-slot-worlds .hero-slot-shared small{font
 
 /* Attack button v2 (combat rhythm v1): press-down, class icon, combo notches, hit ping, pip spark, cooling shake. */
 body.skill-arc-v1 #primary-attack{transition:transform .16s cubic-bezier(.3,1.8,.5,1),box-shadow .16s,background .16s}
-body.skill-arc-v1 #primary-attack[aria-pressed=true]{transform:translateY(2px) scale(.95);transition-duration:.05s;box-shadow:inset 0 0 0 1.5px #f0d6a0,inset 0 -4px 10px #0007,0 2px 0 #070b10,0 4px 10px #0006}
+body.skill-arc-v1 #primary-attack[aria-pressed=true]{transition-duration:.05s}
 body #primary-attack[data-class]::before{background-image:var(--attack-icon)!important;width:36px!important;height:36px!important}
 #primary-attack .attack-notches{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;pointer-events:none;opacity:0;transition:opacity .35s}
 #primary-attack .attack-notches[data-show=true]{opacity:1;transition-duration:.06s}
@@ -2311,6 +2311,12 @@ html body #primary-attack strong{font:400 15px/1 var(--ui2-display)!important;le
 html body #primary-attack strong{transform:translateY(-3px)}
 html body #primary-attack small{transform:translateY(-4px);font:900 9px/1 var(--ui2-body)!important;letter-spacing:.12em;color:#5a3410!important;text-shadow:0 1px 0 #f8e2b080!important}
 html body #primary-attack>svg{filter:drop-shadow(0 2px 0 #5a341066)}
+/* Held Attack (Sammy 2026-12-09: "the whole UI there pushes down instead of just the button having a press look"):
+   the button stays put; its face darkens and sinks into its rim, the drop shadow flattens, the label dips 1px. */
+html body #primary-attack[aria-pressed=true]{background:radial-gradient(circle at 50% 70%,#e3ad55 0,#c7883a 45%,#a96c27 75%,#7c4c18 100%)!important;box-shadow:inset 0 0 0 3px #e9cf9c,inset 0 0 0 5.5px var(--ui2-ink),inset 0 7px 10px #5a2f0080,0 1px 0 var(--ui2-ink),0 0 14px #e0a85059!important}
+html body #primary-attack[aria-pressed=true] strong{transform:translateY(-2px)}
+html body #primary-attack[aria-pressed=true] small{transform:translateY(-3px)}
+html body #primary-attack[aria-pressed=true]::before{translate:0 1px}
 
 /* ---- Skills and the class move: royal orbs in gold rings; cooling shows a dark sweep and outlined seconds ---- */
 html body .skill-wheel-v1 .skill-slot,html body .shield-guard,html body .shadow-dash,html body .mage-blink{background:var(--ui2-orb-bg)!important;border:3px solid var(--ui2-ink)!important;box-shadow:inset 0 0 0 2.5px var(--ui2-gold),inset 0 0 0 4.5px var(--ui2-ink),inset 0 4px 0 #ffffff2e,0 4px 0 var(--ui2-ink)!important}

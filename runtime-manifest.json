@@ -1,6 +1,6 @@
 {
-  "runtimeId": "79d1bd1dbf3ac389",
-  "runtimeSha256": "79d1bd1dbf3ac389e070505d83e577b6834c68b97f3048a839aa8d401351a1c8",
+  "runtimeId": "fd01203c3df12198",
+  "runtimeSha256": "fd01203c3df121988e32f8fe7e2838c81da755d7079c4988f55af68ebd9c0c06",
   "files": [
     {
       "path": ".nojekyll",
@@ -550,7 +550,7 @@
     {
       "path": "index.html",
       "bytes": 13989,
-      "sha256": "17b830fdf95757048b5d1c65536adbcacff0863b67ab0fa9cad1cc84e65b4f39"
+      "sha256": "94cf7c2dd023e36f1f6d1914f5d26c6d406fce646b3dd4cb78d6ec9e776aa436"
     },
     {
       "path": "manifest.webmanifest",
@@ -614,8 +614,8 @@
     },
     {
       "path": "world.css",
-      "bytes": 379312,
-      "sha256": "bce59d434a04e3d25877bc22f87dfe3b409f35c8940f5865169c1659efa7664a"
+      "bytes": 379937,
+      "sha256": "17cf426c41c7214ce757e8a8876d43757dffa3c1c7ef47fad8903b4e432ae885"
     }
   ]
 }
