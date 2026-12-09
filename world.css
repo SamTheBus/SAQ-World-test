@@ -1325,7 +1325,9 @@ body #world-inventory #world-equipment,body #world-inventory #world-items{displa
 #world-inventory .gx-roll.is-max{background:#3a1a16}
 #world-inventory .gx-roll.is-max>span{background:#e0533d;box-shadow:0 0 8px #e0533d8c}
 #world-inventory .gx-linewrap:has(.gx-roll.is-max) .gx-linetext{color:#ff8a70}
+#world-inventory .gx-linewrap.is-greater.is-greater .gx-linetext{color:#f0c862}
 #world-inventory .gx-linewrap.is-boost.is-boost .gx-linetext{color:#7fe3cf}
+#world-inventory .gx-gem{color:#f0c862;font-size:.9em;margin-right:-2px}
 #world-inventory .gx-roll.is-max>span::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-45%;background:linear-gradient(90deg,#ffe2ce00,#ffe2cee6,#ffe2ce00);animation:gx-sweep 3.6s ease-in-out infinite}
 #world-comparison.gx-sheet.is-perfect .gx-itemicon{animation:gx-ember 3.6s ease-in-out infinite}
 @keyframes gx-sweep{0%{left:-45%}40%{left:105%}100%{left:105%}}
