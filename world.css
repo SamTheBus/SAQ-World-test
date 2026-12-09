@@ -1314,11 +1314,18 @@ body #world-inventory #world-equipment,body #world-inventory #world-items{displa
 #world-inventory .gx-mark.is-down{color:#f0a0a6}
 #world-inventory .gx-mark.is-same{color:#7f8a93}
 #world-inventory .gx-divider{height:1px;background:#222c37;margin:4px 0}
+#world-inventory .gx-pips{display:flex;gap:4px;align-items:center;padding:6px 0 2px}
+#world-inventory .gx-pips i{width:12px;height:7px;border-radius:2px;background:#33424b;border:1px solid #4b5c66}
+#world-inventory .gx-pips i.on{background:#e6b450;border-color:#f6d68b}
+#world-inventory .gx-pips i.big{width:16px;height:10px}
+#world-inventory .gx-pips i.big.on{background:#7fe3cf;border-color:#c8fff3}
+#world-inventory .gx-pips em{font:700 11px system-ui,sans-serif;font-style:normal;color:#9fb0b8;margin-left:6px}
 #world-inventory .gx-roll{height:4px;border-radius:2px;background:#26313d;overflow:hidden}
 #world-inventory .gx-roll>span{position:relative;display:block;height:100%;border-radius:2px;background:#b7a077;overflow:hidden}
 #world-inventory .gx-roll.is-max{background:#3a1a16}
 #world-inventory .gx-roll.is-max>span{background:#e0533d;box-shadow:0 0 8px #e0533d8c}
 #world-inventory .gx-linewrap:has(.gx-roll.is-max) .gx-linetext{color:#ff8a70}
+#world-inventory .gx-linewrap.is-boost.is-boost .gx-linetext{color:#7fe3cf}
 #world-inventory .gx-roll.is-max>span::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-45%;background:linear-gradient(90deg,#ffe2ce00,#ffe2cee6,#ffe2ce00);animation:gx-sweep 3.6s ease-in-out infinite}
 #world-comparison.gx-sheet.is-perfect .gx-itemicon{animation:gx-ember 3.6s ease-in-out infinite}
 @keyframes gx-sweep{0%{left:-45%}40%{left:105%}100%{left:105%}}
