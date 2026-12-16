@@ -1,6 +1,6 @@
 {
-  "runtimeId": "f90e97171da32626",
-  "runtimeSha256": "f90e97171da326262c3565f575bea3e86d9f0dadc3deb938200909acb28b9174",
+  "runtimeId": "2ef232430a2ea08c",
+  "runtimeSha256": "2ef232430a2ea08c400fcc9dd9d71790469a46ef706eff9848e54eec0b6b581e",
   "files": [
     {
       "path": ".nojekyll",
@@ -550,7 +550,7 @@
     {
       "path": "index.html",
       "bytes": 13989,
-      "sha256": "b8bdf00a933e9df53afb802a17c2563e6af654052aa0b8f192b786c4f8ea2e28"
+      "sha256": "2ea351eb262b18aaa129e0ffc7ccca0c38911a94c8b9ff7484a74e73b1db9f0a"
     },
     {
       "path": "manifest.webmanifest",
@@ -568,9 +568,9 @@
       "sha256": "5fd45e8d39f2abe35490151d37d936c93e997087994d8b3152342c25341868ed"
     },
     {
-      "path": "src/chunks/chunk-LN6LG5YZ.js",
-      "bytes": 1533629,
-      "sha256": "07d141cb75349c983100e2dd845edc8ccbe3a0d453d1ff58406bb4c7a23a8f87"
+      "path": "src/chunks/chunk-M4BGS7CZ.js",
+      "bytes": 1533679,
+      "sha256": "1ecae14b1a9344ce447842adc6c16d24dc97aa2d75dafa42f69757fc04d5958a"
     },
     {
       "path": "src/chunks/chunk-YXWIJ34W.js",
@@ -583,14 +583,14 @@
       "sha256": "3848df08f3aca946e037032c54c01c1558c88f6ba0cee5b78f28a280bea56147"
     },
     {
-      "path": "src/chunks/playable_browser-MVINHUPG.js",
+      "path": "src/chunks/playable_browser-OGFSYLYZ.js",
       "bytes": 9524683,
-      "sha256": "ef3baaf4b44fe95ae298e2b94993293a1cb16effac5baea8c63c78de87b41777"
+      "sha256": "f931b8d0fd2c64100298225653a7a9cea688d1631a4474e063eda1790481a7ad"
     },
     {
-      "path": "src/chunks/world_browser-GT3FCYMD.js",
+      "path": "src/chunks/world_browser-LBF3TIXU.js",
       "bytes": 940,
-      "sha256": "20b3d8a85d067db964b5e934c026f82aab0461ee1eb6dd22cbef7043a99df31f"
+      "sha256": "c810de5121bfe16c296cda82fe2c8bc660dbcef32321c4c27ca51564103475d4"
     },
     {
       "path": "src/client/startup_camp_v1.js",
@@ -605,7 +605,7 @@
     {
       "path": "src/entrypoints/browser_boot.js",
       "bytes": 1570,
-      "sha256": "25ab84062966c1e6c9768d80be15a5676fe1a7d2247a77d724f30f65310ce78d"
+      "sha256": "9e8945b1e68bdc2b9ca29677eef915e7ad3bdbf9409fec930dfbb28b1b442fc7"
     },
     {
       "path": "world-maker-worker.js",
