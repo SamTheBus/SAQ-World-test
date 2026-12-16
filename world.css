@@ -2812,6 +2812,9 @@ html body .m2-sheet .m2-boss>div{display:flex;flex-direction:column;gap:2px;min-
 html body .m2-sheet .m2-boss small.m2-boss-note{color:#aab2bf!important;font-weight:800!important}
 /* The small lines of a place card's note rows were parchment brown on the slate card (2026-12-15). */
 html body .m2-sheet .m2-first span{color:#c8d0de}
+/* Phone widths: on Gear, Bag and Materials the owned and gold chips crushed the page title to its first letter
+   (2026-12-15). The bottom tabs already name the page, so the title is hidden there and keeps its space. */
+@media(max-width:520px){body #world-inventory.rpg-menu:is([data-section=equipment],[data-section=bag],[data-section=materials])>.bag-heading>div{visibility:hidden}}
 html body .m2-sheet .m2-boss-drops{margin:3px 0 0;display:flex;flex-direction:column;gap:1px;font:800 12.5px/1.3 var(--ui2-body);color:#ffcf9a}
 html body .m2-sheet .m2-boss-drops em{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ui2-gold-hi)}
 
