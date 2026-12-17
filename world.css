@@ -1572,6 +1572,18 @@ body #world-inventory #world-equipment,body #world-inventory #world-items{displa
 #world-inventory .gx-flavor.is-splash{margin:12px 0 8px;color:#ffff55;font:800 15px/1.25 system-ui,sans-serif;text-align:center;text-shadow:2px 2px 0 #3f3f15;transform:rotate(-7deg);animation:gx-splash .5s ease-in-out infinite alternate}
 @keyframes gx-splash{from{transform:rotate(-7deg) scale(1)}to{transform:rotate(-7deg) scale(1.07)}}
 @media (prefers-reduced-motion:reduce){#world-inventory .gx-flavor.is-splash{animation:none}}
+#world-inventory .gx-moods{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:4px;margin:8px 0 0;padding:6px 4px 8px;border:1px solid #4a4433;border-radius:8px;background:#1b1f27}
+#world-inventory .gx-moodnav{height:44px;padding:0;border:0;border-radius:6px;background:#2a303b;color:#e8c37a;font:700 22px/1 system-ui,sans-serif;touch-action:manipulation}
+#world-inventory .gx-moodnav:active{background:#39414f}
+#world-inventory .gx-moodbody{min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+#world-inventory .gx-moodhead{display:flex;align-items:center;gap:8px}
+#world-inventory .gx-moodhead b{font:800 15px/1.2 system-ui,sans-serif}
+#world-inventory .gx-moodnow{padding:1px 6px;border-radius:9px;background:#ffff55;color:#2a2a08;font:700 10px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+#world-inventory .gx-moodnow[hidden]{display:none}
+#world-inventory .gx-moodbody span{color:#f1e6c8;font:500 13px/1.4 system-ui,sans-serif}
+#world-inventory .gx-mooddots{grid-column:1/-1;display:flex;justify-content:center;gap:7px;margin-top:4px}
+#world-inventory .gx-mooddots i{width:8px;height:8px;border-radius:50%;background:#4a505c}
+#world-inventory .gx-mooddots i.is-live{outline:1.5px solid #ffff55;outline-offset:1.5px}
 /* New-world screen (src/client/new_world_screen_v1.js): a new campaign picks the classic map or a
    new seeded world, over the loading screen; the hero creator joins it there while the world builds. */
 .new-world-v1{position:fixed;inset:0;z-index:2600;display:grid;place-items:center;padding:calc(10px + var(--world-safe-top,0px)) calc(10px + var(--world-safe-right,0px)) calc(10px + var(--world-safe-bottom,0px)) calc(10px + var(--world-safe-left,0px));background:#060a0ed9;color:var(--rpg-ivory,#eee7d9);font:13px var(--rpg-ui)}
