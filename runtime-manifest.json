@@ -1,6 +1,6 @@
 {
-  "runtimeId": "5d2ce06d8ff24df1",
-  "runtimeSha256": "5d2ce06d8ff24df10c74ec7523d32b79bd877398fed202b6d0b2f23da2390cdc",
+  "runtimeId": "756de7c3c2d62d97",
+  "runtimeSha256": "756de7c3c2d62d97dcb5561214fa1b661665b283e44f1be2bd6af9011b2e62b7",
   "files": [
     {
       "path": ".nojekyll",
@@ -550,7 +550,7 @@
     {
       "path": "index.html",
       "bytes": 13989,
-      "sha256": "b59f42253e6ebbe24789c65f6239ce2526872b507b5cfe9223fc6b66cf2b0fe0"
+      "sha256": "4fb6e1a4c8dc060b4fc095db60668c2990887869aac439462c453d7137894873"
     },
     {
       "path": "manifest.webmanifest",
@@ -564,13 +564,13 @@
     },
     {
       "path": "save-worker.js",
-      "bytes": 1740465,
-      "sha256": "46940e9b8248b51f27cc0873773bc125306faacf5290c04df1eb2c4bf16accf6"
+      "bytes": 1740467,
+      "sha256": "db039a7bb4f511c6c34d150e694c7344cc8fc782d298d1cfb63b3b8ef8830063"
     },
     {
-      "path": "src/chunks/chunk-QZ3AMT77.js",
-      "bytes": 1535970,
-      "sha256": "985fcf7a966b5a215255f00f185c4624b30c0460d12421100e4bce93c29a50ca"
+      "path": "src/chunks/chunk-TFDB7N2P.js",
+      "bytes": 1535981,
+      "sha256": "46ced3ea2eaf2050b4894ab4033b144b469697df9c552762560bdb283161f1f1"
     },
     {
       "path": "src/chunks/chunk-YXWIJ34W.js",
@@ -583,14 +583,14 @@
       "sha256": "3848df08f3aca946e037032c54c01c1558c88f6ba0cee5b78f28a280bea56147"
     },
     {
-      "path": "src/chunks/playable_browser-VHHNUGRV.js",
-      "bytes": 9524262,
-      "sha256": "ba4c14e96fd9262262955d4130a2bd7e588445fbf5c230fdbc897a9141d23836"
+      "path": "src/chunks/playable_browser-O47KIZ6E.js",
+      "bytes": 9524282,
+      "sha256": "b0d37ae2c48db19cd0e98ca670afe60d761a1925b6c6ddecd49350cbb49c1251"
     },
     {
-      "path": "src/chunks/world_browser-TDEIBO4V.js",
+      "path": "src/chunks/world_browser-US4NDJAB.js",
       "bytes": 940,
-      "sha256": "8b9b06730529d9fddd0710e06dd4b48060f5595ee4ca6fa1a6b2ed12327a87aa"
+      "sha256": "a6745712a3a4f19078e5ce5b84a37ed94827b766cc4662a41441d3531ceafd9a"
     },
     {
       "path": "src/client/startup_camp_v1.js",
@@ -605,7 +605,7 @@
     {
       "path": "src/entrypoints/browser_boot.js",
       "bytes": 1570,
-      "sha256": "82af6736183cd5029b0d3a145fbe2ce3c628388ee04a7a0873b2a7dd312a76ed"
+      "sha256": "65e67312cbd5141f85fc1a42fad232abe8b1f612cd93d64d6eb504cdfc7de226"
     },
     {
       "path": "world-maker-worker.js",
