@@ -1333,6 +1333,9 @@ body #world-inventory #world-equipment,body #world-inventory #world-items{displa
 #world-inventory .gx-tag.gx-temper-tag{color:#7fe3cf}
 #world-inventory .gx-linewrap.is-alt .gx-linetext{color:#c9a8ff}
 #world-inventory .gx-tag.gx-alt-tag{color:#c9a8ff;border-color:rgba(201,168,255,.45)}
+#world-inventory .gx-uqval{color:#ffd98a;font-weight:800}
+#world-inventory .gx-uqval.is-max{color:#ffe14a;text-shadow:0 0 6px rgba(255,214,90,.55)}
+#world-inventory .gx-uqrange{color:#9aa3b2;font-size:.88em;white-space:nowrap}
 #world-inventory .gx-uniquerange{margin:4px 0 0;color:#b9a77c;font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.02em}
 #world-inventory .gx-uniquerange.is-max{color:#f0c862}
 #world-inventory .gx-roll.is-max>span::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-45%;background:linear-gradient(90deg,#ffe2ce00,#ffe2cee6,#ffe2ce00);animation:gx-sweep 3.6s ease-in-out infinite}
