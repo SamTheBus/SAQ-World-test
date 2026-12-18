@@ -14614,7 +14614,7 @@ html body #quest-board .bp-dsp{font-family:var(--ui2-display,'Lilita One'),'Balo
 .sf-top p{margin:2px 0 0;font-size:12.5px;color:#9fb0b8}
 .sf button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sf .sf-x{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid #c9a35a70;background:linear-gradient(180deg,#34424f,#1b252e);box-shadow:0 3px 0 #06090d;font-weight:800;font-size:17px;color:#fbeecb}
-.sf-list{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px;align-content:start}
+.sf-list{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px;align-content:start;grid-auto-rows:max-content}
 .sf .sf-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid #c9a35a45;background:linear-gradient(#2a3650 0%,#1d273b 60%,#172031 100%);box-shadow:0 3px 0 #0a0f1a}
 .sf .sf-card[aria-pressed=true]{border-color:#f0c862;box-shadow:0 0 0 2px #f0c862,0 3px 0 #06090d;background:linear-gradient(#35435f 0%,#232f47 60%,#1b2538 100%)}
 .sf .sf-card:disabled{opacity:.5;cursor:default}
