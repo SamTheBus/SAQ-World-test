@@ -14512,7 +14512,7 @@ html body #quest-board .bp-dsp{font-family:var(--ui2-display,'Lilita One'),'Balo
 .qp-seal{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0b1015;color:#f0c862;box-shadow:inset 0 0 0 1px #d4b98a;font-size:16px}
 .qp-story b{display:block;font:18px/1.2 Georgia,serif;color:#f6e7c0}
 .qp-story span{color:#aeb5b6;font-size:12.5px}
-#world-inventory .qp button.qp-story{width:100%;min-height:0;margin:0;border:0;border-radius:10px!important;background:linear-gradient(100deg,#2a2416,#151d26 70%)!important;box-shadow:inset 0 0 0 1px #f0c86255!important;color:inherit;text-align:left;font:inherit;cursor:pointer}
+#world-inventory .qp button.qp-story{flex:none;width:100%;min-height:0;margin:0;border:0;border-radius:10px!important;background:linear-gradient(100deg,#2a2416,#151d26 70%)!important;box-shadow:inset 0 0 0 1px #f0c86255!important;color:inherit;text-align:left;font:inherit;cursor:pointer}
 #world-inventory .qp button.qp-story.on{box-shadow:inset 0 0 0 2px #f0c862!important}
 #world-inventory .qp button.qp-story b{font:18px/1.2 Georgia,serif!important;color:#f6e7c0!important}
 .qp-story .qp-tag{margin-left:8px;color:#1a140e;font-size:10px}
