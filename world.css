@@ -2171,8 +2171,6 @@ html body #world-inventory[data-section=materials] #world-materials-view>.mt-row
 html body .cs-bubble{position:fixed;top:50%!important;left:50%;right:auto;z-index:60;width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;transform:translate(-50%,-50%)}
 html body .cs-bubble::before{display:none}
 html body .cs-bubble .cs-learn{position:sticky;bottom:0;z-index:1;flex:none;box-shadow:0 -10px 14px #151d26,0 16px 0 #151d26}
-html body .bestiary-v1 .bv-chips{padding-right:36px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
-html body #world-inventory .bestiary-v1 .bv-chips button{min-height:0;height:30px;padding:0 10px;border-radius:99px;font-size:11.5px}
 html body .m2-sheet{bottom:12px;width:min(660px,calc(100% - 120px));max-height:calc(100% - 24px);padding:10px 14px}
 html body .m2-sheet h4{font-size:19px}
 html body .m2-key{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:4px}
@@ -2765,15 +2763,6 @@ html body #world-inventory .hero-slots .hero-slot-worlds button.is-current{box-s
 @media(max-height:500px){.moment-v2-stage{top:34%;scale:.8}}
 @media(prefers-reduced-motion:reduce){.moment-v2 *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 /* Bestiary tier up: a bigger card with the monster's art, the tier's color as its frame and a shine across it. */
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"]{overflow:hidden;border-radius:14px!important;padding:6px 14px 8px 6px!important;gap:10px!important;box-shadow:inset 0 0 0 2px var(--toast-accent),inset 0 2px 0 #ffffff1f,0 3px 0 #000a,0 0 16px color-mix(in srgb,var(--toast-accent) 55%,transparent)!important}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-badge{position:relative;overflow:hidden;width:44px!important;height:44px!important;border-radius:10px;border-color:var(--ui2-ink);box-shadow:inset 0 0 0 2px var(--toast-accent),0 2px 0 var(--ui2-ink)}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-badge img{width:40px!important;height:40px!important;border-radius:8px;object-fit:cover}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-badge svg{width:24px!important;height:24px!important}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-text{flex-direction:column!important;align-items:flex-start!important;gap:1px!important}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-text strong{font-size:15px!important;color:color-mix(in srgb,var(--toast-accent) 45%,#fff)!important}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-sub{font-size:11.5px!important;opacity:1!important}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-text::before{content:"TIER UP";font:400 10px/1 var(--ui2-display);letter-spacing:.14em;color:var(--ui2-gold-hi);-webkit-text-stroke:3px var(--ui2-ink);paint-order:stroke fill}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-badge::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff40 48%,transparent 60%);transform:translateX(-120%);animation:mo2-shine 1.2s ease-out .25s both;pointer-events:none}
 @keyframes mo2-shine{to{transform:translateX(120%)}}
 /* UI v2 step 6: each moment's own effects (Sammy 2026-11-28: "Those can have their own special effects").
    Level up rises, a unique is revealed by a beam of its rarity's light, a boss kill hits, a tier-up card pulses. */
@@ -2808,11 +2797,8 @@ html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-badge::after{co
 @keyframes mo2-shock{0%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(3.2);border-width:1px}}
 @keyframes mo2-debris{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:1}45%{transform:translate(var(--dx),var(--dy)) rotate(var(--spin))}100%{opacity:0;transform:translate(calc(var(--dx) * 1.3),calc(var(--dy) + 220px)) rotate(calc(var(--spin) * 2))}}
 /* Bestiary tier up: the frame pulses in the tier's color twice and sparkles rise off the monster card. */
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"]::before{display:block!important;content:"";position:absolute;inset:0;width:auto!important;background:none!important;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--toast-accent),0 0 18px 3px var(--toast-accent)!important;opacity:0;animation:mo2-tierpulse 1s ease-out .1s 2 both;pointer-events:none}
-html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-text::after{content:"";position:absolute;left:6px;top:0;width:44px;height:100%;pointer-events:none;background:radial-gradient(circle,#fff 0 1.6px,transparent 2.6px) 6px 34px/100% 100% no-repeat,radial-gradient(circle,#fff 0 1.2px,transparent 2.2px) 30px 40px/100% 100% no-repeat,radial-gradient(circle,#fff 0 1.8px,transparent 2.8px) 18px 46px/100% 100% no-repeat,radial-gradient(circle,#fff 0 1.2px,transparent 2.2px) 38px 28px/100% 100% no-repeat;filter:drop-shadow(0 0 3px var(--toast-accent));animation:mo2-tiersparkle 1.3s ease-out .2s 2 both}
 @keyframes mo2-tierpulse{0%{opacity:1;scale:1}100%{opacity:0;scale:1.08}}
 @keyframes mo2-tiersparkle{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
-@media(prefers-reduced-motion:reduce){html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"]::before,html body .toast-lane-v1 .toast-v1[data-key^="bestiary/"] .toast-text::after{animation:none!important;opacity:0}}
 /* Level up rewards: one chip per kind of point, the number first (Sammy 2026-11-28: the points line "could be presented
    better"). Attribute points in brass, utility skill points in sky blue; the chips pop in one after the other. */
 .moment-v2-plate.is-rewards{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;background:none;border:0;box-shadow:none;top:76px}
