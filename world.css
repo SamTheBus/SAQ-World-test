@@ -465,13 +465,13 @@ body #world-event-hud-v3 progress{accent-color:#a5ba9b;height:6px;}
 body #world-event-hud-v3 button{border:1px solid #9e8d69;border-radius:2px;background:#2b3a45;color:#eadcbe;font:600 11px var(--rpg-ui);min-height:42px;}
 body #world-event-hud-v3>span{font:10px/1.5 var(--rpg-ui);color:#b6c1be;}
 body #world-loot-notice,body #world-level-up{top:calc(138px + var(--world-safe-top));left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 450px);border:1px solid #a58c5f;border-radius:3px;background:#17232df0;color:#ead9b3;font:12px var(--rpg-ui);box-shadow:0 4px 16px #0004;}
-body .world-dialog,body #world-inventory,body .chart-atlas,body #settlement-services,body #ferry-destinations{border:1px solid #ad9568!important;border-radius:4px!important;background:linear-gradient(135deg,#202b36,#101922 72%)!important;color:#e8e1d3!important;box-shadow:0 18px 70px #000b,inset 0 0 0 4px #101821,inset 0 0 0 5px #786a4b55!important;outline:0!important;font-family:var(--rpg-ui)!important;}
+body .world-dialog,body #world-inventory,body .chart-atlas,body #settlement-services{border:1px solid #ad9568!important;border-radius:4px!important;background:linear-gradient(135deg,#202b36,#101922 72%)!important;color:#e8e1d3!important;box-shadow:0 18px 70px #000b,inset 0 0 0 4px #101821,inset 0 0 0 5px #786a4b55!important;outline:0!important;font-family:var(--rpg-ui)!important;}
 body #world-inventory,body .chart-atlas{inset:calc(24px + var(--world-safe-top)) calc(24px + var(--world-safe-right)) calc(24px + var(--world-safe-bottom)) calc(24px + var(--world-safe-left));max-width:1230px;padding:18px;z-index:70;}
 body #world-inventory .bag-heading{padding:12px 10px 17px;border:0;border-bottom:1px solid #86714c;background:none;border-radius:0;}
 body #world-inventory h2,body .world-dialog h2,body .chart-atlas header>strong{font:24px var(--rpg-title);font-weight:400;letter-spacing:.06em;color:#ead8b4;}
 body #world-inventory .bag-heading>div>small{display:block;font:600 9px var(--rpg-ui);letter-spacing:.18em;color:#9faeaf;margin-bottom:5px;}
 body #world-inventory #world-bag-close,body #settlement-services .close-btn,body .chart-atlas .chart-close{width:42px;min-width:42px;height:42px;background:#2a3540;border:1px solid #82755d;color:#d6c5a3;box-shadow:none;border-radius:2px;}
-body #world-inventory button,body .chart-atlas button,body #settlement-services button,body #ferry-destinations button,body .world-dialog button{min-height:42px;border-color:#5c6974;border-radius:3px;background:linear-gradient(#303d49,#222d38);color:#dddccf;box-shadow:inset 0 1px #ffffff0a;font:600 12px var(--rpg-ui);}
+body #world-inventory button,body .chart-atlas button,body #settlement-services button,body .world-dialog button{min-height:42px;border-color:#5c6974;border-radius:3px;background:linear-gradient(#303d49,#222d38);color:#dddccf;box-shadow:inset 0 1px #ffffff0a;font:600 12px var(--rpg-ui);}
 body #world-inventory .bag-section-tabs{gap:0;padding:2px 0 8px;background:none;border-bottom:1px solid #76694766;}
 body #world-inventory .bag-section-tabs button{border:0;border-bottom:2px solid transparent;background:none;box-shadow:none;color:#a8b7bf;letter-spacing:.08em;font-size:10px;}
 body #world-inventory .bag-section-tabs button[aria-pressed=true]{border-bottom-color:#c6aa70;background:#ae945412;color:#f0dfb9;}
@@ -490,7 +490,7 @@ body #world-inventory .constellation-stage{background:radial-gradient(ellipse at
 body #world-inventory .constellation-node{background:#233440;border-color:#6b7884;}
 body #world-inventory .progression-tabs button[aria-pressed=true]{background:#3c413d;border-color:#c3a774;}
 body #settlement-services{width:min(1020px,calc(100vw - 48px))!important;height:min(850px,calc(100dvh - 48px))!important;max-height:calc(100dvh - 48px)!important;padding:10px!important;}
-body #settlement-services::backdrop,body #ferry-destinations::backdrop{background:#070d16ad;}
+body #settlement-services::backdrop{background:#070d16ad;}
 body #settlement-services .forge-header-banner,body #settlement-services .shop-header-banner{background:none;border:0;border-bottom:1px solid #8f7d56;border-radius:0;padding:14px 8px 18px;box-shadow:none;}
 body #settlement-services .forge-main-title{font:22px var(--rpg-title);letter-spacing:.02em;color:#ead8b4;}
 body #settlement-services .forge-sub-title{color:#adbdbe;font:11px var(--rpg-ui);letter-spacing:.06em;margin-top:5px;}
@@ -498,9 +498,6 @@ body #settlement-services .forge-badge-icon{background:#2b3640;border:1px solid 
 body #settlement-services .service-grid article,body #settlement-services .shop-item-card{background:#202d38;border-color:#4f6370;border-radius:3px;box-shadow:none;}
 body #settlement-services .forge-tab,body #settlement-services .shop-tab{background:none;border:0;border-bottom:2px solid #4e5d65;border-radius:0;color:#acb9bf;box-shadow:none;}
 body #settlement-services .forge-tab.active,body #settlement-services .shop-tab.active,body #settlement-services [aria-pressed=true]{background:#a58c511a;border-bottom-color:#c5a974;color:#efdfba;}
-body #ferry-destinations{padding:25px!important;}
-body #ferry-destinations h2{font:26px var(--rpg-title);font-weight:400;color:#ecd9b3;margin:0 0 12px;}
-body #ferry-destinations p{font:13px/1.6 var(--rpg-ui);color:#b6c4cb;}
 body .chart-toast{background:#1e2d36;border:1px solid #a18c61;border-radius:3px;color:#e6d7bb;box-shadow:0 5px 18px #0005;font:13px var(--rpg-ui);}
 body #world-hud-vitals.saq-critical-health-v3{border-color:#d07072;box-shadow:inset 0 0 0 3px #182029,0 0 12px #a13d4240;}
 @media(hover:hover) and (pointer:fine){body #world-inventory button:hover,body #settlement-services button:hover,body #local-world-controls button:hover,body .chart-atlas button:hover{background:#394b58;border-color:#c3ab7c;}body #world-bag:hover,body #carried-rations:hover{border-color:#f0d49c!important;background:#34434ef5!important;}}
