@@ -1,350 +1,714 @@
 {
-  "version": "upland-nature-v1",
-  "source": "Code-drawn biome nature art v3 (the SAQ World overworld biome mockups), baked with Chromium canvas at 5 px per mockup unit (1 unit = 1 game px at 32 px tiles). No ground shadows; anchor = [x, y] of the ground point inside each slot. No third-party game art.",
-  "pxPerUnit": 5,
-  "files": [
+ "version": "upland-nature-v1",
+ "source": "Code-drawn (tools/nature); each slot stands on its ground point, anchor = [x, y] of that point inside the slot. No third-party game art.",
+ "pxPerUnit": 2.25,
+ "files": [
+  {
+   "path": "trees.webp",
+   "sha256": "f28e89eeb364559a8ad4f05d36225f16b0f686b92678818e0e600d219241c125",
+   "bytes": 218670,
+   "width": 1993,
+   "height": 627,
+   "decodeLimit": 512,
+   "role": "trees",
+   "slots": [
     {
-      "path": "trees.webp",
-      "sha256": "948e782834df235768896cc2a508d6fc0ac53e453cbee572f98a203998ed63b0",
-      "bytes": 160886,
-      "width": 1790,
-      "height": 942,
-      "decodeLimit": 256,
-      "role": "trees",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "pine",
-          "seed": 3,
-          "x": 12,
-          "y": 524,
-          "width": 270,
-          "height": 406,
-          "anchor": [
-            135,
-            386
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "pine",
-          "seed": 11,
-          "x": 294,
-          "y": 524,
-          "width": 264,
-          "height": 406,
-          "anchor": [
-            132,
-            386
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "pine",
-          "seed": 29,
-          "x": 570,
-          "y": 524,
-          "width": 256,
-          "height": 406,
-          "anchor": [
-            128,
-            386
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "spruce",
-          "seed": 3,
-          "x": 12,
-          "y": 12,
-          "width": 214,
-          "height": 500,
-          "anchor": [
-            107,
-            482
-          ]
-        },
-        {
-          "id": 4,
-          "kind": "spruce",
-          "seed": 11,
-          "x": 238,
-          "y": 12,
-          "width": 212,
-          "height": 500,
-          "anchor": [
-            106,
-            482
-          ]
-        },
-        {
-          "id": 5,
-          "kind": "spruce",
-          "seed": 29,
-          "x": 462,
-          "y": 12,
-          "width": 222,
-          "height": 500,
-          "anchor": [
-            111,
-            482
-          ]
-        },
-        {
-          "id": 6,
-          "kind": "rowan",
-          "seed": 3,
-          "x": 1064,
-          "y": 12,
-          "width": 350,
-          "height": 415,
-          "anchor": [
-            175,
-            396
-          ]
-        },
-        {
-          "id": 7,
-          "kind": "rowan",
-          "seed": 11,
-          "x": 696,
-          "y": 12,
-          "width": 356,
-          "height": 417,
-          "anchor": [
-            178,
-            398
-          ]
-        },
-        {
-          "id": 8,
-          "kind": "rowan",
-          "seed": 29,
-          "x": 1426,
-          "y": 12,
-          "width": 352,
-          "height": 414,
-          "anchor": [
-            176,
-            395
-          ]
-        }
-      ]
+     "id": 0,
+     "kind": "pine",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 306,
+     "height": 362,
+     "anchor": [
+      152,
+      345
+     ]
     },
     {
-      "path": "understory.webp",
-      "sha256": "7ad67317589a4f3a7a2894efae8a39406900495187e588275468e828b3160197",
-      "bytes": 53876,
-      "width": 1724,
-      "height": 207,
-      "decodeLimit": 128,
-      "role": "understory",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "heather",
-          "seed": 3,
-          "x": 1210,
-          "y": 12,
-          "width": 226,
-          "height": 122,
-          "anchor": [
-            113,
-            117
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "heather",
-          "seed": 17,
-          "x": 972,
-          "y": 12,
-          "width": 226,
-          "height": 126,
-          "anchor": [
-            113,
-            120
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "juniper",
-          "seed": 3,
-          "x": 360,
-          "y": 12,
-          "width": 292,
-          "height": 140,
-          "anchor": [
-            146,
-            129
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "juniper",
-          "seed": 17,
-          "x": 664,
-          "y": 12,
-          "width": 296,
-          "height": 137,
-          "anchor": [
-            148,
-            126
-          ]
-        },
-        {
-          "id": 4,
-          "kind": "thistle",
-          "seed": 3,
-          "x": 12,
-          "y": 12,
-          "width": 162,
-          "height": 183,
-          "anchor": [
-            81,
-            170
-          ]
-        },
-        {
-          "id": 5,
-          "kind": "thistle",
-          "seed": 17,
-          "x": 186,
-          "y": 12,
-          "width": 162,
-          "height": 183,
-          "anchor": [
-            81,
-            170
-          ]
-        },
-        {
-          "id": 6,
-          "kind": "tuft",
-          "seed": 3,
-          "x": 1448,
-          "y": 12,
-          "width": 130,
-          "height": 98,
-          "anchor": [
-            65,
-            84
-          ]
-        },
-        {
-          "id": 7,
-          "kind": "tuft",
-          "seed": 17,
-          "x": 1590,
-          "y": 12,
-          "width": 122,
-          "height": 98,
-          "anchor": [
-            61,
-            84
-          ]
-        }
-      ]
+     "id": 1,
+     "kind": "pine",
+     "seed": 138,
+     "x": 314,
+     "y": 4,
+     "width": 234,
+     "height": 339,
+     "anchor": [
+      114,
+      323
+     ]
     },
     {
-      "path": "rocks.webp",
-      "sha256": "e3efa7922878dac95c466716bee5f300fee54aea4e102cd573f30ccf6b93907d",
-      "bytes": 49676,
-      "width": 1590,
-      "height": 230,
-      "decodeLimit": 128,
-      "role": "rocks",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "boulders",
-          "seed": 3,
-          "x": 12,
-          "y": 12,
-          "width": 304,
-          "height": 206,
-          "anchor": [
-            152,
-            175
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "boulders",
-          "seed": 17,
-          "x": 328,
-          "y": 12,
-          "width": 318,
-          "height": 205,
-          "anchor": [
-            159,
-            174
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "ledge",
-          "seed": 3,
-          "x": 658,
-          "y": 12,
-          "width": 438,
-          "height": 197,
-          "anchor": [
-            219,
-            176
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "ledge",
-          "seed": 17,
-          "x": 1108,
-          "y": 12,
-          "width": 470,
-          "height": 192,
-          "anchor": [
-            235,
-            172
-          ]
-        }
-      ]
+     "id": 2,
+     "kind": "pine",
+     "seed": 175,
+     "x": 1425,
+     "y": 4,
+     "width": 298,
+     "height": 257,
+     "anchor": [
+      124,
+      240
+     ]
     },
     {
-      "path": "accents.webp",
-      "sha256": "275f1ecfdd4828f4a676a3f804ebc76137e6f0c5ea8e9e99f7d3a626213da0b0",
-      "bytes": 12726,
-      "width": 384,
-      "height": 206,
-      "decodeLimit": 128,
-      "role": "accents",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "cairn",
-          "seed": 3,
-          "x": 200,
-          "y": 12,
-          "width": 172,
-          "height": 181,
-          "anchor": [
-            86,
-            165
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "cairn",
-          "seed": 17,
-          "x": 12,
-          "y": 12,
-          "width": 176,
-          "height": 182,
-          "anchor": [
-            88,
-            166
-          ]
-        }
-      ]
+     "id": 3,
+     "kind": "pine",
+     "seed": 212,
+     "x": 687,
+     "y": 4,
+     "width": 264,
+     "height": 318,
+     "anchor": [
+      128,
+      301
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "spruce",
+     "seed": 101,
+     "x": 552,
+     "y": 4,
+     "width": 131,
+     "height": 322,
+     "anchor": [
+      65,
+      305
+     ]
+    },
+    {
+     "id": 5,
+     "kind": "spruce",
+     "seed": 138,
+     "x": 1297,
+     "y": 4,
+     "width": 124,
+     "height": 258,
+     "anchor": [
+      63,
+      242
+     ]
+    },
+    {
+     "id": 6,
+     "kind": "spruce",
+     "seed": 175,
+     "x": 1128,
+     "y": 4,
+     "width": 165,
+     "height": 291,
+     "anchor": [
+      77,
+      274
+     ]
+    },
+    {
+     "id": 7,
+     "kind": "larch",
+     "seed": 101,
+     "x": 955,
+     "y": 4,
+     "width": 169,
+     "height": 318,
+     "anchor": [
+      84,
+      292
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "larch",
+     "seed": 138,
+     "x": 192,
+     "y": 370,
+     "width": 148,
+     "height": 252,
+     "anchor": [
+      75,
+      229
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "rowan",
+     "seed": 101,
+     "x": 1727,
+     "y": 4,
+     "width": 262,
+     "height": 257,
+     "anchor": [
+      128,
+      241
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "rowan",
+     "seed": 138,
+     "x": 547,
+     "y": 370,
+     "width": 214,
+     "height": 234,
+     "anchor": [
+      111,
+      218
+     ]
+    },
+    {
+     "id": 11,
+     "kind": "rowan",
+     "seed": 175,
+     "x": 344,
+     "y": 370,
+     "width": 199,
+     "height": 245,
+     "anchor": [
+      100,
+      226
+     ]
+    },
+    {
+     "id": 12,
+     "kind": "thorn",
+     "seed": 101,
+     "x": 765,
+     "y": 370,
+     "width": 292,
+     "height": 216,
+     "anchor": [
+      90,
+      199
+     ]
+    },
+    {
+     "id": 13,
+     "kind": "thorn",
+     "seed": 138,
+     "x": 1243,
+     "y": 370,
+     "width": 205,
+     "height": 180,
+     "anchor": [
+      67,
+      163
+     ]
+    },
+    {
+     "id": 14,
+     "kind": "snag",
+     "seed": 101,
+     "x": 4,
+     "y": 370,
+     "width": 184,
+     "height": 253,
+     "anchor": [
+      94,
+      236
+     ]
+    },
+    {
+     "id": 15,
+     "kind": "snag",
+     "seed": 138,
+     "x": 1061,
+     "y": 370,
+     "width": 178,
+     "height": 182,
+     "anchor": [
+      79,
+      166
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "path": "understory.webp",
+   "sha256": "a33d080dd4357809029be4778ea0c3592fcb8c69e62beba0df4f00ced76ec4f4",
+   "bytes": 94934,
+   "width": 1399,
+   "height": 197,
+   "decodeLimit": 512,
+   "role": "understory",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "heather",
+     "seed": 101,
+     "x": 431,
+     "y": 119,
+     "width": 127,
+     "height": 70,
+     "anchor": [
+      64,
+      59
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "heather",
+     "seed": 138,
+     "x": 738,
+     "y": 119,
+     "width": 123,
+     "height": 65,
+     "anchor": [
+      63,
+      53
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "heather",
+     "seed": 175,
+     "x": 1240,
+     "y": 4,
+     "width": 127,
+     "height": 74,
+     "anchor": [
+      62,
+      63
+     ]
+    },
+    {
+     "id": 3,
+     "kind": "heather",
+     "seed": 212,
+     "x": 1111,
+     "y": 119,
+     "width": 81,
+     "height": 54,
+     "anchor": [
+      40,
+      42
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "heather",
+     "seed": 249,
+     "x": 1024,
+     "y": 119,
+     "width": 83,
+     "height": 57,
+     "anchor": [
+      41,
+      45
+     ]
+    },
+    {
+     "id": 5,
+     "kind": "heather",
+     "seed": 286,
+     "x": 1196,
+     "y": 119,
+     "width": 80,
+     "height": 51,
+     "anchor": [
+      40,
+      40
+     ]
+    },
+    {
+     "id": 6,
+     "kind": "gorse",
+     "seed": 101,
+     "x": 696,
+     "y": 4,
+     "width": 153,
+     "height": 90,
+     "anchor": [
+      75,
+      74
+     ]
+    },
+    {
+     "id": 7,
+     "kind": "gorse",
+     "seed": 138,
+     "x": 4,
+     "y": 119,
+     "width": 131,
+     "height": 74,
+     "anchor": [
+      65,
+      56
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "bracken",
+     "seed": 101,
+     "x": 284,
+     "y": 4,
+     "width": 150,
+     "height": 97,
+     "anchor": [
+      74,
+      87
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "bracken",
+     "seed": 138,
+     "x": 853,
+     "y": 4,
+     "width": 144,
+     "height": 82,
+     "anchor": [
+      71,
+      72
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "bracken",
+     "seed": 175,
+     "x": 541,
+     "y": 4,
+     "width": 151,
+     "height": 92,
+     "anchor": [
+      75,
+      82
+     ]
+    },
+    {
+     "id": 11,
+     "kind": "bracken",
+     "seed": 212,
+     "x": 298,
+     "y": 119,
+     "width": 129,
+     "height": 72,
+     "anchor": [
+      64,
+      62
+     ]
+    },
+    {
+     "id": 12,
+     "kind": "bent",
+     "seed": 101,
+     "x": 438,
+     "y": 4,
+     "width": 99,
+     "height": 95,
+     "anchor": [
+      39,
+      85
+     ]
+    },
+    {
+     "id": 13,
+     "kind": "bent",
+     "seed": 138,
+     "x": 1076,
+     "y": 4,
+     "width": 89,
+     "height": 79,
+     "anchor": [
+      34,
+      69
+     ]
+    },
+    {
+     "id": 14,
+     "kind": "bent",
+     "seed": 175,
+     "x": 168,
+     "y": 4,
+     "width": 112,
+     "height": 102,
+     "anchor": [
+      44,
+      92
+     ]
+    },
+    {
+     "id": 15,
+     "kind": "cotton",
+     "seed": 101,
+     "x": 1001,
+     "y": 4,
+     "width": 71,
+     "height": 82,
+     "anchor": [
+      34,
+      73
+     ]
+    },
+    {
+     "id": 16,
+     "kind": "cotton",
+     "seed": 138,
+     "x": 1169,
+     "y": 4,
+     "width": 67,
+     "height": 75,
+     "anchor": [
+      28,
+      66
+     ]
+    },
+    {
+     "id": 17,
+     "kind": "harebell",
+     "seed": 101,
+     "x": 865,
+     "y": 119,
+     "width": 82,
+     "height": 64,
+     "anchor": [
+      38,
+      55
+     ]
+    },
+    {
+     "id": 18,
+     "kind": "harebell",
+     "seed": 138,
+     "x": 951,
+     "y": 119,
+     "width": 69,
+     "height": 62,
+     "anchor": [
+      32,
+      53
+     ]
+    },
+    {
+     "id": 19,
+     "kind": "juniper",
+     "seed": 101,
+     "x": 562,
+     "y": 119,
+     "width": 172,
+     "height": 68,
+     "anchor": [
+      85,
+      57
+     ]
+    },
+    {
+     "id": 20,
+     "kind": "juniper",
+     "seed": 138,
+     "x": 139,
+     "y": 119,
+     "width": 155,
+     "height": 73,
+     "anchor": [
+      77,
+      63
+     ]
+    },
+    {
+     "id": 21,
+     "kind": "thistle",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 84,
+     "height": 111,
+     "anchor": [
+      41,
+      95
+     ]
+    },
+    {
+     "id": 22,
+     "kind": "thistle",
+     "seed": 138,
+     "x": 92,
+     "y": 4,
+     "width": 72,
+     "height": 106,
+     "anchor": [
+      34,
+      90
+     ]
+    },
+    {
+     "id": 23,
+     "kind": "tuft",
+     "seed": 101,
+     "x": 1280,
+     "y": 119,
+     "width": 60,
+     "height": 44,
+     "anchor": [
+      24,
+      38
+     ]
+    },
+    {
+     "id": 24,
+     "kind": "tuft",
+     "seed": 138,
+     "x": 1344,
+     "y": 119,
+     "width": 51,
+     "height": 37,
+     "anchor": [
+      21,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "path": "rocks.webp",
+   "sha256": "318bc7b112175bfe51efd790d428ccbae7ba07ce55c4b10b62785267e6766e5f",
+   "bytes": 18534,
+   "width": 747,
+   "height": 122,
+   "decodeLimit": 512,
+   "role": "rocks",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "boulders",
+     "seed": 101,
+     "x": 137,
+     "y": 4,
+     "width": 140,
+     "height": 93,
+     "anchor": [
+      69,
+      77
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "boulders",
+     "seed": 138,
+     "x": 4,
+     "y": 4,
+     "width": 129,
+     "height": 114,
+     "anchor": [
+      60,
+      100
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "boulders",
+     "seed": 175,
+     "x": 281,
+     "y": 4,
+     "width": 143,
+     "height": 76,
+     "anchor": [
+      71,
+      61
+     ]
+    },
+    {
+     "id": 3,
+     "kind": "ledge",
+     "seed": 101,
+     "x": 588,
+     "y": 4,
+     "width": 155,
+     "height": 68,
+     "anchor": [
+      76,
+      49
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "ledge",
+     "seed": 138,
+     "x": 428,
+     "y": 4,
+     "width": 156,
+     "height": 73,
+     "anchor": [
+      73,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "path": "accents.webp",
+   "sha256": "f60de47faf3b6324dcee96ba77d93a051701820b5f7b735cec27ac2c3beb904a",
+   "bytes": 26074,
+   "width": 842,
+   "height": 121,
+   "decodeLimit": 512,
+   "role": "accents",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "cairn",
+     "seed": 101,
+     "x": 235,
+     "y": 4,
+     "width": 95,
+     "height": 101,
+     "anchor": [
+      47,
+      90
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "cairn",
+     "seed": 138,
+     "x": 548,
+     "y": 4,
+     "width": 100,
+     "height": 98,
+     "anchor": [
+      51,
+      85
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "log",
+     "seed": 101,
+     "x": 334,
+     "y": 4,
+     "width": 210,
+     "height": 100,
+     "anchor": [
+      98,
+      86
+     ]
+    },
+    {
+     "id": 3,
+     "kind": "log",
+     "seed": 138,
+     "x": 4,
+     "y": 4,
+     "width": 227,
+     "height": 113,
+     "anchor": [
+      112,
+      99
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "log",
+     "seed": 175,
+     "x": 652,
+     "y": 4,
+     "width": 186,
+     "height": 96,
+     "anchor": [
+      95,
+      82
+     ]
+    }
+   ]
+  }
+ ]
 }

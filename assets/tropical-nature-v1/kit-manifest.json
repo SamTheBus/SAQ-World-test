@@ -1,326 +1,352 @@
 {
-  "version": "tropical-nature-v1",
-  "source": "Code-drawn biome nature art v3 (the SAQ World overworld biome mockups), baked with Chromium canvas at 5 px per mockup unit (1 unit = 1 game px at 32 px tiles). No ground shadows; anchor = [x, y] of the ground point inside each slot. No third-party game art.",
-  "pxPerUnit": 5,
-  "files": [
+ "version": "tropical-nature-v1",
+ "source": "Code-drawn (tools/nature); each slot stands on its ground point, anchor = [x, y] of that point inside the slot. No third-party game art.",
+ "pxPerUnit": 2.25,
+ "files": [
+  {
+   "path": "trees.webp",
+   "sha256": "8294eb24e3b57fd8277710237b935bfe9e7af47b19e0148915c8b688a8275636",
+   "bytes": 207742,
+   "width": 1924,
+   "height": 602,
+   "decodeLimit": 512,
+   "role": "trees",
+   "slots": [
     {
-      "path": "trees.webp",
-      "sha256": "4b383ad64379b43ca1743fdf69ae1651a189d559e8cf4555142cfd1a7f201e82",
-      "bytes": 258354,
-      "width": 1872,
-      "height": 1384,
-      "decodeLimit": 256,
-      "role": "trees",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "palm",
-          "seed": 3,
-          "x": 12,
-          "y": 582,
-          "width": 478,
-          "height": 420,
-          "anchor": [
-            239,
-            402
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "palm",
-          "seed": 11,
-          "x": 502,
-          "y": 582,
-          "width": 478,
-          "height": 420,
-          "anchor": [
-            239,
-            402
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "palm",
-          "seed": 29,
-          "x": 992,
-          "y": 582,
-          "width": 478,
-          "height": 420,
-          "anchor": [
-            239,
-            402
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "jungletree",
-          "seed": 3,
-          "x": 568,
-          "y": 12,
-          "width": 546,
-          "height": 553,
-          "anchor": [
-            273,
-            529
-          ]
-        },
-        {
-          "id": 4,
-          "kind": "jungletree",
-          "seed": 11,
-          "x": 1126,
-          "y": 12,
-          "width": 546,
-          "height": 552,
-          "anchor": [
-            273,
-            528
-          ]
-        },
-        {
-          "id": 5,
-          "kind": "jungletree",
-          "seed": 29,
-          "x": 12,
-          "y": 12,
-          "width": 544,
-          "height": 558,
-          "anchor": [
-            272,
-            534
-          ]
-        },
-        {
-          "id": 6,
-          "kind": "banana",
-          "seed": 3,
-          "x": 1482,
-          "y": 582,
-          "width": 378,
-          "height": 358,
-          "anchor": [
-            189,
-            342
-          ]
-        },
-        {
-          "id": 7,
-          "kind": "banana",
-          "seed": 11,
-          "x": 12,
-          "y": 1014,
-          "width": 378,
-          "height": 358,
-          "anchor": [
-            189,
-            342
-          ]
-        },
-        {
-          "id": 8,
-          "kind": "banana",
-          "seed": 29,
-          "x": 402,
-          "y": 1014,
-          "width": 378,
-          "height": 358,
-          "anchor": [
-            189,
-            342
-          ]
-        },
-        {
-          "id": 9,
-          "kind": "bamboo",
-          "seed": 3,
-          "x": 1028,
-          "y": 1014,
-          "width": 242,
-          "height": 348,
-          "anchor": [
-            121,
-            332
-          ]
-        },
-        {
-          "id": 10,
-          "kind": "bamboo",
-          "seed": 11,
-          "x": 792,
-          "y": 1014,
-          "width": 224,
-          "height": 354,
-          "anchor": [
-            112,
-            338
-          ]
-        },
-        {
-          "id": 11,
-          "kind": "bamboo",
-          "seed": 29,
-          "x": 1282,
-          "y": 1014,
-          "width": 232,
-          "height": 348,
-          "anchor": [
-            116,
-            332
-          ]
-        }
-      ]
+     "id": 0,
+     "kind": "palm",
+     "seed": 101,
+     "x": 275,
+     "y": 4,
+     "width": 232,
+     "height": 321,
+     "anchor": [
+      52,
+      306
+     ]
     },
     {
-      "path": "understory.webp",
-      "sha256": "2439a7dd54260a921edb56bfaed4770d8776647bf9b9ef58e9a6963a886951e1",
-      "bytes": 63058,
-      "width": 1770,
-      "height": 190,
-      "decodeLimit": 128,
-      "role": "understory",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "fern",
-          "seed": 3,
-          "x": 266,
-          "y": 12,
-          "width": 248,
-          "height": 163,
-          "anchor": [
-            124,
-            145
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "fern",
-          "seed": 17,
-          "x": 12,
-          "y": 12,
-          "width": 242,
-          "height": 166,
-          "anchor": [
-            121,
-            148
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "bloom",
-          "seed": 3,
-          "x": 526,
-          "y": 12,
-          "width": 180,
-          "height": 147,
-          "anchor": [
-            90,
-            114
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "bloom",
-          "seed": 17,
-          "x": 718,
-          "y": 12,
-          "width": 180,
-          "height": 147,
-          "anchor": [
-            90,
-            114
-          ]
-        },
-        {
-          "id": 4,
-          "kind": "bush",
-          "seed": 3,
-          "x": 1144,
-          "y": 12,
-          "width": 234,
-          "height": 138,
-          "anchor": [
-            117,
-            111
-          ]
-        },
-        {
-          "id": 5,
-          "kind": "bush",
-          "seed": 17,
-          "x": 910,
-          "y": 12,
-          "width": 222,
-          "height": 142,
-          "anchor": [
-            111,
-            118
-          ]
-        },
-        {
-          "id": 6,
-          "kind": "bromeliad",
-          "seed": 3,
-          "x": 1578,
-          "y": 12,
-          "width": 180,
-          "height": 107,
-          "anchor": [
-            90,
-            92
-          ]
-        },
-        {
-          "id": 7,
-          "kind": "bromeliad",
-          "seed": 17,
-          "x": 1390,
-          "y": 12,
-          "width": 176,
-          "height": 109,
-          "anchor": [
-            88,
-            94
-          ]
-        }
-      ]
+     "id": 1,
+     "kind": "palm",
+     "seed": 138,
+     "x": 1474,
+     "y": 4,
+     "width": 220,
+     "height": 272,
+     "anchor": [
+      151,
+      257
+     ]
     },
     {
-      "path": "rocks.webp",
-      "sha256": "1f2b7123aeed86c03d5f64c8f24e0d4f81ca9a603bc9c3565cd019ac110b75c9",
-      "bytes": 14298,
-      "width": 456,
-      "height": 174,
-      "decodeLimit": 128,
-      "role": "rocks",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "rock",
-          "seed": 3,
-          "x": 12,
-          "y": 12,
-          "width": 208,
-          "height": 150,
-          "anchor": [
-            104,
-            134
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "rock",
-          "seed": 17,
-          "x": 232,
-          "y": 12,
-          "width": 212,
-          "height": 147,
-          "anchor": [
-            106,
-            131
-          ]
-        }
-      ]
+     "id": 2,
+     "kind": "palm",
+     "seed": 175,
+     "x": 846,
+     "y": 4,
+     "width": 336,
+     "height": 301,
+     "anchor": [
+      168,
+      285
+     ]
+    },
+    {
+     "id": 3,
+     "kind": "palm",
+     "seed": 212,
+     "x": 817,
+     "y": 370,
+     "width": 191,
+     "height": 154,
+     "anchor": [
+      84,
+      138
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "jungletree",
+     "seed": 101,
+     "x": 511,
+     "y": 4,
+     "width": 331,
+     "height": 313,
+     "anchor": [
+      163,
+      288
+     ]
+    },
+    {
+     "id": 5,
+     "kind": "jungletree",
+     "seed": 138,
+     "x": 4,
+     "y": 4,
+     "width": 267,
+     "height": 362,
+     "anchor": [
+      130,
+      337
+     ]
+    },
+    {
+     "id": 6,
+     "kind": "jungletree",
+     "seed": 175,
+     "x": 1186,
+     "y": 4,
+     "width": 284,
+     "height": 282,
+     "anchor": [
+      107,
+      258
+     ]
+    },
+    {
+     "id": 7,
+     "kind": "jungletree",
+     "seed": 212,
+     "x": 4,
+     "y": 370,
+     "width": 206,
+     "height": 228,
+     "anchor": [
+      104,
+      206
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "banana",
+     "seed": 101,
+     "x": 1698,
+     "y": 4,
+     "width": 222,
+     "height": 239,
+     "anchor": [
+      99,
+      227
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "banana",
+     "seed": 138,
+     "x": 214,
+     "y": 370,
+     "width": 267,
+     "height": 223,
+     "anchor": [
+      127,
+      211
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "banana",
+     "seed": 175,
+     "x": 1012,
+     "y": 370,
+     "width": 181,
+     "height": 148,
+     "anchor": [
+      97,
+      136
+     ]
+    },
+    {
+     "id": 11,
+     "kind": "bamboo",
+     "seed": 101,
+     "x": 590,
+     "y": 370,
+     "width": 114,
+     "height": 162,
+     "anchor": [
+      57,
+      152
+     ]
+    },
+    {
+     "id": 12,
+     "kind": "bamboo",
+     "seed": 138,
+     "x": 485,
+     "y": 370,
+     "width": 101,
+     "height": 165,
+     "anchor": [
+      53,
+      155
+     ]
+    },
+    {
+     "id": 13,
+     "kind": "bamboo",
+     "seed": 175,
+     "x": 708,
+     "y": 370,
+     "width": 105,
+     "height": 162,
+     "anchor": [
+      50,
+      152
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "path": "understory.webp",
+   "sha256": "88595af5a76204a3013f060b7c37fcc4bcf35e9af5f2407ca35e994281a9c25c",
+   "bytes": 22742,
+   "width": 797,
+   "height": 88,
+   "decodeLimit": 512,
+   "role": "understory",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "fern",
+     "seed": 101,
+     "x": 120,
+     "y": 4,
+     "width": 112,
+     "height": 79,
+     "anchor": [
+      54,
+      68
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "fern",
+     "seed": 138,
+     "x": 4,
+     "y": 4,
+     "width": 112,
+     "height": 80,
+     "anchor": [
+      55,
+      69
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "bloom",
+     "seed": 101,
+     "x": 236,
+     "y": 4,
+     "width": 81,
+     "height": 72,
+     "anchor": [
+      38,
+      54
+     ]
+    },
+    {
+     "id": 3,
+     "kind": "bloom",
+     "seed": 138,
+     "x": 321,
+     "y": 4,
+     "width": 81,
+     "height": 72,
+     "anchor": [
+      38,
+      54
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "bush",
+     "seed": 101,
+     "x": 515,
+     "y": 4,
+     "width": 106,
+     "height": 67,
+     "anchor": [
+      51,
+      52
+     ]
+    },
+    {
+     "id": 5,
+     "kind": "bush",
+     "seed": 138,
+     "x": 406,
+     "y": 4,
+     "width": 105,
+     "height": 70,
+     "anchor": [
+      52,
+      56
+     ]
+    },
+    {
+     "id": 6,
+     "kind": "bromeliad",
+     "seed": 101,
+     "x": 711,
+     "y": 4,
+     "width": 82,
+     "height": 54,
+     "anchor": [
+      39,
+      44
+     ]
+    },
+    {
+     "id": 7,
+     "kind": "bromeliad",
+     "seed": 138,
+     "x": 625,
+     "y": 4,
+     "width": 82,
+     "height": 55,
+     "anchor": [
+      40,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "path": "rocks.webp",
+   "sha256": "09d81d7ed5640350587e975aceced1aa29b7dfd60ff8ec6b2ed487989879aeaf",
+   "bytes": 5778,
+   "width": 200,
+   "height": 81,
+   "decodeLimit": 512,
+   "role": "rocks",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "rock",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 94,
+     "height": 73,
+     "anchor": [
+      49,
+      63
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "rock",
+     "seed": 138,
+     "x": 102,
+     "y": 4,
+     "width": 94,
+     "height": 71,
+     "anchor": [
+      50,
+      61
+     ]
+    }
+   ]
+  }
+ ]
 }

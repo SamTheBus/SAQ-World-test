@@ -1,0 +1,4147 @@
+{
+ "version": "wild-places-v1",
+ "source": "Code-drawn (tools/nature); each slot is one part of a place, anchor = [x, y] of the place itself inside the slot, base = how far down the part stands from there. No third-party game art.",
+ "pxPerUnit": 2.25,
+ "files": [
+  {
+   "path": "ring.webp",
+   "place": "ring",
+   "sha256": "77998ff3381d3745881146f80557fd829c57bae33100a2b593915bba4d234549",
+   "bytes": 93844,
+   "width": 1308,
+   "height": 473,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 637,
+     "y": 4,
+     "width": 384,
+     "height": 192,
+     "anchor": [
+      195,
+      176
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -71.7,
+     "x": 4,
+     "y": 4,
+     "width": 183,
+     "height": 291,
+     "anchor": [
+      125,
+      434
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -70,
+     "x": 545,
+     "y": 299,
+     "width": 44,
+     "height": 58,
+     "anchor": [
+      41,
+      268
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -66.2,
+     "x": 503,
+     "y": 4,
+     "width": 130,
+     "height": 212,
+     "anchor": [
+      -48,
+      344
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -61.3,
+     "x": 351,
+     "y": 4,
+     "width": 148,
+     "height": 225,
+     "anchor": [
+      223,
+      344
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -49.5,
+     "x": 191,
+     "y": 4,
+     "width": 156,
+     "height": 245,
+     "anchor": [
+      -121,
+      340
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -46.7,
+     "x": 1005,
+     "y": 299,
+     "width": 32,
+     "height": 26,
+     "anchor": [
+      17,
+      122
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -46.2,
+     "x": 631,
+     "y": 299,
+     "width": 34,
+     "height": 32,
+     "anchor": [
+      -1,
+      126
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -44.9,
+     "x": 745,
+     "y": 299,
+     "width": 35,
+     "height": 31,
+     "anchor": [
+      79,
+      123
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -44.5,
+     "x": 4,
+     "y": 299,
+     "width": 114,
+     "height": 170,
+     "anchor": [
+      255,
+      252
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -43.4,
+     "x": 669,
+     "y": 299,
+     "width": 34,
+     "height": 32,
+     "anchor": [
+      -50,
+      120
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -40,
+     "x": 707,
+     "y": 299,
+     "width": 34,
+     "height": 32,
+     "anchor": [
+      98,
+      112
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -38.6,
+     "x": 968,
+     "y": 299,
+     "width": 33,
+     "height": 28,
+     "anchor": [
+      -61,
+      105
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -33.9,
+     "x": 784,
+     "y": 299,
+     "width": 33,
+     "height": 30,
+     "anchor": [
+      121,
+      96
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -31.5,
+     "x": 413,
+     "y": 299,
+     "width": 128,
+     "height": 79,
+     "anchor": [
+      58,
+      133
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -31.2,
+     "x": 821,
+     "y": 299,
+     "width": 33,
+     "height": 29,
+     "anchor": [
+      -78,
+      90
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -30,
+     "x": 122,
+     "y": 299,
+     "width": 110,
+     "height": 157,
+     "anchor": [
+      -147,
+      207
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -28.3,
+     "x": 858,
+     "y": 299,
+     "width": 33,
+     "height": 29,
+     "anchor": [
+      111,
+      83
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -24.4,
+     "x": 895,
+     "y": 299,
+     "width": 33,
+     "height": 29,
+     "anchor": [
+      -85,
+      74
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -23.5,
+     "x": 1025,
+     "y": 4,
+     "width": 145,
+     "height": 190,
+     "anchor": [
+      276,
+      224
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -20.3,
+     "x": 593,
+     "y": 299,
+     "width": 34,
+     "height": 33,
+     "anchor": [
+      100,
+      69
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -19.8,
+     "x": 932,
+     "y": 299,
+     "width": 32,
+     "height": 29,
+     "anchor": [
+      -48,
+      64
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -11.7,
+     "x": 1174,
+     "y": 4,
+     "width": 130,
+     "height": 175,
+     "anchor": [
+      -108,
+      186
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6.2,
+     "x": 236,
+     "y": 299,
+     "width": 89,
+     "height": 121,
+     "anchor": [
+      183,
+      116
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -2.1,
+     "x": 329,
+     "y": 299,
+     "width": 80,
+     "height": 107,
+     "anchor": [
+      -69,
+      94
+     ]
+    }
+   ]
+  },
+  {
+   "path": "oak.webp",
+   "place": "oak",
+   "sha256": "0e6b443acd124be6e9366710fa5ecad847006f00b325f1542ebeb5673484bdb9",
+   "bytes": 95448,
+   "width": 1186,
+   "height": 454,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 4,
+     "y": 348,
+     "width": 621,
+     "height": 102,
+     "anchor": [
+      306,
+      67
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 0,
+     "x": 4,
+     "y": 4,
+     "width": 626,
+     "height": 340,
+     "anchor": [
+      347,
+      307
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 634,
+     "y": 4,
+     "width": 548,
+     "height": 108,
+     "anchor": [
+      282,
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "path": "stag.webp",
+   "place": "stag",
+   "sha256": "24367f2455d0462ac04337fec0e41fe23d2e206348ddc6e0dcf4896561200f97",
+   "bytes": 75590,
+   "width": 1148,
+   "height": 484,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 776,
+     "y": 4,
+     "width": 368,
+     "height": 133,
+     "anchor": [
+      185,
+      93
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -16,
+     "x": 4,
+     "y": 4,
+     "width": 310,
+     "height": 476,
+     "anchor": [
+      162,
+      490
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -2,
+     "x": 318,
+     "y": 4,
+     "width": 454,
+     "height": 166,
+     "anchor": [
+      240,
+      128
+     ]
+    }
+   ]
+  },
+  {
+   "path": "pond.webp",
+   "place": "pond",
+   "sha256": "f44e747a07724411dd4e40ee9254707024e217fcbbeb866588d3bf4d00cd870c",
+   "bytes": 65386,
+   "width": 920,
+   "height": 402,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 4,
+     "y": 4,
+     "width": 528,
+     "height": 238,
+     "anchor": [
+      256,
+      184
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -60,
+     "x": 536,
+     "y": 4,
+     "width": 380,
+     "height": 163,
+     "anchor": [
+      181,
+      267
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -20,
+     "x": 530,
+     "y": 246,
+     "width": 199,
+     "height": 107,
+     "anchor": [
+      99,
+      134
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 10,
+     "x": 4,
+     "y": 246,
+     "width": 522,
+     "height": 152,
+     "anchor": [
+      268,
+      107
+     ]
+    }
+   ]
+  },
+  {
+   "path": "camp.webp",
+   "place": "camp",
+   "sha256": "5f48235a382e996b5de3f9cde8658b7b41208fc8711c89ae58993416dc340dac",
+   "bytes": 60624,
+   "width": 1387,
+   "height": 296,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 4,
+     "y": 4,
+     "width": 544,
+     "height": 200,
+     "anchor": [
+      261,
+      137
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -32,
+     "x": 757,
+     "y": 4,
+     "width": 324,
+     "height": 165,
+     "anchor": [
+      313,
+      209
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -8,
+     "x": 79,
+     "y": 208,
+     "width": 58,
+     "height": 78,
+     "anchor": [
+      250,
+      91
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -3,
+     "x": 552,
+     "y": 4,
+     "width": 201,
+     "height": 171,
+     "anchor": [
+      -41,
+      165
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 4,
+     "y": 208,
+     "width": 71,
+     "height": 84,
+     "anchor": [
+      30,
+      78
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 141,
+     "y": 208,
+     "width": 245,
+     "height": 70,
+     "anchor": [
+      -29,
+      45
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 20,
+     "x": 1085,
+     "y": 4,
+     "width": 298,
+     "height": 114,
+     "anchor": [
+      249,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "path": "well.webp",
+   "place": "well",
+   "sha256": "539fd276a67509c86bde936b19345b5751a2e1934298b7a0a624daf87793d569",
+   "bytes": 39550,
+   "width": 845,
+   "height": 296,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 234,
+     "y": 4,
+     "width": 301,
+     "height": 137,
+     "anchor": [
+      162,
+      83
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 4,
+     "y": 4,
+     "width": 226,
+     "height": 288,
+     "anchor": [
+      114,
+      270
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 539,
+     "y": 4,
+     "width": 302,
+     "height": 87,
+     "anchor": [
+      152,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "path": "hollow.webp",
+   "place": "hollow",
+   "sha256": "85e17ca87691d78d72e243a1152d1a672efacc2cf492a4cd113367342abe422f",
+   "bytes": 89130,
+   "width": 1058,
+   "height": 768,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 620,
+     "y": 4,
+     "width": 434,
+     "height": 168,
+     "anchor": [
+      227,
+      109
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -2,
+     "x": 4,
+     "y": 4,
+     "width": 612,
+     "height": 654,
+     "anchor": [
+      308,
+      625
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 10,
+     "x": 4,
+     "y": 662,
+     "width": 496,
+     "height": 102,
+     "anchor": [
+      246,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "path": "bridge.webp",
+   "place": "bridge",
+   "sha256": "e70dab89a1c6aa4b99a025dd774b82f4d36777a208c35df2d2456ee50a81b3f2",
+   "bytes": 94350,
+   "width": 1272,
+   "height": 629,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 4,
+     "y": 4,
+     "width": 494,
+     "height": 487,
+     "anchor": [
+      245,
+      275
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -100,
+     "x": 915,
+     "y": 4,
+     "width": 353,
+     "height": 149,
+     "anchor": [
+      171,
+      324
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -47,
+     "x": 352,
+     "y": 495,
+     "width": 341,
+     "height": 118,
+     "anchor": [
+      171,
+      208
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 16,
+     "x": 502,
+     "y": 4,
+     "width": 409,
+     "height": 162,
+     "anchor": [
+      205,
+      68
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 70,
+     "x": 4,
+     "y": 495,
+     "width": 344,
+     "height": 130,
+     "anchor": [
+      181,
+      -55
+     ]
+    }
+   ]
+  },
+  {
+   "path": "kite.webp",
+   "place": "kite",
+   "sha256": "05194ee5056c996babe4f757c1b7569b7bdc201285c992b49e393eae8daa6852",
+   "bytes": 50292,
+   "width": 1073,
+   "height": 358,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 510,
+     "y": 4,
+     "width": 361,
+     "height": 131,
+     "anchor": [
+      193,
+      86
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 4,
+     "y": 4,
+     "width": 502,
+     "height": 350,
+     "anchor": [
+      247,
+      345
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 3,
+     "x": 875,
+     "y": 4,
+     "width": 69,
+     "height": 59,
+     "anchor": [
+      -95,
+      42
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 948,
+     "y": 4,
+     "width": 66,
+     "height": 55,
+     "anchor": [
+      -44,
+      23
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -2,
+     "x": 1018,
+     "y": 4,
+     "width": 51,
+     "height": 44,
+     "anchor": [
+      -145,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "path": "helm.webp",
+   "place": "helm",
+   "sha256": "b4c38449aed111ad1ebd3ec742865107ebf10999f7b175cb61123a1268060b3d",
+   "bytes": 53530,
+   "width": 1122,
+   "height": 376,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 401,
+     "y": 4,
+     "width": 422,
+     "height": 156,
+     "anchor": [
+      191,
+      107
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -8,
+     "x": 4,
+     "y": 4,
+     "width": 393,
+     "height": 313,
+     "anchor": [
+      260,
+      304
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 0,
+     "x": 4,
+     "y": 321,
+     "width": 322,
+     "height": 51,
+     "anchor": [
+      157,
+      28
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 6,
+     "x": 900,
+     "y": 4,
+     "width": 76,
+     "height": 68,
+     "anchor": [
+      147,
+      42
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 11,
+     "x": 1053,
+     "y": 4,
+     "width": 65,
+     "height": 58,
+     "anchor": [
+      110,
+      23
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 980,
+     "y": 4,
+     "width": 69,
+     "height": 59,
+     "anchor": [
+      -77,
+      31
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 827,
+     "y": 4,
+     "width": 69,
+     "height": 78,
+     "anchor": [
+      -132,
+      77
+     ]
+    }
+   ]
+  },
+  {
+   "path": "puffs.webp",
+   "place": "puffs",
+   "sha256": "69ce54afa419d95b5f6249b8a1586fb1829e643ddef94b4d5366c53c5f04ea4b",
+   "bytes": 63892,
+   "width": 1391,
+   "height": 389,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 889,
+     "y": 4,
+     "width": 365,
+     "height": 137,
+     "anchor": [
+      177,
+      97
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -24,
+     "x": 4,
+     "y": 4,
+     "width": 135,
+     "height": 381,
+     "anchor": [
+      -18,
+      423
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -20,
+     "x": 304,
+     "y": 4,
+     "width": 125,
+     "height": 231,
+     "anchor": [
+      184,
+      263
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -9,
+     "x": 143,
+     "y": 4,
+     "width": 157,
+     "height": 364,
+     "anchor": [
+      99,
+      376
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 433,
+     "y": 4,
+     "width": 107,
+     "height": 192,
+     "anchor": [
+      -102,
+      192
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 0,
+     "x": 544,
+     "y": 4,
+     "width": 341,
+     "height": 138,
+     "anchor": [
+      150,
+      86
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 7,
+     "x": 1258,
+     "y": 4,
+     "width": 63,
+     "height": 65,
+     "anchor": [
+      171,
+      37
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 1325,
+     "y": 4,
+     "width": 62,
+     "height": 62,
+     "anchor": [
+      -45,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "path": "stones.webp",
+   "place": "stones",
+   "sha256": "c67e48973e435ec6cce96cd6c4dab6277a24642a5944b467dbcc37d08ed7d09a",
+   "bytes": 55486,
+   "width": 1334,
+   "height": 294,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 222,
+     "y": 4,
+     "width": 440,
+     "height": 198,
+     "anchor": [
+      238,
+      166
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -66,
+     "x": 4,
+     "y": 4,
+     "width": 214,
+     "height": 228,
+     "anchor": [
+      102,
+      364
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -50,
+     "x": 761,
+     "y": 4,
+     "width": 79,
+     "height": 147,
+     "anchor": [
+      223,
+      247
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -46,
+     "x": 666,
+     "y": 4,
+     "width": 91,
+     "height": 158,
+     "anchor": [
+      -140,
+      249
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -14,
+     "x": 844,
+     "y": 4,
+     "width": 88,
+     "height": 141,
+     "anchor": [
+      255,
+      160
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 1027,
+     "y": 4,
+     "width": 156,
+     "height": 82,
+     "anchor": [
+      -99,
+      69
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 4,
+     "x": 936,
+     "y": 4,
+     "width": 87,
+     "height": 104,
+     "anchor": [
+      156,
+      83
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -60,
+     "x": 1187,
+     "y": 4,
+     "width": 69,
+     "height": 78,
+     "anchor": [
+      183,
+      203
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -58,
+     "x": 71,
+     "y": 236,
+     "width": 58,
+     "height": 51,
+     "anchor": [
+      -101,
+      172
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 7,
+     "x": 1260,
+     "y": 4,
+     "width": 70,
+     "height": 61,
+     "anchor": [
+      89,
+      37
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 4,
+     "y": 236,
+     "width": 63,
+     "height": 54,
+     "anchor": [
+      -49,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "path": "poles.webp",
+   "place": "poles",
+   "sha256": "bd37b6b2930bf508f581c26e3d4544d3ab61a2617d3401a776ea40e0a9fc53ec",
+   "bytes": 65636,
+   "width": 1336,
+   "height": 414,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 508,
+     "y": 4,
+     "width": 401,
+     "height": 178,
+     "anchor": [
+      206,
+      143
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -54,
+     "x": 913,
+     "y": 4,
+     "width": 288,
+     "height": 165,
+     "anchor": [
+      147,
+      325
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -34,
+     "x": 206,
+     "y": 4,
+     "width": 98,
+     "height": 294,
+     "anchor": [
+      190,
+      350
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -52,
+     "x": 111,
+     "y": 4,
+     "width": 91,
+     "height": 329,
+     "anchor": [
+      105,
+      425
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -50,
+     "x": 4,
+     "y": 4,
+     "width": 103,
+     "height": 337,
+     "anchor": [
+      4,
+      429
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -30,
+     "x": 308,
+     "y": 4,
+     "width": 95,
+     "height": 278,
+     "anchor": [
+      -85,
+      325
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 407,
+     "y": 4,
+     "width": 97,
+     "height": 214,
+     "anchor": [
+      -48,
+      189
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -14,
+     "x": 1205,
+     "y": 4,
+     "width": 127,
+     "height": 134,
+     "anchor": [
+      69,
+      122
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 4,
+     "y": 345,
+     "width": 73,
+     "height": 65,
+     "anchor": [
+      119,
+      51
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -8,
+     "x": 81,
+     "y": 345,
+     "width": 66,
+     "height": 56,
+     "anchor": [
+      -143,
+      61
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -18,
+     "x": 151,
+     "y": 345,
+     "width": 66,
+     "height": 56,
+     "anchor": [
+      218,
+      86
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 3,
+     "x": 221,
+     "y": 345,
+     "width": 58,
+     "height": 51,
+     "anchor": [
+      16,
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "path": "haycart.webp",
+   "place": "haycart",
+   "sha256": "e091826bd5f5a0e638ec7f2e46a63c9e00be744ddc4819d21e5c84f6c69a9f16",
+   "bytes": 41030,
+   "width": 1163,
+   "height": 234,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 354,
+     "y": 4,
+     "width": 427,
+     "height": 147,
+     "anchor": [
+      219,
+      89
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -14,
+     "x": 4,
+     "y": 4,
+     "width": 280,
+     "height": 226,
+     "anchor": [
+      149,
+      226
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 288,
+     "y": 4,
+     "width": 62,
+     "height": 159,
+     "anchor": [
+      198,
+      161
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 785,
+     "y": 4,
+     "width": 121,
+     "height": 94,
+     "anchor": [
+      -97,
+      87
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 5,
+     "x": 983,
+     "y": 4,
+     "width": 62,
+     "height": 59,
+     "anchor": [
+      166,
+      41
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 7,
+     "x": 1116,
+     "y": 4,
+     "width": 43,
+     "height": 32,
+     "anchor": [
+      -87,
+      10
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 0,
+     "x": 910,
+     "y": 4,
+     "width": 69,
+     "height": 61,
+     "anchor": [
+      -185,
+      50
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 13,
+     "x": 1049,
+     "y": 4,
+     "width": 63,
+     "height": 53,
+     "anchor": [
+      98,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "path": "hives.webp",
+   "place": "hives",
+   "sha256": "6905571a43c060b62f748906f39b0bf31e3a55a35ddc5b63c08dea754c641cf3",
+   "bytes": 48254,
+   "width": 1331,
+   "height": 308,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 344,
+     "y": 4,
+     "width": 358,
+     "height": 146,
+     "anchor": [
+      175,
+      98
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -24,
+     "x": 4,
+     "y": 4,
+     "width": 336,
+     "height": 300,
+     "anchor": [
+      110,
+      330
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 706,
+     "y": 4,
+     "width": 242,
+     "height": 132,
+     "anchor": [
+      136,
+      126
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 3,
+     "x": 952,
+     "y": 4,
+     "width": 85,
+     "height": 98,
+     "anchor": [
+      -65,
+      86
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 1114,
+     "y": 4,
+     "width": 69,
+     "height": 61,
+     "anchor": [
+      193,
+      48
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 7,
+     "x": 1187,
+     "y": 4,
+     "width": 70,
+     "height": 61,
+     "anchor": [
+      4,
+      37
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 3,
+     "x": 1041,
+     "y": 4,
+     "width": 69,
+     "height": 79,
+     "anchor": [
+      -132,
+      62
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 11,
+     "x": 1261,
+     "y": 4,
+     "width": 66,
+     "height": 57,
+     "anchor": [
+      110,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "path": "scare.webp",
+   "place": "scare",
+   "sha256": "0ec035da1bda18f0273ca2f07427deffac8e84e0cce128055ad7ff61281d68ea",
+   "bytes": 53406,
+   "width": 1155,
+   "height": 306,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 193,
+     "y": 4,
+     "width": 413,
+     "height": 160,
+     "anchor": [
+      210,
+      103
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -34,
+     "x": 610,
+     "y": 4,
+     "width": 115,
+     "height": 149,
+     "anchor": [
+      187,
+      206
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -32,
+     "x": 729,
+     "y": 4,
+     "width": 105,
+     "height": 142,
+     "anchor": [
+      -98,
+      199
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -22,
+     "x": 4,
+     "y": 240,
+     "width": 371,
+     "height": 62,
+     "anchor": [
+      174,
+      92
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -12,
+     "x": 4,
+     "y": 4,
+     "width": 185,
+     "height": 232,
+     "anchor": [
+      89,
+      243
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 4,
+     "x": 838,
+     "y": 4,
+     "width": 313,
+     "height": 78,
+     "anchor": [
+      157,
+      49
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 4,
+     "x": 438,
+     "y": 240,
+     "width": 53,
+     "height": 44,
+     "anchor": [
+      -154,
+      28
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 0,
+     "x": 379,
+     "y": 240,
+     "width": 55,
+     "height": 45,
+     "anchor": [
+      214,
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "path": "boat.webp",
+   "place": "boat",
+   "sha256": "6f6842829bd7753751e978e6d3cf52355400e47105518b965fab8f295cff1945",
+   "bytes": 45928,
+   "width": 532,
+   "height": 447,
+   "slots": [
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 4,
+     "y": 4,
+     "width": 366,
+     "height": 439,
+     "anchor": [
+      186,
+      440
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -10,
+     "x": 374,
+     "y": 4,
+     "width": 66,
+     "height": 107,
+     "anchor": [
+      -110,
+      126
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 444,
+     "y": 4,
+     "width": 84,
+     "height": 91,
+     "anchor": [
+      186,
+      83
+     ]
+    }
+   ]
+  },
+  {
+   "path": "bottles.webp",
+   "place": "bottles",
+   "sha256": "5e657a30936b7d39aff72eee0aff56cd84f93dbe9e3d98282ec10f6bc171b958",
+   "bytes": 44566,
+   "width": 943,
+   "height": 364,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 408,
+     "y": 4,
+     "width": 314,
+     "height": 114,
+     "anchor": [
+      157,
+      66
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -8,
+     "x": 4,
+     "y": 4,
+     "width": 400,
+     "height": 356,
+     "anchor": [
+      192,
+      343
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 0,
+     "x": 726,
+     "y": 4,
+     "width": 56,
+     "height": 71,
+     "anchor": [
+      144,
+      64
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 4,
+     "x": 786,
+     "y": 4,
+     "width": 51,
+     "height": 65,
+     "anchor": [
+      -79,
+      50
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 6,
+     "x": 841,
+     "y": 4,
+     "width": 50,
+     "height": 42,
+     "anchor": [
+      -26,
+      20
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 7,
+     "x": 895,
+     "y": 4,
+     "width": 44,
+     "height": 32,
+     "anchor": [
+      77,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "path": "giant.webp",
+   "place": "giant",
+   "sha256": "46c249687c10e79ba54938f739d349f7883bced44ad2f3fcf7277e47867ae6b7",
+   "bytes": 38778,
+   "width": 682,
+   "height": 311,
+   "slots": [
+    {
+     "kind": "part",
+     "base": -14,
+     "x": 4,
+     "y": 4,
+     "width": 355,
+     "height": 303,
+     "anchor": [
+      233,
+      306
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 6,
+     "x": 363,
+     "y": 4,
+     "width": 173,
+     "height": 155,
+     "anchor": [
+      -98,
+      136
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 624,
+     "y": 4,
+     "width": 54,
+     "height": 67,
+     "anchor": [
+      246,
+      59
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 540,
+     "y": 4,
+     "width": 80,
+     "height": 86,
+     "anchor": [
+      -239,
+      91
+     ]
+    }
+   ]
+  },
+  {
+   "path": "wyrm.webp",
+   "place": "wyrm",
+   "sha256": "75e10c56939c51f29c3357ffbf8454a91393ff0300a01c7d4f9bf1cb7fcc7b60",
+   "bytes": 75044,
+   "width": 1187,
+   "height": 284,
+   "slots": [
+    {
+     "kind": "part",
+     "base": -26,
+     "x": 386,
+     "y": 4,
+     "width": 521,
+     "height": 257,
+     "anchor": [
+      181,
+      297
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 4,
+     "y": 4,
+     "width": 378,
+     "height": 276,
+     "anchor": [
+      333,
+      273
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -8,
+     "x": 911,
+     "y": 4,
+     "width": 64,
+     "height": 101,
+     "anchor": [
+      -221,
+      116
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 0,
+     "x": 979,
+     "y": 4,
+     "width": 62,
+     "height": 90,
+     "anchor": [
+      -177,
+      87
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 1128,
+     "y": 4,
+     "width": 55,
+     "height": 68,
+     "anchor": [
+      15,
+      60
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 1045,
+     "y": 4,
+     "width": 79,
+     "height": 87,
+     "anchor": [
+      298,
+      97
+     ]
+    }
+   ]
+  },
+  {
+   "path": "pitchers.webp",
+   "place": "pitchers",
+   "sha256": "e2d52a4e09a6f65e30cde6a2a7e38938fbda6d2df12b270512de43e2733869a9",
+   "bytes": 63124,
+   "width": 1395,
+   "height": 404,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 685,
+     "y": 4,
+     "width": 358,
+     "height": 132,
+     "anchor": [
+      176,
+      83
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -16,
+     "x": 251,
+     "y": 4,
+     "width": 157,
+     "height": 328,
+     "anchor": [
+      6,
+      351
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 4,
+     "y": 4,
+     "width": 243,
+     "height": 396,
+     "anchor": [
+      150,
+      392
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 412,
+     "y": 4,
+     "width": 126,
+     "height": 216,
+     "anchor": [
+      221,
+      203
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 5,
+     "x": 542,
+     "y": 4,
+     "width": 139,
+     "height": 182,
+     "anchor": [
+      -59,
+      162
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 1047,
+     "y": 4,
+     "width": 165,
+     "height": 111,
+     "anchor": [
+      91,
+      81
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 2,
+     "x": 1216,
+     "y": 4,
+     "width": 91,
+     "height": 58,
+     "anchor": [
+      221,
+      49
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -2,
+     "x": 1311,
+     "y": 4,
+     "width": 80,
+     "height": 48,
+     "anchor": [
+      -144,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "path": "frog.webp",
+   "place": "frog",
+   "sha256": "b234f150b780cb1144a2c6128bf72f23302fa828379ae5e9b68b4e4e83be747c",
+   "bytes": 42830,
+   "width": 1129,
+   "height": 297,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 295,
+     "y": 4,
+     "width": 340,
+     "height": 134,
+     "anchor": [
+      174,
+      81
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 4,
+     "y": 4,
+     "width": 287,
+     "height": 289,
+     "anchor": [
+      144,
+      248
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 698,
+     "y": 4,
+     "width": 286,
+     "height": 58,
+     "anchor": [
+      118,
+      20
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -2,
+     "x": 1074,
+     "y": 4,
+     "width": 51,
+     "height": 39,
+     "anchor": [
+      170,
+      35
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -12,
+     "x": 639,
+     "y": 4,
+     "width": 55,
+     "height": 71,
+     "anchor": [
+      -127,
+      91
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -12,
+     "x": 988,
+     "y": 4,
+     "width": 82,
+     "height": 48,
+     "anchor": [
+      196,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "path": "lilies.webp",
+   "place": "lilies",
+   "sha256": "0ece932ae090e49978d580066485b51d96973c934481026c751ccde2b5e73e67",
+   "bytes": 47590,
+   "width": 840,
+   "height": 288,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 4,
+     "y": 4,
+     "width": 489,
+     "height": 280,
+     "anchor": [
+      238,
+      179
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -18,
+     "x": 497,
+     "y": 4,
+     "width": 180,
+     "height": 154,
+     "anchor": [
+      77,
+      161
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 16,
+     "x": 722,
+     "y": 4,
+     "width": 63,
+     "height": 46,
+     "anchor": [
+      -76,
+      -3
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -56,
+     "x": 789,
+     "y": 4,
+     "width": 47,
+     "height": 36,
+     "anchor": [
+      87,
+      164
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 14,
+     "x": 681,
+     "y": 4,
+     "width": 37,
+     "height": 77,
+     "anchor": [
+      109,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "path": "kettle.webp",
+   "place": "kettle",
+   "sha256": "9adff29a10b1990adf753106a6f5fa38292be69b03a152ff225f134facc476e9",
+   "bytes": 52466,
+   "width": 1350,
+   "height": 276,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 961,
+     "y": 4,
+     "width": 385,
+     "height": 143,
+     "anchor": [
+      179,
+      87
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -30,
+     "x": 157,
+     "y": 4,
+     "width": 357,
+     "height": 208,
+     "anchor": [
+      179,
+      264
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -16,
+     "x": 518,
+     "y": 4,
+     "width": 163,
+     "height": 200,
+     "anchor": [
+      83,
+      196
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 3,
+     "x": 685,
+     "y": 4,
+     "width": 146,
+     "height": 200,
+     "anchor": [
+      71,
+      184
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 4,
+     "x": 4,
+     "y": 4,
+     "width": 149,
+     "height": 211,
+     "anchor": [
+      130,
+      192
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 1,
+     "x": 835,
+     "y": 4,
+     "width": 122,
+     "height": 164,
+     "anchor": [
+      -81,
+      141
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 89,
+     "y": 219,
+     "width": 61,
+     "height": 50,
+     "anchor": [
+      178,
+      23
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 6,
+     "x": 154,
+     "y": 219,
+     "width": 47,
+     "height": 36,
+     "anchor": [
+      -178,
+      15
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -14,
+     "x": 4,
+     "y": 219,
+     "width": 81,
+     "height": 53,
+     "anchor": [
+      248,
+      78
+     ]
+    }
+   ]
+  },
+  {
+   "path": "blade.webp",
+   "place": "blade",
+   "sha256": "7a5557ac730f1cb3874c69c66711dfd3c1f928d24bdbe8dddd07e08ff2baf546",
+   "bytes": 46002,
+   "width": 903,
+   "height": 516,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 335,
+     "y": 4,
+     "width": 361,
+     "height": 118,
+     "anchor": [
+      193,
+      57
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 4,
+     "y": 4,
+     "width": 327,
+     "height": 508,
+     "anchor": [
+      151,
+      470
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 13,
+     "x": 834,
+     "y": 4,
+     "width": 65,
+     "height": 44,
+     "anchor": [
+      182,
+      6
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 11,
+     "x": 764,
+     "y": 4,
+     "width": 66,
+     "height": 45,
+     "anchor": [
+      -125,
+      11
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 19,
+     "x": 700,
+     "y": 4,
+     "width": 60,
+     "height": 48,
+     "anchor": [
+      24,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "path": "troll.webp",
+   "place": "troll",
+   "sha256": "673fd496d44e361861e8d830c6a3917d301090adbf70589c68bc86a1cf7b5630",
+   "bytes": 65604,
+   "width": 1223,
+   "height": 492,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 511,
+     "y": 4,
+     "width": 430,
+     "height": 136,
+     "anchor": [
+      203,
+      81
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 4,
+     "y": 4,
+     "width": 503,
+     "height": 484,
+     "anchor": [
+      254,
+      450
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 945,
+     "y": 4,
+     "width": 121,
+     "height": 79,
+     "anchor": [
+      249,
+      51
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 11,
+     "x": 1122,
+     "y": 4,
+     "width": 97,
+     "height": 56,
+     "anchor": [
+      -186,
+      24
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 17,
+     "x": 1070,
+     "y": 4,
+     "width": 48,
+     "height": 57,
+     "anchor": [
+      19,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "path": "geode.webp",
+   "place": "geode",
+   "sha256": "c16065e90b1dc6e1f87c9d762ad854fef5bcde7b5739c5d8942aabe3b0e79397",
+   "bytes": 67910,
+   "width": 967,
+   "height": 476,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 4,
+     "y": 328,
+     "width": 480,
+     "height": 144,
+     "anchor": [
+      225,
+      84
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -22,
+     "x": 465,
+     "y": 4,
+     "width": 498,
+     "height": 149,
+     "anchor": [
+      248,
+      171
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 4,
+     "y": 4,
+     "width": 457,
+     "height": 320,
+     "anchor": [
+      217,
+      280
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 7,
+     "x": 488,
+     "y": 328,
+     "width": 73,
+     "height": 54,
+     "anchor": [
+      199,
+      30
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 13,
+     "x": 717,
+     "y": 328,
+     "width": 69,
+     "height": 41,
+     "anchor": [
+      146,
+      2
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 15,
+     "x": 661,
+     "y": 328,
+     "width": 52,
+     "height": 48,
+     "anchor": [
+      -29,
+      7
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 565,
+     "y": 328,
+     "width": 92,
+     "height": 52,
+     "anchor": [
+      -188,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "path": "chess.webp",
+   "place": "chess",
+   "sha256": "3623fd5ce47e54a93330d81a9ca95e562b0f4fcc1e6c42bcaff47b240b0640f5",
+   "bytes": 63690,
+   "width": 1271,
+   "height": 447,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 151,
+     "y": 4,
+     "width": 650,
+     "height": 292,
+     "anchor": [
+      322,
+      197
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -44,
+     "x": 4,
+     "y": 4,
+     "width": 143,
+     "height": 322,
+     "anchor": [
+      197,
+      395
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -43,
+     "x": 1013,
+     "y": 4,
+     "width": 143,
+     "height": 234,
+     "anchor": [
+      -59,
+      305
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -12,
+     "x": 805,
+     "y": 4,
+     "width": 204,
+     "height": 287,
+     "anchor": [
+      103,
+      288
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 3,
+     "x": 4,
+     "y": 330,
+     "width": 176,
+     "height": 113,
+     "anchor": [
+      203,
+      47
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 5,
+     "x": 1160,
+     "y": 4,
+     "width": 107,
+     "height": 175,
+     "anchor": [
+      -100,
+      143
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 16,
+     "x": 184,
+     "y": 330,
+     "width": 72,
+     "height": 44,
+     "anchor": [
+      321,
+      -3
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 260,
+     "y": 330,
+     "width": 69,
+     "height": 43,
+     "anchor": [
+      -259,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "path": "bell.webp",
+   "place": "bell",
+   "sha256": "da5c154685e128742c38f1b3a4d1f500339583d3b1d9bb0f88827d30d3aab81c",
+   "bytes": 59970,
+   "width": 937,
+   "height": 559,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 388,
+     "y": 4,
+     "width": 356,
+     "height": 123,
+     "anchor": [
+      174,
+      62
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 4,
+     "y": 4,
+     "width": 380,
+     "height": 551,
+     "anchor": [
+      190,
+      524
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 13,
+     "x": 869,
+     "y": 4,
+     "width": 64,
+     "height": 41,
+     "anchor": [
+      190,
+      3
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 12,
+     "x": 748,
+     "y": 4,
+     "width": 53,
+     "height": 77,
+     "anchor": [
+      -142,
+      38
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 15,
+     "x": 805,
+     "y": 4,
+     "width": 60,
+     "height": 47,
+     "anchor": [
+      24,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "path": "nest.webp",
+   "place": "nest",
+   "sha256": "24fb1a9d0720eab0ae7a35d827e92b8777c9632a5f7fbb758932abc7c942e765",
+   "bytes": 76600,
+   "width": 1311,
+   "height": 491,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 775,
+     "y": 4,
+     "width": 455,
+     "height": 132,
+     "anchor": [
+      224,
+      76
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -8,
+     "x": 4,
+     "y": 4,
+     "width": 360,
+     "height": 424,
+     "anchor": [
+      173,
+      396
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 368,
+     "y": 4,
+     "width": 403,
+     "height": 307,
+     "anchor": [
+      204,
+      285
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 14,
+     "x": 122,
+     "y": 432,
+     "width": 111,
+     "height": 54,
+     "anchor": [
+      -57,
+      4
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 10,
+     "x": 1234,
+     "y": 4,
+     "width": 73,
+     "height": 64,
+     "anchor": [
+      220,
+      34
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 10,
+     "x": 4,
+     "y": 432,
+     "width": 114,
+     "height": 55,
+     "anchor": [
+      -132,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "path": "spring.webp",
+   "place": "spring",
+   "sha256": "fdf230378ae425028d6e7626988592c070c0e9426c387cfb3f5180a02583a491",
+   "bytes": 69792,
+   "width": 1195,
+   "height": 354,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 341,
+     "y": 4,
+     "width": 566,
+     "height": 208,
+     "anchor": [
+      286,
+      114
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -36,
+     "x": 4,
+     "y": 4,
+     "width": 333,
+     "height": 232,
+     "anchor": [
+      170,
+      250
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -20,
+     "x": 394,
+     "y": 240,
+     "width": 197,
+     "height": 85,
+     "anchor": [
+      246,
+      75
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -12,
+     "x": 911,
+     "y": 4,
+     "width": 280,
+     "height": 122,
+     "anchor": [
+      66,
+      85
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 4,
+     "x": 679,
+     "y": 240,
+     "width": 149,
+     "height": 71,
+     "anchor": [
+      -92,
+      5
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 4,
+     "y": 240,
+     "width": 386,
+     "height": 110,
+     "anchor": [
+      222,
+      31
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 20,
+     "x": 832,
+     "y": 240,
+     "width": 59,
+     "height": 67,
+     "anchor": [
+      -188,
+      15
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 595,
+     "y": 240,
+     "width": 80,
+     "height": 72,
+     "anchor": [
+      263,
+      46
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 26,
+     "x": 895,
+     "y": 240,
+     "width": 50,
+     "height": 46,
+     "anchor": [
+      -8,
+      -20
+     ]
+    }
+   ]
+  },
+  {
+   "path": "balloon.webp",
+   "place": "balloon",
+   "sha256": "6b511c016433f538fe061b1cce8d44a5c6b3469d66feee87a472b0193a9f5e6d",
+   "bytes": 74756,
+   "width": 1250,
+   "height": 586,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 657,
+     "y": 4,
+     "width": 430,
+     "height": 129,
+     "anchor": [
+      201,
+      65
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -10,
+     "x": 4,
+     "y": 4,
+     "width": 397,
+     "height": 578,
+     "anchor": [
+      214,
+      549
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 3,
+     "x": 405,
+     "y": 4,
+     "width": 248,
+     "height": 189,
+     "anchor": [
+      -8,
+      124
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 13,
+     "x": 1184,
+     "y": 4,
+     "width": 62,
+     "height": 44,
+     "anchor": [
+      220,
+      5
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 16,
+     "x": 1091,
+     "y": 4,
+     "width": 89,
+     "height": 52,
+     "anchor": [
+      62,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "path": "king.webp",
+   "place": "king",
+   "sha256": "e94ae73f86b153bd6c6225c5a952da88a05b26bd66aa8bed629e94ab2f50060f",
+   "bytes": 46898,
+   "width": 1279,
+   "height": 360,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 555,
+     "y": 4,
+     "width": 546,
+     "height": 133,
+     "anchor": [
+      278,
+      58
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 4,
+     "y": 4,
+     "width": 547,
+     "height": 352,
+     "anchor": [
+      256,
+      296
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 19,
+     "x": 1190,
+     "y": 4,
+     "width": 85,
+     "height": 45,
+     "anchor": [
+      265,
+      -3
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 22,
+     "x": 1105,
+     "y": 4,
+     "width": 81,
+     "height": 75,
+     "anchor": [
+      -79,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "path": "wreck.webp",
+   "place": "wreck",
+   "sha256": "a664c7384e79608f2e42c807a1f816cd8d8f3dfda9f4184ae050fd8ffd21d142",
+   "bytes": 77244,
+   "width": 1390,
+   "height": 597,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 706,
+     "y": 4,
+     "width": 680,
+     "height": 142,
+     "anchor": [
+      331,
+      67
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -5,
+     "x": 4,
+     "y": 4,
+     "width": 698,
+     "height": 456,
+     "anchor": [
+      368,
+      397
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 12,
+     "x": 4,
+     "y": 464,
+     "width": 138,
+     "height": 129,
+     "anchor": [
+      -172,
+      71
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 15,
+     "x": 146,
+     "y": 464,
+     "width": 151,
+     "height": 86,
+     "anchor": [
+      224,
+      25
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 24,
+     "x": 403,
+     "y": 464,
+     "width": 85,
+     "height": 76,
+     "anchor": [
+      -57,
+      16
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 22,
+     "x": 301,
+     "y": 464,
+     "width": 98,
+     "height": 77,
+     "anchor": [
+      317,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "path": "oasis.webp",
+   "place": "oasis",
+   "sha256": "f0c125a3050423a2830f4a961d3ba8f7f5bb2e4483e7ace6a8129dfd258b8b9f",
+   "bytes": 101910,
+   "width": 1385,
+   "height": 391,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 239,
+     "y": 4,
+     "width": 550,
+     "height": 226,
+     "anchor": [
+      288,
+      142
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -36,
+     "x": 4,
+     "y": 4,
+     "width": 231,
+     "height": 271,
+     "anchor": [
+      278,
+      336
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -35,
+     "x": 793,
+     "y": 4,
+     "width": 212,
+     "height": 219,
+     "anchor": [
+      -67,
+      283
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -32,
+     "x": 1111,
+     "y": 4,
+     "width": 114,
+     "height": 122,
+     "anchor": [
+      51,
+      201
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -31,
+     "x": 4,
+     "y": 279,
+     "width": 82,
+     "height": 108,
+     "anchor": [
+      -33,
+      183
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -6,
+     "x": 1009,
+     "y": 4,
+     "width": 98,
+     "height": 132,
+     "anchor": [
+      253,
+      139
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 90,
+     "y": 279,
+     "width": 209,
+     "height": 71,
+     "anchor": [
+      -59,
+      -21
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 25,
+     "x": 1229,
+     "y": 4,
+     "width": 152,
+     "height": 122,
+     "anchor": [
+      -119,
+      54
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 26,
+     "x": 303,
+     "y": 279,
+     "width": 69,
+     "height": 58,
+     "anchor": [
+      173,
+      -8
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 30,
+     "x": 376,
+     "y": 279,
+     "width": 89,
+     "height": 41,
+     "anchor": [
+      104,
+      -33
+     ]
+    }
+   ]
+  },
+  {
+   "path": "arch.webp",
+   "place": "arch",
+   "sha256": "6b131d958ab788a27d8d5d27beeb24b7167092f322999a315ae998aab50a9b42",
+   "bytes": 52520,
+   "width": 1322,
+   "height": 495,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 718,
+     "y": 4,
+     "width": 600,
+     "height": 82,
+     "anchor": [
+      292,
+      32
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -5,
+     "x": 4,
+     "y": 4,
+     "width": 605,
+     "height": 419,
+     "anchor": [
+      287,
+      372
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 14,
+     "x": 151,
+     "y": 427,
+     "width": 98,
+     "height": 54,
+     "anchor": [
+      317,
+      5
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 14,
+     "x": 613,
+     "y": 4,
+     "width": 101,
+     "height": 156,
+     "anchor": [
+      -235,
+      119
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 21,
+     "x": 4,
+     "y": 427,
+     "width": 80,
+     "height": 64,
+     "anchor": [
+      228,
+      10
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 22,
+     "x": 88,
+     "y": 427,
+     "width": 59,
+     "height": 55,
+     "anchor": [
+      -138,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "path": "dial.webp",
+   "place": "dial",
+   "sha256": "ecf3953c374fe3ab95a53526a3ca098798102575e40c545cde649dafa52914e1",
+   "bytes": 53008,
+   "width": 1005,
+   "height": 235,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 206,
+     "y": 4,
+     "width": 519,
+     "height": 226,
+     "anchor": [
+      255,
+      119
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -10,
+     "x": 4,
+     "y": 4,
+     "width": 198,
+     "height": 227,
+     "anchor": [
+      103,
+      226
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 18,
+     "x": 729,
+     "y": 4,
+     "width": 112,
+     "height": 73,
+     "anchor": [
+      289,
+      11
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 17,
+     "x": 926,
+     "y": 4,
+     "width": 75,
+     "height": 59,
+     "anchor": [
+      -198,
+      12
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 32,
+     "x": 845,
+     "y": 4,
+     "width": 77,
+     "height": 67,
+     "anchor": [
+      -137,
+      -11
+     ]
+    }
+   ]
+  },
+  {
+   "path": "carpet.webp",
+   "place": "carpet",
+   "sha256": "ec704ce45c6dbf8d48008c3816af257eed5b2764f827237aecb0339b734b9b65",
+   "bytes": 30944,
+   "width": 1375,
+   "height": 180,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 136,
+     "y": 4,
+     "width": 455,
+     "height": 133,
+     "anchor": [
+      235,
+      66
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -2,
+     "x": 4,
+     "y": 4,
+     "width": 128,
+     "height": 172,
+     "anchor": [
+      224,
+      136
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 12,
+     "x": 595,
+     "y": 4,
+     "width": 344,
+     "height": 132,
+     "anchor": [
+      119,
+      80
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 17,
+     "x": 1306,
+     "y": 4,
+     "width": 65,
+     "height": 34,
+     "anchor": [
+      -11,
+      -12
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 16,
+     "x": 1224,
+     "y": 4,
+     "width": 78,
+     "height": 87,
+     "anchor": [
+      246,
+      46
+     ]
+    },
+    {
+     "kind": "rug",
+     "base": 0,
+     "x": 943,
+     "y": 4,
+     "width": 277,
+     "height": 94,
+     "anchor": [
+      139,
+      47
+     ]
+    }
+   ]
+  },
+  {
+   "path": "glass.webp",
+   "place": "glass",
+   "sha256": "d4b79c2b228f0a1df0523c375ebd6b27ec0ad69fadcd00ea76ddd61c6ee91093",
+   "bytes": 57882,
+   "width": 1245,
+   "height": 395,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 319,
+     "y": 4,
+     "width": 494,
+     "height": 207,
+     "anchor": [
+      262,
+      115
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -8,
+     "x": 4,
+     "y": 4,
+     "width": 311,
+     "height": 333,
+     "anchor": [
+      147,
+      308
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 4,
+     "x": 817,
+     "y": 4,
+     "width": 424,
+     "height": 140,
+     "anchor": [
+      203,
+      112
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 12,
+     "x": 4,
+     "y": 341,
+     "width": 214,
+     "height": 50,
+     "anchor": [
+      99,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "path": "cats.webp",
+   "place": "cats",
+   "sha256": "4eb24383d8a46e9f034c782dbe928929898cf9a245cdaa854724e8d300131165",
+   "bytes": 48876,
+   "width": 1278,
+   "height": 382,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 336,
+     "y": 4,
+     "width": 474,
+     "height": 149,
+     "anchor": [
+      239,
+      67
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -13,
+     "x": 4,
+     "y": 4,
+     "width": 328,
+     "height": 317,
+     "anchor": [
+      164,
+      331
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 6,
+     "x": 814,
+     "y": 4,
+     "width": 370,
+     "height": 144,
+     "anchor": [
+      185,
+      122
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 13,
+     "x": 4,
+     "y": 325,
+     "width": 175,
+     "height": 53,
+     "anchor": [
+      94,
+      11
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 21,
+     "x": 183,
+     "y": 325,
+     "width": 87,
+     "height": 41,
+     "anchor": [
+      -146,
+      -13
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 20,
+     "x": 1188,
+     "y": 4,
+     "width": 86,
+     "height": 62,
+     "anchor": [
+      262,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "path": "snowman.webp",
+   "place": "snowman",
+   "sha256": "7f3baad94bc35398c45651eb4da074a87f51a692e6f5762f2969fae21c525075",
+   "bytes": 59126,
+   "width": 1173,
+   "height": 427,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 535,
+     "y": 4,
+     "width": 442,
+     "height": 134,
+     "anchor": [
+      222,
+      60
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -2,
+     "x": 4,
+     "y": 4,
+     "width": 383,
+     "height": 419,
+     "anchor": [
+      177,
+      375
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 9,
+     "x": 391,
+     "y": 4,
+     "width": 140,
+     "height": 167,
+     "anchor": [
+      -111,
+      128
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 13,
+     "x": 981,
+     "y": 4,
+     "width": 120,
+     "height": 97,
+     "anchor": [
+      235,
+      53
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 21,
+     "x": 1105,
+     "y": 4,
+     "width": 64,
+     "height": 37,
+     "anchor": [
+      -67,
+      -25
+     ]
+    }
+   ]
+  },
+  {
+   "path": "mammoth.webp",
+   "place": "mammoth",
+   "sha256": "fac52996186b9bcb60dd19171e68b75bf6215d6a15ab2a69397e7c69f2bc8abd",
+   "bytes": 64864,
+   "width": 912,
+   "height": 555,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 4,
+     "y": 408,
+     "width": 569,
+     "height": 143,
+     "anchor": [
+      277,
+      65
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -3,
+     "x": 4,
+     "y": 4,
+     "width": 574,
+     "height": 400,
+     "anchor": [
+      293,
+      354
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 12,
+     "x": 582,
+     "y": 4,
+     "width": 326,
+     "height": 161,
+     "anchor": [
+      149,
+      103
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 20,
+     "x": 577,
+     "y": 408,
+     "width": 89,
+     "height": 80,
+     "anchor": [
+      -206,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "path": "rink.webp",
+   "place": "rink",
+   "sha256": "4fa9ef7fbef590348ba4b702e254fda00f1ba01fc7053ba5d034bac5567846e3",
+   "bytes": 85304,
+   "width": 1361,
+   "height": 395,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 4,
+     "y": 4,
+     "width": 644,
+     "height": 244,
+     "anchor": [
+      308,
+      126
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -34,
+     "x": 4,
+     "y": 252,
+     "width": 90,
+     "height": 139,
+     "anchor": [
+      335,
+      191
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -35,
+     "x": 98,
+     "y": 252,
+     "width": 80,
+     "height": 125,
+     "anchor": [
+      -256,
+      180
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -46,
+     "x": 652,
+     "y": 4,
+     "width": 557,
+     "height": 221,
+     "anchor": [
+      278,
+      272
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 18,
+     "x": 182,
+     "y": 252,
+     "width": 247,
+     "height": 108,
+     "anchor": [
+      349,
+      26
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 20,
+     "x": 1213,
+     "y": 4,
+     "width": 144,
+     "height": 189,
+     "anchor": [
+      -151,
+      116
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 42,
+     "x": 518,
+     "y": 252,
+     "width": 64,
+     "height": 51,
+     "anchor": [
+      -66,
+      -61
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 433,
+     "y": 252,
+     "width": 81,
+     "height": 56,
+     "anchor": [
+      -261,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "path": "throne.webp",
+   "place": "throne",
+   "sha256": "7e5eadd4ec53b9ff000c9b7d576c8fb1b7a2469384451712a4a2e7d8f8b5d963",
+   "bytes": 74086,
+   "width": 1244,
+   "height": 465,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 716,
+     "y": 4,
+     "width": 524,
+     "height": 139,
+     "anchor": [
+      255,
+      52
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -5,
+     "x": 4,
+     "y": 4,
+     "width": 485,
+     "height": 457,
+     "anchor": [
+      245,
+      401
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 12,
+     "x": 493,
+     "y": 4,
+     "width": 108,
+     "height": 179,
+     "anchor": [
+      257,
+      119
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 12,
+     "x": 605,
+     "y": 4,
+     "width": 107,
+     "height": 179,
+     "anchor": [
+      -149,
+      119
+     ]
+    }
+   ]
+  },
+  {
+   "path": "aurora.webp",
+   "place": "aurora",
+   "sha256": "9adce7520ee422d03990936857c6dd098882cbe9211780ea077d8fd9cda9e590",
+   "bytes": 61658,
+   "width": 1299,
+   "height": 418,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 761,
+     "y": 4,
+     "width": 534,
+     "height": 202,
+     "anchor": [
+      264,
+      115
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -8,
+     "x": 587,
+     "y": 4,
+     "width": 170,
+     "height": 232,
+     "anchor": [
+      262,
+      212
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -34,
+     "x": 214,
+     "y": 4,
+     "width": 191,
+     "height": 276,
+     "anchor": [
+      183,
+      316
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -37,
+     "x": 4,
+     "y": 4,
+     "width": 206,
+     "height": 303,
+     "anchor": [
+      48,
+      347
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -11,
+     "x": 409,
+     "y": 4,
+     "width": 174,
+     "height": 243,
+     "anchor": [
+      -84,
+      227
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 26,
+     "x": 4,
+     "y": 311,
+     "width": 236,
+     "height": 103,
+     "anchor": [
+      120,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "path": "igloo.webp",
+   "place": "igloo",
+   "sha256": "e4bbeb5e96ba316f4e2ed3e37f03c2e95f57465298cbeabdf6c156266e28b837",
+   "bytes": 49362,
+   "width": 1316,
+   "height": 370,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 588,
+     "y": 4,
+     "width": 594,
+     "height": 143,
+     "anchor": [
+      308,
+      54
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 4,
+     "y": 4,
+     "width": 494,
+     "height": 258,
+     "anchor": [
+      222,
+      205
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 8,
+     "x": 4,
+     "y": 266,
+     "width": 183,
+     "height": 100,
+     "anchor": [
+      -152,
+      28
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 14,
+     "x": 1186,
+     "y": 4,
+     "width": 126,
+     "height": 120,
+     "anchor": [
+      344,
+      83
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 22,
+     "x": 502,
+     "y": 4,
+     "width": 82,
+     "height": 149,
+     "anchor": [
+      242,
+      71
+     ]
+    }
+   ]
+  },
+  {
+   "path": "mitten.webp",
+   "place": "mitten",
+   "sha256": "7dbed5ebd5dde7a39f705b24f29a5c27c1f35b4fa87c7f9359b80b8f06facaed",
+   "bytes": 63072,
+   "width": 1391,
+   "height": 369,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 576,
+     "y": 4,
+     "width": 545,
+     "height": 142,
+     "anchor": [
+      272,
+      59
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -4,
+     "x": 4,
+     "y": 4,
+     "width": 568,
+     "height": 361,
+     "anchor": [
+      281,
+      303
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 24,
+     "x": 1268,
+     "y": 4,
+     "width": 119,
+     "height": 43,
+     "anchor": [
+      228,
+      -37
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 22,
+     "x": 1125,
+     "y": 4,
+     "width": 59,
+     "height": 103,
+     "anchor": [
+      297,
+      42
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 27,
+     "x": 1188,
+     "y": 4,
+     "width": 76,
+     "height": 45,
+     "anchor": [
+      -69,
+      -27
+     ]
+    }
+   ]
+  },
+  {
+   "path": "globe.webp",
+   "place": "globe",
+   "sha256": "edcea15c7e5b7b64a76a7db395efa96bebaba8789379b225b538bb31de789bd4",
+   "bytes": 50482,
+   "width": 1021,
+   "height": 437,
+   "slots": [
+    {
+     "kind": "ground",
+     "base": 0,
+     "x": 430,
+     "y": 4,
+     "width": 447,
+     "height": 130,
+     "anchor": [
+      214,
+      49
+     ]
+    },
+    {
+     "kind": "part",
+     "base": -3,
+     "x": 4,
+     "y": 4,
+     "width": 422,
+     "height": 429,
+     "anchor": [
+      218,
+      367
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 27,
+     "x": 881,
+     "y": 4,
+     "width": 71,
+     "height": 62,
+     "anchor": [
+      113,
+      -16
+     ]
+    },
+    {
+     "kind": "part",
+     "base": 26,
+     "x": 956,
+     "y": 4,
+     "width": 61,
+     "height": 37,
+     "anchor": [
+      -116,
+      -36
+     ]
+    }
+   ]
+  }
+ ]
+}

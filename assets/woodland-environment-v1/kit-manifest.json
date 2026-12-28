@@ -2,15 +2,6 @@
   "version": "woodland-environment-v1",
   "files": [
     {
-      "path": "grass-source.webp",
-      "bytes": 82308,
-      "sha256": "a22bf3eb33e22aebe1de4bf4c9775adc346b2379130c6f6ff536705fd0bcc04b",
-      "size": [
-        1402,
-        1122
-      ]
-    },
-    {
       "path": "earth-source.webp",
       "bytes": 37900,
       "sha256": "5996c6bbda2f97625c46a673129e670563b4133c29cb0d93ec7ade37af5e78d6",

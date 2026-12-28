@@ -1,376 +1,675 @@
 {
-  "version": "wetland-nature-v1",
-  "source": "Code-drawn biome nature art v3 (the SAQ World overworld biome mockups), baked with Chromium canvas at 5 px per mockup unit (1 unit = 1 game px at 32 px tiles). No ground shadows; anchor = [x, y] of the ground point inside each slot. No third-party game art.",
-  "pxPerUnit": 5,
-  "files": [
+ "version": "wetland-nature-v1",
+ "source": "Code-drawn (tools/nature); each slot stands on its ground point, anchor = [x, y] of that point inside the slot. No third-party game art.",
+ "pxPerUnit": 2.25,
+ "files": [
+  {
+   "path": "trees.webp",
+   "sha256": "9571cb024e2ca06883335617249caec826b2590dce3d905e075c5c3b4b29f834",
+   "bytes": 253374,
+   "width": 1947,
+   "height": 623,
+   "decodeLimit": 512,
+   "role": "trees",
+   "slots": [
     {
-      "path": "trees.webp",
-      "sha256": "69555e507214725d639c7746c38cb10915389029f7a4f80e2cf59b15733cadae",
-      "bytes": 241510,
-      "width": 1922,
-      "height": 987,
-      "decodeLimit": 256,
-      "role": "trees",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "willow",
-          "seed": 3,
-          "x": 1114,
-          "y": 12,
-          "width": 392,
-          "height": 467,
-          "anchor": [
-            196,
-            446
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "willow",
-          "seed": 11,
-          "x": 1518,
-          "y": 12,
-          "width": 392,
-          "height": 465,
-          "anchor": [
-            196,
-            444
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "willow",
-          "seed": 29,
-          "x": 12,
-          "y": 510,
-          "width": 398,
-          "height": 465,
-          "anchor": [
-            199,
-            444
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "cypress",
-          "seed": 3,
-          "x": 12,
-          "y": 12,
-          "width": 354,
-          "height": 486,
-          "anchor": [
-            177,
-            464
-          ]
-        },
-        {
-          "id": 4,
-          "kind": "cypress",
-          "seed": 11,
-          "x": 378,
-          "y": 12,
-          "width": 360,
-          "height": 486,
-          "anchor": [
-            180,
-            464
-          ]
-        },
-        {
-          "id": 5,
-          "kind": "cypress",
-          "seed": 29,
-          "x": 750,
-          "y": 12,
-          "width": 352,
-          "height": 484,
-          "anchor": [
-            176,
-            462
-          ]
-        },
-        {
-          "id": 6,
-          "kind": "alder",
-          "seed": 3,
-          "x": 422,
-          "y": 510,
-          "width": 358,
-          "height": 435,
-          "anchor": [
-            179,
-            412
-          ]
-        },
-        {
-          "id": 7,
-          "kind": "alder",
-          "seed": 11,
-          "x": 792,
-          "y": 510,
-          "width": 366,
-          "height": 431,
-          "anchor": [
-            183,
-            408
-          ]
-        },
-        {
-          "id": 8,
-          "kind": "alder",
-          "seed": 29,
-          "x": 1170,
-          "y": 510,
-          "width": 360,
-          "height": 428,
-          "anchor": [
-            180,
-            405
-          ]
-        }
-      ]
+     "id": 0,
+     "kind": "cypress",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 354,
+     "height": 347,
+     "anchor": [
+      175,
+      329
+     ]
     },
     {
-      "path": "understory.webp",
-      "sha256": "b97ecc0646cd2bf8bf1aece0df8610680aecce4c65da8af167e0e7cc85f3951b",
-      "bytes": 75688,
-      "width": 1966,
-      "height": 278,
-      "decodeLimit": 128,
-      "role": "understory",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "bush",
-          "seed": 3,
-          "x": 958,
-          "y": 12,
-          "width": 244,
-          "height": 154,
-          "anchor": [
-            122,
-            149
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "bush",
-          "seed": 17,
-          "x": 702,
-          "y": 12,
-          "width": 244,
-          "height": 155,
-          "anchor": [
-            122,
-            147
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "cattails",
-          "seed": 3,
-          "x": 198,
-          "y": 12,
-          "width": 164,
-          "height": 253,
-          "anchor": [
-            82,
-            239
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "cattails",
-          "seed": 17,
-          "x": 12,
-          "y": 12,
-          "width": 174,
-          "height": 254,
-          "anchor": [
-            87,
-            239
-          ]
-        },
-        {
-          "id": 4,
-          "kind": "sedge",
-          "seed": 3,
-          "x": 1778,
-          "y": 12,
-          "width": 176,
-          "height": 98,
-          "anchor": [
-            88,
-            79
-          ]
-        },
-        {
-          "id": 5,
-          "kind": "sedge",
-          "seed": 17,
-          "x": 1590,
-          "y": 12,
-          "width": 176,
-          "height": 107,
-          "anchor": [
-            88,
-            88
-          ]
-        },
-        {
-          "id": 6,
-          "kind": "irises",
-          "seed": 3,
-          "x": 374,
-          "y": 12,
-          "width": 152,
-          "height": 204,
-          "anchor": [
-            76,
-            192
-          ]
-        },
-        {
-          "id": 7,
-          "kind": "irises",
-          "seed": 17,
-          "x": 538,
-          "y": 12,
-          "width": 152,
-          "height": 204,
-          "anchor": [
-            76,
-            192
-          ]
-        },
-        {
-          "id": 8,
-          "kind": "mushrooms",
-          "seed": 3,
-          "x": 1214,
-          "y": 12,
-          "width": 176,
-          "height": 119,
-          "anchor": [
-            88,
-            103
-          ]
-        },
-        {
-          "id": 9,
-          "kind": "mushrooms",
-          "seed": 17,
-          "x": 1402,
-          "y": 12,
-          "width": 176,
-          "height": 119,
-          "anchor": [
-            88,
-            103
-          ]
-        }
-      ]
+     "id": 1,
+     "kind": "cypress",
+     "seed": 138,
+     "x": 362,
+     "y": 4,
+     "width": 278,
+     "height": 307,
+     "anchor": [
+      132,
+      289
+     ]
     },
     {
-      "path": "rocks.webp",
-      "sha256": "6fd2d9dce94e602e7885287dc0d4aab5fd286a63a1d5d735aa9c53edc8d731c7",
-      "bytes": 12738,
-      "width": 442,
-      "height": 170,
-      "decodeLimit": 128,
-      "role": "rocks",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "mossrock",
-          "seed": 3,
-          "x": 12,
-          "y": 12,
-          "width": 202,
-          "height": 146,
-          "anchor": [
-            101,
-            130
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "mossrock",
-          "seed": 17,
-          "x": 226,
-          "y": 12,
-          "width": 204,
-          "height": 146,
-          "anchor": [
-            102,
-            130
-          ]
-        }
-      ]
+     "id": 2,
+     "kind": "cypress",
+     "seed": 175,
+     "x": 644,
+     "y": 4,
+     "width": 305,
+     "height": 300,
+     "anchor": [
+      165,
+      283
+     ]
     },
     {
-      "path": "accents.webp",
-      "sha256": "7a725b95e258232b322642d77f719caa6118e870fd051ad6d10ded2ebe9117dc",
-      "bytes": 36302,
-      "width": 1258,
-      "height": 173,
-      "decodeLimit": 128,
-      "role": "accents",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "log",
-          "seed": 3,
-          "x": 270,
-          "y": 12,
-          "width": 332,
-          "height": 142,
-          "anchor": [
-            166,
-            121
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "log",
-          "seed": 17,
-          "x": 614,
-          "y": 12,
-          "width": 332,
-          "height": 142,
-          "anchor": [
-            166,
-            121
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "lilies",
-          "seed": 3,
-          "x": 958,
-          "y": 12,
-          "width": 288,
-          "height": 129,
-          "anchor": [
-            144,
-            62
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "lilies",
-          "seed": 17,
-          "x": 12,
-          "y": 12,
-          "width": 246,
-          "height": 149,
-          "anchor": [
-            123,
-            74
-          ]
-        }
-      ]
+     "id": 3,
+     "kind": "cypress",
+     "seed": 212,
+     "x": 4,
+     "y": 355,
+     "width": 131,
+     "height": 264,
+     "anchor": [
+      65,
+      247
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "willow",
+     "seed": 101,
+     "x": 953,
+     "y": 4,
+     "width": 338,
+     "height": 290,
+     "anchor": [
+      168,
+      273
+     ]
+    },
+    {
+     "id": 5,
+     "kind": "willow",
+     "seed": 138,
+     "x": 1622,
+     "y": 4,
+     "width": 321,
+     "height": 273,
+     "anchor": [
+      131,
+      257
+     ]
+    },
+    {
+     "id": 6,
+     "kind": "willow",
+     "seed": 175,
+     "x": 1035,
+     "y": 355,
+     "width": 224,
+     "height": 212,
+     "anchor": [
+      113,
+      195
+     ]
+    },
+    {
+     "id": 7,
+     "kind": "mangrove",
+     "seed": 101,
+     "x": 1295,
+     "y": 4,
+     "width": 323,
+     "height": 287,
+     "anchor": [
+      161,
+      266
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "mangrove",
+     "seed": 138,
+     "x": 139,
+     "y": 355,
+     "width": 271,
+     "height": 262,
+     "anchor": [
+      133,
+      241
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "mangrove",
+     "seed": 175,
+     "x": 1412,
+     "y": 355,
+     "width": 182,
+     "height": 202,
+     "anchor": [
+      93,
+      186
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "alder",
+     "seed": 101,
+     "x": 414,
+     "y": 355,
+     "width": 234,
+     "height": 257,
+     "anchor": [
+      117,
+      240
+     ]
+    },
+    {
+     "id": 11,
+     "kind": "alder",
+     "seed": 138,
+     "x": 843,
+     "y": 355,
+     "width": 188,
+     "height": 220,
+     "anchor": [
+      94,
+      203
+     ]
+    },
+    {
+     "id": 12,
+     "kind": "alder",
+     "seed": 175,
+     "x": 652,
+     "y": 355,
+     "width": 187,
+     "height": 230,
+     "anchor": [
+      94,
+      213
+     ]
+    },
+    {
+     "id": 13,
+     "kind": "snag",
+     "seed": 101,
+     "x": 1263,
+     "y": 355,
+     "width": 145,
+     "height": 211,
+     "anchor": [
+      59,
+      193
+     ]
+    },
+    {
+     "id": 14,
+     "kind": "snag",
+     "seed": 138,
+     "x": 1598,
+     "y": 355,
+     "width": 124,
+     "height": 166,
+     "anchor": [
+      67,
+      148
+     ]
+    },
+    {
+     "id": 15,
+     "kind": "snag",
+     "seed": 175,
+     "x": 1726,
+     "y": 355,
+     "width": 104,
+     "height": 117,
+     "anchor": [
+      52,
+      99
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "path": "understory.webp",
+   "sha256": "f12ddc3b9f6f52a9de0a2eca1709b07ffc87391e6bb87604a821db37408a9d38",
+   "bytes": 116334,
+   "width": 1391,
+   "height": 246,
+   "decodeLimit": 512,
+   "role": "understory",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "bush",
+     "seed": 101,
+     "x": 757,
+     "y": 4,
+     "width": 174,
+     "height": 99,
+     "anchor": [
+      87,
+      85
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "bush",
+     "seed": 138,
+     "x": 1087,
+     "y": 4,
+     "width": 158,
+     "height": 94,
+     "anchor": [
+      80,
+      82
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "bush",
+     "seed": 175,
+     "x": 4,
+     "y": 151,
+     "width": 141,
+     "height": 91,
+     "anchor": [
+      70,
+      77
+     ]
+    },
+    {
+     "id": 3,
+     "kind": "cattails",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 86,
+     "height": 143,
+     "anchor": [
+      44,
+      135
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "cattails",
+     "seed": 138,
+     "x": 94,
+     "y": 4,
+     "width": 88,
+     "height": 131,
+     "anchor": [
+      44,
+      123
+     ]
+    },
+    {
+     "id": 5,
+     "kind": "cattails",
+     "seed": 175,
+     "x": 186,
+     "y": 4,
+     "width": 96,
+     "height": 131,
+     "anchor": [
+      47,
+      123
+     ]
+    },
+    {
+     "id": 6,
+     "kind": "reeds",
+     "seed": 101,
+     "x": 286,
+     "y": 4,
+     "width": 89,
+     "height": 126,
+     "anchor": [
+      40,
+      118
+     ]
+    },
+    {
+     "id": 7,
+     "kind": "reeds",
+     "seed": 138,
+     "x": 379,
+     "y": 4,
+     "width": 100,
+     "height": 123,
+     "anchor": [
+      45,
+      115
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "reeds",
+     "seed": 175,
+     "x": 483,
+     "y": 4,
+     "width": 91,
+     "height": 122,
+     "anchor": [
+      44,
+      114
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "reeds",
+     "seed": 212,
+     "x": 578,
+     "y": 4,
+     "width": 97,
+     "height": 119,
+     "anchor": [
+      43,
+      111
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "sedge",
+     "seed": 101,
+     "x": 1172,
+     "y": 151,
+     "width": 90,
+     "height": 55,
+     "anchor": [
+      46,
+      51
+     ]
+    },
+    {
+     "id": 11,
+     "kind": "sedge",
+     "seed": 138,
+     "x": 1075,
+     "y": 151,
+     "width": 93,
+     "height": 56,
+     "anchor": [
+      46,
+      52
+     ]
+    },
+    {
+     "id": 12,
+     "kind": "sedge",
+     "seed": 175,
+     "x": 898,
+     "y": 151,
+     "width": 97,
+     "height": 63,
+     "anchor": [
+      45,
+      59
+     ]
+    },
+    {
+     "id": 13,
+     "kind": "irises",
+     "seed": 101,
+     "x": 935,
+     "y": 4,
+     "width": 72,
+     "height": 99,
+     "anchor": [
+      37,
+      90
+     ]
+    },
+    {
+     "id": 14,
+     "kind": "irises",
+     "seed": 138,
+     "x": 1011,
+     "y": 4,
+     "width": 72,
+     "height": 99,
+     "anchor": [
+      34,
+      90
+     ]
+    },
+    {
+     "id": 15,
+     "kind": "irises",
+     "seed": 175,
+     "x": 679,
+     "y": 4,
+     "width": 74,
+     "height": 100,
+     "anchor": [
+      38,
+      91
+     ]
+    },
+    {
+     "id": 16,
+     "kind": "bigleaf",
+     "seed": 101,
+     "x": 149,
+     "y": 151,
+     "width": 112,
+     "height": 91,
+     "anchor": [
+      55,
+      81
+     ]
+    },
+    {
+     "id": 17,
+     "kind": "bigleaf",
+     "seed": 138,
+     "x": 265,
+     "y": 151,
+     "width": 105,
+     "height": 89,
+     "anchor": [
+      50,
+      79
+     ]
+    },
+    {
+     "id": 18,
+     "kind": "bigleaf",
+     "seed": 175,
+     "x": 374,
+     "y": 151,
+     "width": 110,
+     "height": 88,
+     "anchor": [
+      55,
+      78
+     ]
+    },
+    {
+     "id": 19,
+     "kind": "pitcher",
+     "seed": 101,
+     "x": 1249,
+     "y": 4,
+     "width": 86,
+     "height": 92,
+     "anchor": [
+      42,
+      80
+     ]
+    },
+    {
+     "id": 20,
+     "kind": "pitcher",
+     "seed": 138,
+     "x": 640,
+     "y": 151,
+     "width": 71,
+     "height": 85,
+     "anchor": [
+      34,
+      74
+     ]
+    },
+    {
+     "id": 21,
+     "kind": "fern",
+     "seed": 101,
+     "x": 488,
+     "y": 151,
+     "width": 148,
+     "height": 88,
+     "anchor": [
+      76,
+      82
+     ]
+    },
+    {
+     "id": 22,
+     "kind": "fern",
+     "seed": 138,
+     "x": 782,
+     "y": 151,
+     "width": 112,
+     "height": 71,
+     "anchor": [
+      64,
+      65
+     ]
+    },
+    {
+     "id": 23,
+     "kind": "mushrooms",
+     "seed": 101,
+     "x": 715,
+     "y": 151,
+     "width": 63,
+     "height": 77,
+     "anchor": [
+      30,
+      66
+     ]
+    },
+    {
+     "id": 24,
+     "kind": "mushrooms",
+     "seed": 138,
+     "x": 999,
+     "y": 151,
+     "width": 72,
+     "height": 57,
+     "anchor": [
+      34,
+      45
+     ]
+    },
+    {
+     "id": 25,
+     "kind": "tuft",
+     "seed": 101,
+     "x": 1266,
+     "y": 151,
+     "width": 59,
+     "height": 50,
+     "anchor": [
+      31,
+      44
+     ]
+    },
+    {
+     "id": 26,
+     "kind": "tuft",
+     "seed": 138,
+     "x": 1329,
+     "y": 151,
+     "width": 58,
+     "height": 39,
+     "anchor": [
+      28,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "path": "rocks.webp",
+   "sha256": "76e3714864d80ec0fb622a901c2b3db1a611f403f0d787f56bc4df23e595bb5a",
+   "bytes": 11682,
+   "width": 361,
+   "height": 118,
+   "decodeLimit": 512,
+   "role": "rocks",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "mossrock",
+     "seed": 101,
+     "x": 231,
+     "y": 4,
+     "width": 126,
+     "height": 84,
+     "anchor": [
+      62,
+      71
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "mossrock",
+     "seed": 138,
+     "x": 104,
+     "y": 4,
+     "width": 123,
+     "height": 97,
+     "anchor": [
+      62,
+      82
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "mossrock",
+     "seed": 175,
+     "x": 4,
+     "y": 4,
+     "width": 96,
+     "height": 110,
+     "anchor": [
+      38,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "path": "accents.webp",
+   "sha256": "732af13c774c4337c3fb4363b2ee018612c93c97b933da816be200ed13beafc6",
+   "bytes": 13824,
+   "width": 425,
+   "height": 107,
+   "decodeLimit": 512,
+   "role": "accents",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "log",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 203,
+     "height": 99,
+     "anchor": [
+      104,
+      86
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "log",
+     "seed": 138,
+     "x": 211,
+     "y": 4,
+     "width": 210,
+     "height": 98,
+     "anchor": [
+      105,
+      87
+     ]
+    }
+   ]
+  }
+ ]
 }

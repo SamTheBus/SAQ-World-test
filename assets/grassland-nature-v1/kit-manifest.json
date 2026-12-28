@@ -1,376 +1,636 @@
 {
-  "version": "grassland-nature-v1",
-  "source": "Code-drawn biome nature art v3 (the SAQ World overworld biome mockups), baked with Chromium canvas at 5 px per mockup unit (1 unit = 1 game px at 32 px tiles). No ground shadows; anchor = [x, y] of the ground point inside each slot. No third-party game art.",
-  "pxPerUnit": 5,
-  "files": [
+ "version": "grassland-nature-v1",
+ "source": "Code-drawn (tools/nature); each slot stands on its ground point, anchor = [x, y] of that point inside the slot. No third-party game art.",
+ "pxPerUnit": 2.25,
+ "files": [
+  {
+   "path": "trees.webp",
+   "sha256": "9cc588aac663c8dcdc4cd99ae8456be26d57814667f78029d08ca245d4027245",
+   "bytes": 225366,
+   "width": 1944,
+   "height": 647,
+   "decodeLimit": 512,
+   "role": "trees",
+   "slots": [
     {
-      "path": "trees.webp",
-      "sha256": "abf293a11b97d8b99e4447ee96654ec2951ad66c30d1b05ccc91a7b535372d84",
-      "bytes": 224046,
-      "width": 1936,
-      "height": 1067,
-      "decodeLimit": 256,
-      "role": "trees",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "oak",
-          "seed": 3,
-          "x": 544,
-          "y": 12,
-          "width": 516,
-          "height": 512,
-          "anchor": [
-            258,
-            490
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "oak",
-          "seed": 11,
-          "x": 1072,
-          "y": 12,
-          "width": 518,
-          "height": 510,
-          "anchor": [
-            259,
-            488
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "oak",
-          "seed": 29,
-          "x": 12,
-          "y": 12,
-          "width": 520,
-          "height": 523,
-          "anchor": [
-            260,
-            501
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "birch",
-          "seed": 3,
-          "x": 1602,
-          "y": 12,
-          "width": 322,
-          "height": 509,
-          "anchor": [
-            161,
-            491
-          ]
-        },
-        {
-          "id": 4,
-          "kind": "birch",
-          "seed": 11,
-          "x": 12,
-          "y": 547,
-          "width": 320,
-          "height": 508,
-          "anchor": [
-            160,
-            490
-          ]
-        },
-        {
-          "id": 5,
-          "kind": "birch",
-          "seed": 29,
-          "x": 344,
-          "y": 547,
-          "width": 318,
-          "height": 504,
-          "anchor": [
-            159,
-            486
-          ]
-        },
-        {
-          "id": 6,
-          "kind": "apple",
-          "seed": 3,
-          "x": 674,
-          "y": 547,
-          "width": 390,
-          "height": 404,
-          "anchor": [
-            195,
-            383
-          ]
-        },
-        {
-          "id": 7,
-          "kind": "apple",
-          "seed": 11,
-          "x": 1076,
-          "y": 547,
-          "width": 400,
-          "height": 399,
-          "anchor": [
-            200,
-            378
-          ]
-        },
-        {
-          "id": 8,
-          "kind": "apple",
-          "seed": 29,
-          "x": 1488,
-          "y": 547,
-          "width": 388,
-          "height": 397,
-          "anchor": [
-            194,
-            376
-          ]
-        }
-      ]
+     "id": 0,
+     "kind": "oak",
+     "seed": 101,
+     "x": 817,
+     "y": 4,
+     "width": 449,
+     "height": 313,
+     "anchor": [
+      220,
+      296
+     ]
     },
     {
-      "path": "understory.webp",
-      "sha256": "8f21d44e44cdcab65ce4c791f873e8b4c7fe93fb9a05243dedcf8714a990f59a",
-      "bytes": 83758,
-      "width": 1706,
-      "height": 274,
-      "decodeLimit": 128,
-      "role": "understory",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "bush",
-          "seed": 3,
-          "x": 480,
-          "y": 12,
-          "width": 272,
-          "height": 169,
-          "anchor": [
-            136,
-            160
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "bush",
-          "seed": 17,
-          "x": 764,
-          "y": 12,
-          "width": 270,
-          "height": 168,
-          "anchor": [
-            135,
-            161
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "flowers",
-          "seed": 3,
-          "x": 1364,
-          "y": 12,
-          "width": 160,
-          "height": 118,
-          "anchor": [
-            80,
-            106
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "flowers",
-          "seed": 17,
-          "x": 1536,
-          "y": 12,
-          "width": 158,
-          "height": 118,
-          "anchor": [
-            79,
-            106
-          ]
-        },
-        {
-          "id": 4,
-          "kind": "sunflowers",
-          "seed": 3,
-          "x": 12,
-          "y": 12,
-          "width": 222,
-          "height": 250,
-          "anchor": [
-            111,
-            238
-          ]
-        },
-        {
-          "id": 5,
-          "kind": "sunflowers",
-          "seed": 17,
-          "x": 246,
-          "y": 12,
-          "width": 222,
-          "height": 250,
-          "anchor": [
-            111,
-            238
-          ]
-        },
-        {
-          "id": 6,
-          "kind": "tuft",
-          "seed": 3,
-          "x": 1046,
-          "y": 12,
-          "width": 148,
-          "height": 167,
-          "anchor": [
-            74,
-            152
-          ]
-        },
-        {
-          "id": 7,
-          "kind": "tuft",
-          "seed": 17,
-          "x": 1206,
-          "y": 12,
-          "width": 146,
-          "height": 167,
-          "anchor": [
-            73,
-            152
-          ]
-        }
-      ]
+     "id": 1,
+     "kind": "oak",
+     "seed": 138,
+     "x": 1479,
+     "y": 4,
+     "width": 320,
+     "height": 281,
+     "anchor": [
+      158,
+      264
+     ]
     },
     {
-      "path": "rocks.webp",
-      "sha256": "16cb2ee503c049f8c21bf5e0bb5ec47be48c51fb05bc0c0cc2c05ac2cd840a23",
-      "bytes": 25894,
-      "width": 832,
-      "height": 244,
-      "decodeLimit": 128,
-      "role": "rocks",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "stone",
-          "seed": 3,
-          "x": 200,
-          "y": 12,
-          "width": 178,
-          "height": 218,
-          "anchor": [
-            89,
-            202
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "stone",
-          "seed": 17,
-          "x": 12,
-          "y": 12,
-          "width": 176,
-          "height": 220,
-          "anchor": [
-            88,
-            204
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "rocks",
-          "seed": 3,
-          "x": 614,
-          "y": 12,
-          "width": 206,
-          "height": 117,
-          "anchor": [
-            103,
-            96
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "rocks",
-          "seed": 17,
-          "x": 390,
-          "y": 12,
-          "width": 212,
-          "height": 119,
-          "anchor": [
-            106,
-            98
-          ]
-        }
-      ]
+     "id": 2,
+     "kind": "oak",
+     "seed": 175,
+     "x": 4,
+     "y": 373,
+     "width": 335,
+     "height": 270,
+     "anchor": [
+      101,
+      253
+     ]
     },
     {
-      "path": "accents.webp",
-      "sha256": "f07c823ffaa25405da3f674fcde34dc72ea4474b2b304a71de443e50d0d7159d",
-      "bytes": 31454,
-      "width": 1064,
-      "height": 178,
-      "decodeLimit": 128,
-      "role": "accents",
-      "slots": [
-        {
-          "id": 0,
-          "kind": "hay",
-          "seed": 3,
-          "x": 864,
-          "y": 12,
-          "width": 188,
-          "height": 138,
-          "anchor": [
-            94,
-            114
-          ]
-        },
-        {
-          "id": 1,
-          "kind": "hay",
-          "seed": 17,
-          "x": 664,
-          "y": 12,
-          "width": 188,
-          "height": 140,
-          "anchor": [
-            94,
-            114
-          ]
-        },
-        {
-          "id": 2,
-          "kind": "fence",
-          "seed": 3,
-          "x": 12,
-          "y": 12,
-          "width": 314,
-          "height": 154,
-          "anchor": [
-            157,
-            138
-          ]
-        },
-        {
-          "id": 3,
-          "kind": "fence",
-          "seed": 17,
-          "x": 338,
-          "y": 12,
-          "width": 314,
-          "height": 154,
-          "anchor": [
-            157,
-            138
-          ]
-        }
-      ]
+     "id": 3,
+     "kind": "oak",
+     "seed": 212,
+     "x": 1379,
+     "y": 373,
+     "width": 208,
+     "height": 232,
+     "anchor": [
+      102,
+      216
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "birch",
+     "seed": 101,
+     "x": 290,
+     "y": 4,
+     "width": 186,
+     "height": 329,
+     "anchor": [
+      92,
+      312
+     ]
+    },
+    {
+     "id": 5,
+     "kind": "birch",
+     "seed": 138,
+     "x": 591,
+     "y": 4,
+     "width": 222,
+     "height": 318,
+     "anchor": [
+      109,
+      303
+     ]
+    },
+    {
+     "id": 6,
+     "kind": "birch",
+     "seed": 175,
+     "x": 1270,
+     "y": 4,
+     "width": 205,
+     "height": 293,
+     "anchor": [
+      86,
+      276
+     ]
+    },
+    {
+     "id": 7,
+     "kind": "apple",
+     "seed": 101,
+     "x": 866,
+     "y": 373,
+     "width": 246,
+     "height": 236,
+     "anchor": [
+      121,
+      215
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "apple",
+     "seed": 138,
+     "x": 1116,
+     "y": 373,
+     "width": 259,
+     "height": 234,
+     "anchor": [
+      133,
+      213
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "apple",
+     "seed": 175,
+     "x": 1591,
+     "y": 373,
+     "width": 187,
+     "height": 226,
+     "anchor": [
+      92,
+      205
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "poplar",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 121,
+     "height": 365,
+     "anchor": [
+      59,
+      348
+     ]
+    },
+    {
+     "id": 11,
+     "kind": "poplar",
+     "seed": 138,
+     "x": 480,
+     "y": 4,
+     "width": 107,
+     "height": 326,
+     "anchor": [
+      52,
+      310
+     ]
+    },
+    {
+     "id": 12,
+     "kind": "poplar",
+     "seed": 175,
+     "x": 129,
+     "y": 4,
+     "width": 157,
+     "height": 347,
+     "anchor": [
+      75,
+      331
+     ]
+    },
+    {
+     "id": 13,
+     "kind": "blossom",
+     "seed": 101,
+     "x": 343,
+     "y": 373,
+     "width": 292,
+     "height": 260,
+     "anchor": [
+      146,
+      238
+     ]
+    },
+    {
+     "id": 14,
+     "kind": "blossom",
+     "seed": 138,
+     "x": 639,
+     "y": 373,
+     "width": 223,
+     "height": 243,
+     "anchor": [
+      114,
+      220
+     ]
+    },
+    {
+     "id": 15,
+     "kind": "blossom",
+     "seed": 175,
+     "x": 1782,
+     "y": 373,
+     "width": 158,
+     "height": 198,
+     "anchor": [
+      78,
+      175
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "path": "understory.webp",
+   "sha256": "167bb7ee18650133138aa66a9aa964f8f0ebff16c4496863579cac5e4f8334ae",
+   "bytes": 97128,
+   "width": 1330,
+   "height": 243,
+   "decodeLimit": 512,
+   "role": "understory",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "bush",
+     "seed": 101,
+     "x": 846,
+     "y": 4,
+     "width": 165,
+     "height": 96,
+     "anchor": [
+      83,
+      84
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "bush",
+     "seed": 138,
+     "x": 4,
+     "y": 154,
+     "width": 151,
+     "height": 85,
+     "anchor": [
+      77,
+      74
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "bush",
+     "seed": 175,
+     "x": 1015,
+     "y": 4,
+     "width": 159,
+     "height": 92,
+     "anchor": [
+      78,
+      81
+     ]
+    },
+    {
+     "id": 3,
+     "kind": "bush",
+     "seed": 212,
+     "x": 1178,
+     "y": 4,
+     "width": 148,
+     "height": 87,
+     "anchor": [
+      74,
+      76
+     ]
+    },
+    {
+     "id": 4,
+     "kind": "flowers",
+     "seed": 101,
+     "x": 400,
+     "y": 154,
+     "width": 80,
+     "height": 71,
+     "anchor": [
+      41,
+      58
+     ]
+    },
+    {
+     "id": 5,
+     "kind": "flowers",
+     "seed": 138,
+     "x": 159,
+     "y": 154,
+     "width": 84,
+     "height": 76,
+     "anchor": [
+      43,
+      65
+     ]
+    },
+    {
+     "id": 6,
+     "kind": "flowers",
+     "seed": 175,
+     "x": 569,
+     "y": 154,
+     "width": 80,
+     "height": 69,
+     "anchor": [
+      40,
+      57
+     ]
+    },
+    {
+     "id": 7,
+     "kind": "flowers",
+     "seed": 212,
+     "x": 758,
+     "y": 4,
+     "width": 84,
+     "height": 97,
+     "anchor": [
+      41,
+      84
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "flowers",
+     "seed": 249,
+     "x": 653,
+     "y": 154,
+     "width": 81,
+     "height": 68,
+     "anchor": [
+      39,
+      53
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "flowers",
+     "seed": 286,
+     "x": 484,
+     "y": 154,
+     "width": 81,
+     "height": 70,
+     "anchor": [
+      40,
+      61
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "sunflowers",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 116,
+     "height": 146,
+     "anchor": [
+      57,
+      137
+     ]
+    },
+    {
+     "id": 11,
+     "kind": "sunflowers",
+     "seed": 138,
+     "x": 124,
+     "y": 4,
+     "width": 104,
+     "height": 141,
+     "anchor": [
+      50,
+      131
+     ]
+    },
+    {
+     "id": 12,
+     "kind": "sunflowers",
+     "seed": 175,
+     "x": 232,
+     "y": 4,
+     "width": 82,
+     "height": 135,
+     "anchor": [
+      41,
+      125
+     ]
+    },
+    {
+     "id": 13,
+     "kind": "tuft",
+     "seed": 101,
+     "x": 738,
+     "y": 154,
+     "width": 72,
+     "height": 49,
+     "anchor": [
+      36,
+      42
+     ]
+    },
+    {
+     "id": 14,
+     "kind": "tuft",
+     "seed": 138,
+     "x": 909,
+     "y": 154,
+     "width": 68,
+     "height": 37,
+     "anchor": [
+      34,
+      30
+     ]
+    },
+    {
+     "id": 15,
+     "kind": "tuft",
+     "seed": 175,
+     "x": 814,
+     "y": 154,
+     "width": 91,
+     "height": 43,
+     "anchor": [
+      47,
+      35
+     ]
+    },
+    {
+     "id": 16,
+     "kind": "longgrass",
+     "seed": 101,
+     "x": 651,
+     "y": 4,
+     "width": 103,
+     "height": 100,
+     "anchor": [
+      41,
+      91
+     ]
+    },
+    {
+     "id": 17,
+     "kind": "longgrass",
+     "seed": 138,
+     "x": 540,
+     "y": 4,
+     "width": 107,
+     "height": 106,
+     "anchor": [
+      45,
+      97
+     ]
+    },
+    {
+     "id": 18,
+     "kind": "longgrass",
+     "seed": 175,
+     "x": 429,
+     "y": 4,
+     "width": 107,
+     "height": 107,
+     "anchor": [
+      46,
+      98
+     ]
+    },
+    {
+     "id": 19,
+     "kind": "longgrass",
+     "seed": 212,
+     "x": 318,
+     "y": 4,
+     "width": 107,
+     "height": 112,
+     "anchor": [
+      45,
+      103
+     ]
+    },
+    {
+     "id": 20,
+     "kind": "dandelion",
+     "seed": 101,
+     "x": 247,
+     "y": 154,
+     "width": 75,
+     "height": 76,
+     "anchor": [
+      38,
+      62
+     ]
+    },
+    {
+     "id": 21,
+     "kind": "dandelion",
+     "seed": 138,
+     "x": 326,
+     "y": 154,
+     "width": 70,
+     "height": 72,
+     "anchor": [
+      35,
+      58
+     ]
+    }
+   ]
+  },
+  {
+   "path": "rocks.webp",
+   "sha256": "57b3070f39b5713ba90a22bb425db547abe1399886300398dfe51ce0db6cef02",
+   "bytes": 11998,
+   "width": 443,
+   "height": 132,
+   "decodeLimit": 512,
+   "role": "rocks",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "stone",
+     "seed": 101,
+     "x": 4,
+     "y": 4,
+     "width": 114,
+     "height": 124,
+     "anchor": [
+      48,
+      108
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "rocks",
+     "seed": 101,
+     "x": 122,
+     "y": 4,
+     "width": 97,
+     "height": 66,
+     "anchor": [
+      51,
+      52
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "rocks",
+     "seed": 138,
+     "x": 223,
+     "y": 4,
+     "width": 106,
+     "height": 66,
+     "anchor": [
+      53,
+      51
+     ]
+    },
+    {
+     "id": 3,
+     "kind": "rocks",
+     "seed": 175,
+     "x": 333,
+     "y": 4,
+     "width": 106,
+     "height": 64,
+     "anchor": [
+      52,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "path": "accents.webp",
+   "sha256": "62a89007ebd80e417954a27a98d14a4e1cfadbe7cfe820e4ce968dc67414fec0",
+   "bytes": 20974,
+   "width": 641,
+   "height": 121,
+   "decodeLimit": 512,
+   "role": "accents",
+   "slots": [
+    {
+     "id": 0,
+     "kind": "log",
+     "seed": 101,
+     "x": 235,
+     "y": 4,
+     "width": 210,
+     "height": 100,
+     "anchor": [
+      98,
+      86
+     ]
+    },
+    {
+     "id": 1,
+     "kind": "log",
+     "seed": 138,
+     "x": 4,
+     "y": 4,
+     "width": 227,
+     "height": 113,
+     "anchor": [
+      112,
+      99
+     ]
+    },
+    {
+     "id": 2,
+     "kind": "log",
+     "seed": 175,
+     "x": 449,
+     "y": 4,
+     "width": 188,
+     "height": 95,
+     "anchor": [
+      97,
+      82
+     ]
+    }
+   ]
+  }
+ ]
 }
