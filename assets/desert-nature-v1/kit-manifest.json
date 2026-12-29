@@ -5,10 +5,10 @@
  "files": [
   {
    "path": "trees.webp",
-   "sha256": "0199931a140ff890a8a760e436ba7da1cbf85b05d26421cc4412d2550aa6daf1",
-   "bytes": 275620,
-   "width": 1960,
-   "height": 746,
+   "sha256": "df5ca1c40557e35b8c5432d595593cf168a5bfa57447a486697224bbec3ab6e5",
+   "bytes": 327328,
+   "width": 1970,
+   "height": 727,
    "decodeLimit": 512,
    "role": "trees",
    "slots": [
@@ -18,36 +18,36 @@
      "seed": 101,
      "x": 4,
      "y": 4,
-     "width": 181,
-     "height": 308,
+     "width": 179,
+     "height": 295,
      "anchor": [
-      77,
-      285
+      80,
+      281
      ]
     },
     {
      "id": 1,
      "kind": "saguaro",
      "seed": 138,
-     "x": 1440,
+     "x": 1189,
      "y": 4,
-     "width": 155,
-     "height": 260,
+     "width": 162,
+     "height": 249,
      "anchor": [
-      73,
-      237
+      74,
+      235
      ]
     },
     {
      "id": 2,
      "kind": "saguaro",
      "seed": 175,
-     "x": 727,
-     "y": 550,
-     "width": 88,
-     "height": 179,
+     "x": 629,
+     "y": 543,
+     "width": 82,
+     "height": 169,
      "anchor": [
-      46,
+      45,
       155
      ]
     },
@@ -55,244 +55,244 @@
      "id": 3,
      "kind": "saguaro",
      "seed": 212,
-     "x": 1007,
+     "x": 1034,
      "y": 4,
-     "width": 140,
-     "height": 271,
+     "width": 151,
+     "height": 261,
      "anchor": [
-      82,
-      248
+      85,
+      247
      ]
     },
     {
      "id": 4,
      "kind": "joshua",
      "seed": 101,
-     "x": 723,
+     "x": 434,
      "y": 4,
      "width": 280,
-     "height": 279,
+     "height": 282,
      "anchor": [
-      139,
-      262
+      142,
+      268
      ]
     },
     {
      "id": 5,
      "kind": "joshua",
      "seed": 138,
-     "x": 671,
-     "y": 316,
+     "x": 237,
+     "y": 303,
      "width": 202,
-     "height": 227,
+     "height": 222,
      "anchor": [
-      91,
-      210
+      93,
+      208
      ]
     },
     {
      "id": 6,
      "kind": "joshua",
      "seed": 175,
-     "x": 388,
-     "y": 550,
-     "width": 119,
-     "height": 184,
+     "x": 715,
+     "y": 543,
+     "width": 129,
+     "height": 162,
      "anchor": [
-      45,
-      168
+      49,
+      148
      ]
     },
     {
      "id": 7,
      "kind": "mesquite",
      "seed": 101,
-     "x": 877,
-     "y": 316,
+     "x": 924,
+     "y": 303,
      "width": 309,
-     "height": 227,
+     "height": 218,
      "anchor": [
-      148,
-      210
+      145,
+      204
      ]
     },
     {
      "id": 8,
      "kind": "mesquite",
      "seed": 138,
-     "x": 1703,
-     "y": 316,
-     "width": 253,
-     "height": 197,
+     "x": 1710,
+     "y": 303,
+     "width": 256,
+     "height": 191,
      "anchor": [
-      109,
-      180
+      114,
+      178
      ]
     },
     {
      "id": 9,
      "kind": "mesquite",
      "seed": 175,
-     "x": 511,
-     "y": 550,
-     "width": 212,
-     "height": 183,
+     "x": 4,
+     "y": 543,
+     "width": 224,
+     "height": 180,
      "anchor": [
-      100,
-      166
+      106,
+      167
      ]
     },
     {
      "id": 10,
      "kind": "paloverde",
      "seed": 101,
-     "x": 1599,
+     "x": 1355,
      "y": 4,
-     "width": 257,
-     "height": 254,
+     "width": 264,
+     "height": 244,
      "anchor": [
-      126,
-      228
+      129,
+      221
      ]
     },
     {
      "id": 11,
      "kind": "paloverde",
      "seed": 138,
-     "x": 4,
-     "y": 316,
-     "width": 203,
-     "height": 230,
+     "x": 443,
+     "y": 303,
+     "width": 201,
+     "height": 222,
      "anchor": [
-      105,
-      205
+      97,
+      201
      ]
     },
     {
      "id": 12,
      "kind": "ocotillo",
      "seed": 101,
-     "x": 1190,
-     "y": 316,
-     "width": 273,
-     "height": 224,
+     "x": 648,
+     "y": 303,
+     "width": 272,
+     "height": 220,
      "anchor": [
-      136,
-      213
+      133,
+      208
      ]
     },
     {
      "id": 13,
      "kind": "ocotillo",
      "seed": 138,
-     "x": 211,
-     "y": 316,
-     "width": 231,
-     "height": 229,
+     "x": 1237,
+     "y": 303,
+     "width": 237,
+     "height": 216,
      "anchor": [
-      109,
-      217
+      114,
+      203
      ]
     },
     {
      "id": 14,
      "kind": "ocotillo",
      "seed": 175,
-     "x": 184,
-     "y": 550,
+     "x": 232,
+     "y": 543,
      "width": 200,
-     "height": 185,
+     "height": 176,
      "anchor": [
-      100,
-      173
+      102,
+      164
      ]
     },
     {
      "id": 15,
      "kind": "dragon",
      "seed": 101,
-     "x": 1151,
+     "x": 1623,
      "y": 4,
-     "width": 285,
-     "height": 261,
+     "width": 286,
+     "height": 244,
      "anchor": [
-      142,
-      244
+      144,
+      229
      ]
     },
     {
      "id": 16,
      "kind": "dragon",
      "seed": 138,
-     "x": 1467,
-     "y": 316,
-     "width": 232,
-     "height": 211,
+     "x": 1478,
+     "y": 303,
+     "width": 228,
+     "height": 192,
      "anchor": [
-      115,
-      195
+      114,
+      177
      ]
     },
     {
      "id": 17,
      "kind": "palm",
      "seed": 101,
-     "x": 484,
+     "x": 187,
      "y": 4,
-     "width": 235,
-     "height": 280,
+     "width": 243,
+     "height": 283,
      "anchor": [
-      102,
-      269
+      100,
+      271
      ]
     },
     {
      "id": 18,
      "kind": "palm",
      "seed": 138,
-     "x": 446,
-     "y": 316,
-     "width": 221,
-     "height": 228,
+     "x": 4,
+     "y": 303,
+     "width": 229,
+     "height": 236,
      "anchor": [
-      131,
-      216
+      138,
+      224
      ]
     },
     {
      "id": 19,
      "kind": "palm",
      "seed": 175,
-     "x": 189,
+     "x": 718,
      "y": 4,
-     "width": 291,
-     "height": 286,
+     "width": 312,
+     "height": 279,
      "anchor": [
-      138,
-      274
+      153,
+      267
      ]
     },
     {
      "id": 20,
      "kind": "snag",
      "seed": 101,
-     "x": 4,
-     "y": 550,
-     "width": 176,
-     "height": 192,
+     "x": 436,
+     "y": 543,
+     "width": 189,
+     "height": 172,
      "anchor": [
-      90,
-      175
+      94,
+      159
      ]
     }
    ]
   },
   {
    "path": "understory.webp",
-   "sha256": "dc394f1f93c889aa27578dc1931032610a73acedd4576a6901cc9a3513a4f648",
-   "bytes": 127746,
-   "width": 1393,
-   "height": 352,
+   "sha256": "70d400a2b1e2334487df7ed2ee0ba11fd76965d4878a8ce4f085ea0f95a6ec66",
+   "bytes": 123668,
+   "width": 1389,
+   "height": 367,
    "decodeLimit": 512,
    "role": "understory",
    "slots": [
@@ -300,104 +300,104 @@
      "id": 0,
      "kind": "barrel",
      "seed": 101,
-     "x": 4,
-     "y": 203,
-     "width": 92,
-     "height": 93,
+     "x": 1254,
+     "y": 4,
+     "width": 95,
+     "height": 94,
      "anchor": [
-      46,
-      83
+      50,
+      82
      ]
     },
     {
      "id": 1,
      "kind": "barrel",
      "seed": 138,
-     "x": 351,
-     "y": 203,
-     "width": 119,
-     "height": 85,
+     "x": 117,
+     "y": 216,
+     "width": 116,
+     "height": 89,
      "anchor": [
       57,
-      69
+      75
      ]
     },
     {
      "id": 2,
      "kind": "barrel",
      "seed": 175,
-     "x": 755,
-     "y": 203,
-     "width": 86,
-     "height": 74,
+     "x": 866,
+     "y": 216,
+     "width": 74,
+     "height": 72,
      "anchor": [
-      45,
-      62
+      38,
+      60
      ]
     },
     {
      "id": 3,
      "kind": "pricklypear",
      "seed": 101,
-     "x": 521,
+     "x": 367,
      "y": 4,
-     "width": 120,
-     "height": 130,
+     "width": 141,
+     "height": 120,
      "anchor": [
-      57,
-      119
+      69,
+      105
      ]
     },
     {
      "id": 4,
      "kind": "pricklypear",
      "seed": 138,
-     "x": 1190,
+     "x": 970,
      "y": 4,
-     "width": 121,
-     "height": 94,
+     "width": 127,
+     "height": 108,
      "anchor": [
-      52,
-      82
+      61,
+      93
      ]
     },
     {
      "id": 5,
      "kind": "cholla",
      "seed": 101,
-     "x": 386,
+     "x": 122,
      "y": 4,
-     "width": 131,
-     "height": 134,
+     "width": 146,
+     "height": 135,
      "anchor": [
-      64,
-      115
+      73,
+      123
      ]
     },
     {
      "id": 6,
      "kind": "cholla",
      "seed": 138,
-     "x": 884,
+     "x": 725,
      "y": 4,
-     "width": 86,
-     "height": 111,
+     "width": 115,
+     "height": 112,
      "anchor": [
-      43,
-      92
+      50,
+      100
      ]
     },
     {
      "id": 7,
      "kind": "agave",
      "seed": 101,
-     "x": 957,
-     "y": 203,
-     "width": 135,
-     "height": 70,
+     "x": 237,
+     "y": 216,
+     "width": 121,
+     "height": 89,
      "anchor": [
-      70,
-      63
+      60,
+      66
      ]
     },
     {
@@ -406,83 +406,83 @@
      "seed": 138,
      "x": 4,
      "y": 4,
-     "width": 120,
-     "height": 195,
+     "width": 114,
+     "height": 208,
      "anchor": [
-      63,
-      188
+      57,
+      187
      ]
     },
     {
      "id": 9,
      "kind": "agave",
      "seed": 175,
-     "x": 1171,
-     "y": 203,
-     "width": 106,
-     "height": 54,
+     "x": 944,
+     "y": 216,
+     "width": 92,
+     "height": 70,
      "anchor": [
-      55,
-      48
+      45,
+      51
      ]
     },
     {
      "id": 10,
      "kind": "aloe",
      "seed": 101,
-     "x": 645,
+     "x": 272,
      "y": 4,
-     "width": 99,
-     "height": 122,
+     "width": 91,
+     "height": 134,
      "anchor": [
-      51,
-      116
+      45,
+      122
      ]
     },
     {
      "id": 11,
      "kind": "aloe",
      "seed": 138,
-     "x": 1100,
+     "x": 648,
      "y": 4,
-     "width": 86,
-     "height": 102,
+     "width": 73,
+     "height": 114,
      "anchor": [
-      45,
-      96
+      37,
+      103
      ]
     },
     {
      "id": 12,
      "kind": "sage",
      "seed": 101,
-     "x": 213,
-     "y": 203,
-     "width": 134,
-     "height": 88,
+     "x": 1101,
+     "y": 4,
+     "width": 149,
+     "height": 96,
      "anchor": [
-      67,
-      76
+      76,
+      83
      ]
     },
     {
      "id": 13,
      "kind": "sage",
      "seed": 138,
-     "x": 845,
-     "y": 203,
-     "width": 108,
-     "height": 73,
+     "x": 362,
+     "y": 216,
+     "width": 129,
+     "height": 86,
      "anchor": [
-      52,
-      62
+      65,
+      74
      ]
     },
     {
      "id": 14,
      "kind": "bunch",
      "seed": 101,
-     "x": 974,
+     "x": 844,
      "y": 4,
      "width": 122,
      "height": 111,
@@ -495,8 +495,8 @@
      "id": 15,
      "kind": "bunch",
      "seed": 138,
-     "x": 100,
-     "y": 203,
+     "x": 4,
+     "y": 216,
      "width": 109,
      "height": 92,
      "anchor": [
@@ -508,7 +508,7 @@
      "id": 16,
      "kind": "bunch",
      "seed": 175,
-     "x": 748,
+     "x": 512,
      "y": 4,
      "width": 132,
      "height": 115,
@@ -521,25 +521,25 @@
      "id": 17,
      "kind": "poppy",
      "seed": 101,
-     "x": 474,
-     "y": 203,
-     "width": 94,
-     "height": 78,
+     "x": 601,
+     "y": 216,
+     "width": 96,
+     "height": 79,
      "anchor": [
-      46,
-      67
+      49,
+      69
      ]
     },
     {
      "id": 18,
      "kind": "poppy",
      "seed": 138,
-     "x": 675,
-     "y": 203,
-     "width": 76,
-     "height": 75,
+     "x": 785,
+     "y": 216,
+     "width": 77,
+     "height": 74,
      "anchor": [
-      36,
+      40,
       64
      ]
     },
@@ -547,127 +547,101 @@
      "id": 19,
      "kind": "verbena",
      "seed": 101,
-     "x": 4,
-     "y": 300,
-     "width": 109,
-     "height": 48,
+     "x": 1040,
+     "y": 216,
+     "width": 113,
+     "height": 57,
      "anchor": [
       52,
-      41
+      43
      ]
     },
     {
      "id": 20,
      "kind": "verbena",
      "seed": 138,
-     "x": 187,
-     "y": 300,
-     "width": 110,
-     "height": 43,
+     "x": 1157,
+     "y": 216,
+     "width": 92,
+     "height": 55,
      "anchor": [
-      52,
-      36
+      42,
+      41
      ]
     },
     {
      "id": 21,
      "kind": "daisy",
      "seed": 101,
-     "x": 572,
-     "y": 203,
-     "width": 99,
-     "height": 77,
+     "x": 495,
+     "y": 216,
+     "width": 102,
+     "height": 81,
      "anchor": [
-      48,
-      70
+      49,
+      68
      ]
     },
     {
      "id": 22,
      "kind": "daisy",
      "seed": 138,
-     "x": 1096,
-     "y": 203,
-     "width": 71,
-     "height": 67,
+     "x": 701,
+     "y": 216,
+     "width": 80,
+     "height": 76,
      "anchor": [
-      34,
-      59
+      39,
+      63
      ]
     },
     {
      "id": 23,
-     "kind": "papyrus",
+     "kind": "melon",
      "seed": 101,
-     "x": 246,
-     "y": 4,
-     "width": 136,
-     "height": 146,
+     "x": 1253,
+     "y": 216,
+     "width": 132,
+     "height": 53,
      "anchor": [
       66,
-      135
+      35
      ]
     },
     {
      "id": 24,
-     "kind": "papyrus",
-     "seed": 138,
-     "x": 128,
-     "y": 4,
-     "width": 114,
-     "height": 151,
+     "kind": "tuft",
+     "seed": 101,
+     "x": 4,
+     "y": 312,
+     "width": 77,
+     "height": 51,
      "anchor": [
-      54,
-      141
+      39,
+      45
      ]
     },
     {
      "id": 25,
-     "kind": "melon",
-     "seed": 101,
-     "x": 1281,
-     "y": 203,
-     "width": 108,
-     "height": 50,
-     "anchor": [
-      52,
-      29
-     ]
-    },
-    {
-     "id": 26,
-     "kind": "tuft",
-     "seed": 101,
-     "x": 117,
-     "y": 300,
-     "width": 66,
-     "height": 46,
-     "anchor": [
-      33,
-      40
-     ]
-    },
-    {
-     "id": 27,
      "kind": "tuft",
      "seed": 138,
-     "x": 301,
-     "y": 300,
-     "width": 60,
-     "height": 40,
+     "x": 85,
+     "y": 312,
+     "width": 67,
+     "height": 44,
      "anchor": [
-      29,
-      32
+      34,
+      38
      ]
     }
    ]
   },
   {
    "path": "rocks.webp",
-   "sha256": "39a4ec7b333a0fc45377c84838b996b6b3aedf93075be8442c841ec7c74f56ef",
-   "bytes": 36120,
-   "width": 1228,
-   "height": 225,
+   "sha256": "d6501e7ace357c7b6803458c6721ff7e53c9fe2fc085c1b11a6e367855e4440b",
+   "bytes": 39340,
+   "width": 1177,
+   "height": 214,
    "decodeLimit": 512,
    "role": "rocks",
    "slots": [
@@ -675,39 +649,39 @@
      "id": 0,
      "kind": "rock",
      "seed": 101,
-     "x": 649,
+     "x": 593,
      "y": 4,
-     "width": 141,
+     "width": 148,
      "height": 93,
      "anchor": [
-      71,
-      73
+      72,
+      75
      ]
     },
     {
      "id": 1,
      "kind": "rock",
      "seed": 138,
-     "x": 500,
+     "x": 449,
      "y": 4,
-     "width": 145,
-     "height": 116,
+     "width": 140,
+     "height": 112,
      "anchor": [
-      65,
-      93
+      73,
+      95
      ]
     },
     {
      "id": 2,
      "kind": "rock",
      "seed": 175,
-     "x": 794,
+     "x": 745,
      "y": 4,
-     "width": 151,
-     "height": 82,
+     "width": 136,
+     "height": 77,
      "anchor": [
-      80,
-      60
+      67,
+      62
      ]
     },
     {
@@ -716,73 +690,73 @@
      "seed": 101,
      "x": 4,
      "y": 4,
-     "width": 169,
-     "height": 217,
+     "width": 154,
+     "height": 206,
      "anchor": [
-      89,
-      196
+      72,
+      188
      ]
     },
     {
      "id": 4,
      "kind": "pillar",
      "seed": 138,
-     "x": 177,
+     "x": 162,
      "y": 4,
-     "width": 142,
-     "height": 177,
+     "width": 127,
+     "height": 169,
      "anchor": [
-      71,
-      156
+      64,
+      154
      ]
     },
     {
      "id": 5,
      "kind": "pillar",
      "seed": 175,
-     "x": 323,
+     "x": 293,
      "y": 4,
-     "width": 173,
-     "height": 175,
+     "width": 152,
+     "height": 156,
      "anchor": [
-      84,
-      151
+      76,
+      138
      ]
     },
     {
      "id": 6,
      "kind": "slab",
      "seed": 101,
-     "x": 949,
+     "x": 885,
      "y": 4,
-     "width": 151,
-     "height": 81,
+     "width": 150,
+     "height": 72,
      "anchor": [
-      67,
-      54
+      77,
+      52
      ]
     },
     {
      "id": 7,
      "kind": "slab",
      "seed": 138,
-     "x": 1104,
+     "x": 1039,
      "y": 4,
-     "width": 120,
-     "height": 69,
+     "width": 134,
+     "height": 59,
      "anchor": [
-      66,
-      42
+      70,
+      44
      ]
     }
    ]
   },
   {
    "path": "accents.webp",
-   "sha256": "caa1fb67aded4faa9adb27ce44dcfc9e831a2d90b1bfc845086d7373117d0b6b",
-   "bytes": 26014,
-   "width": 946,
-   "height": 123,
+   "sha256": "c9d63ee6b2e238da02ef66d3626c0b3c5865a17d4c09bbf3727bab1a46ed8d28",
+   "bytes": 35082,
+   "width": 1104,
+   "height": 127,
    "decodeLimit": 512,
    "role": "accents",
    "slots": [
@@ -790,78 +764,78 @@
      "id": 0,
      "kind": "bones",
      "seed": 101,
-     "x": 431,
+     "x": 4,
      "y": 4,
-     "width": 152,
-     "height": 102,
+     "width": 156,
+     "height": 119,
      "anchor": [
-      76,
-      81
+      80,
+      100
      ]
     },
     {
      "id": 1,
      "kind": "bones",
      "seed": 138,
-     "x": 832,
+     "x": 395,
      "y": 4,
-     "width": 110,
-     "height": 67,
+     "width": 219,
+     "height": 114,
      "anchor": [
-      59,
-      40
+      107,
+      93
      ]
     },
     {
      "id": 2,
      "kind": "jar",
      "seed": 101,
-     "x": 692,
+     "x": 943,
      "y": 4,
-     "width": 136,
-     "height": 84,
+     "width": 157,
+     "height": 72,
      "anchor": [
-      83,
-      64
+      86,
+      56
      ]
     },
     {
      "id": 3,
      "kind": "jar",
      "seed": 138,
-     "x": 587,
+     "x": 833,
      "y": 4,
-     "width": 101,
-     "height": 85,
+     "width": 106,
+     "height": 82,
      "anchor": [
       48,
-      62
+      65
      ]
     },
     {
      "id": 4,
      "kind": "log",
      "seed": 101,
-     "x": 227,
+     "x": 618,
      "y": 4,
-     "width": 200,
-     "height": 113,
+     "width": 211,
+     "height": 102,
      "anchor": [
-      98,
-      88
+      99,
+      86
      ]
     },
     {
      "id": 5,
      "kind": "log",
      "seed": 138,
-     "x": 4,
+     "x": 164,
      "y": 4,
-     "width": 219,
-     "height": 115,
+     "width": 227,
+     "height": 118,
      "anchor": [
       112,
-      90
+      99
      ]
     }
    ]
