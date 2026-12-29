@@ -28,6 +28,7 @@
     'Hold Attack to keep swinging.',
     'Rearrange your skill wheel on the Skills page: tap two spots to swap them.',
     'Every class has a move: Knights Guard, Rogues Dash and Mages Blink.',
+    'Your pips fill on their own in a fight, and faster when your attacks land.',
     'Each hit a Knight blocks with Guard earns 1 Grit, enough for a Shield Bash.',
     'Armor you equip shows on your hero. Higher stars brighten the trim.',
     'Change your hero’s look any time from Bag, then Stats.',

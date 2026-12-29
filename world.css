@@ -1096,6 +1096,7 @@ body #world-xp{color:#bfe6f0}
 .skill-wheel-pip-track{position:absolute;pointer-events:none;overflow:visible}
 .skill-wheel-pip{position:absolute;left:0;top:0;width:17px;height:17px;transform:var(--at);pointer-events:none}
 .skill-wheel-pip svg{display:block;width:100%;height:100%}
+.skill-wheel-pip-fill{position:absolute;inset:0;opacity:.72}
 .skill-wheel-pip svg.glow{filter:drop-shadow(0 0 3px var(--class)) drop-shadow(0 0 1px #fff8)}
 .skill-wheel-pip.fresh{animation:skill-pip-pop .45s ease-out}
 .skill-wheel-pip.fresh::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 6px var(--class);opacity:0;animation:skill-pip-ring .45s ease-out}
