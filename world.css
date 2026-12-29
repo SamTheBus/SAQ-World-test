@@ -1435,11 +1435,12 @@ body #world-inventory #world-equipment,body #world-inventory #world-items{displa
 .cs-view{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;color:#eee7d9;font-family:system-ui,sans-serif}
 #world-inventory #world-progression-view .cs-view[hidden],#world-inventory #world-progression-view .skills-v2[hidden]{display:none}
 .cs-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.cs-points{flex:none;display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:#151d26;border:1px solid #2f3a46;font-size:13px;color:#aeb5b6}
-.cs-points b{font-size:16px;color:#eee7d9}
-.cs-points small{font-size:12px;color:#7f8a93}
-.cs-points.has{background:#2a2418;border-color:#b7a077;color:#f2dfae}
-.cs-points.has b{color:#fff3cf}
+.cs-points{flex:none;display:flex;align-items:center;gap:9px;box-sizing:border-box;min-height:54px;padding:4px 14px 4px 6px;font:900 14px/1.1 var(--ui2-body,system-ui);color:#b4c1d8}
+.cs-points b{display:grid;place-items:center;min-width:40px;height:40px;box-sizing:border-box;border-radius:50%;background:linear-gradient(180deg,#7386a8,#2c3a54);border:3px solid var(--ui2-ink);font-size:22px}
+.cs-points-text{display:flex;flex-direction:column;gap:3px}
+.cs-points small{font-size:12px;font-weight:800;color:#a9b5ca}
+.cs-points.has{color:#fff}
+.cs-points.has b{background:radial-gradient(circle at 40% 30%,#f8e2b0,#ddb15e 50%,#b07a2e)}
 .cs-tabs{flex:1 1 320px;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 #world-inventory #world-progression-view .cs-tab{flex:1 0 auto;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border-radius:12px;border:1px solid #2f3a46;background:#151d26;color:#aeb5b6;font:600 13px/1 system-ui,sans-serif;box-shadow:none}
 #world-inventory #world-progression-view .cs-tab[aria-pressed=true]{color:#eee7d9;border-color:var(--tree);background:#1b232c;box-shadow:inset 0 -3px 0 var(--tree)}
@@ -1544,7 +1545,8 @@ body #world-inventory #world-equipment,body #world-inventory #world-items{displa
 #world-inventory #world-progression-view .cs-aug{display:flex;gap:9px;align-items:flex-start;min-height:0;padding:7px 10px;border-radius:10px;border:1px solid #2f3a46;background:#111820;color:#cfd5d6;text-align:left;font:400 12px/1.35 system-ui,sans-serif;box-shadow:none}
 #world-inventory #world-progression-view .cs-aug[data-on="true"]{border-color:#b7a077;background:#2a2418}
 #world-inventory #world-progression-view .cs-aug:disabled{opacity:1;cursor:default}
-#world-inventory #world-progression-view .cs-aug[data-open="false"]{opacity:.5}
+#world-inventory #world-progression-view .cs-aug[data-open="false"]{color:#b4c1d8}
+.cs-aug[data-open="false"] i.cs-amk{opacity:.6}
 .cs-aug i{width:14px;height:14px;flex:none;margin-top:1px;border-radius:4px;border:1.5px solid #56636f;box-sizing:border-box}
 .cs-aug[data-on="true"] i{background:#b7a077;border-color:#f2dfae}
 .cs-aug em.cs-roll{display:flex;gap:8px;align-items:baseline;font-style:normal;font-weight:700;color:#9fd6a8}.cs-aug em.cs-roll span{font-weight:600;font-size:11px;color:#8c98a4}.cs-aug[data-perfect="true"] em.cs-roll{color:#ffd76e}.cs-aug[data-perfect="true"] em.cs-roll span{color:#ffd76e;letter-spacing:.06em;text-transform:uppercase}
@@ -1876,40 +1878,31 @@ body.skill-arc-v1 .shield-guard[data-raised=true]{background:radial-gradient(cir
 body.skill-arc-v1 .shield-guard[data-empty=true]::before{opacity:.45;filter:grayscale(.6)}
 body.skill-arc-v1 .shadow-dash:disabled,body.skill-arc-v1 .shield-guard:disabled{opacity:1}
 
-/* Skills page: the skill wheel bar above the trees (tap two spots to swap). */
-.cs-wheel{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:14px;background:#111820;border:1px solid #26313d}
+/* Skills page: the skill wheel, one button in the header that opens it over the tree (tap two spots to swap). */
+.cs-wheel{flex:none;position:relative;min-width:0}
 .cs-wheel[hidden]{display:none}
-.cs-wheel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.cs-wheel-head span{font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;color:#b7a077}
-.cs-wheel-head small{font-size:12px;color:#8e979c}
-.cs-wheel-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 2px}
-#world-inventory #world-progression-view .cs-wheel-spot{flex:none;width:56px;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#d9d4c8;font:600 10.5px/1.15 system-ui,sans-serif;cursor:pointer}
+html body #world-inventory #world-progression-view .cs-wheel-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;margin:0;padding:5px 12px 6px;background:var(--ui2-gloss)!important;color:var(--ui2-gold-hi);font:900 12px/1 var(--ui2-body);cursor:pointer}
+html body #world-inventory #world-progression-view .cs-wheel-toggle:active{transform:translateY(2px)}
+.cs-wheel-mini{display:flex}
+.cs-wheel-mini i{width:28px;height:28px;margin-left:-3px;box-sizing:border-box;border-radius:50%;border:2px solid var(--ui2-ink);background:#111a2b;box-shadow:inset 0 0 0 1.5px var(--class);display:grid;place-items:center}
+.cs-wheel-mini i:first-child{margin-left:0}
+.cs-wheel-mini img{width:74%;height:74%;display:block}
+.cs-wheel:not([data-open=true]) .cs-wheel-panel{display:none}
+.cs-wheel-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:6;box-sizing:border-box;width:max-content;min-width:min(404px,calc(100vw - 36px));max-width:min(560px,calc(100vw - 36px));display:flex;flex-direction:column;gap:8px;padding:12px 10px 10px}
+.cs-wheel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px}
+.cs-wheel-head span{font:400 17px/1 var(--ui2-display);letter-spacing:.02em;color:var(--ui2-cream);-webkit-text-stroke:3px var(--ui2-ink);paint-order:stroke fill}
+.cs-wheel-head small{font:800 13px/1.2 var(--ui2-body);color:#b4c1d8;text-align:right}
+.cs-wheel-row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px 0 2px}
+#world-inventory #world-progression-view .cs-wheel-spot{flex:1 0 72px;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font:900 12px/1.1 var(--ui2-body);cursor:pointer}
 #world-inventory #world-progression-view .cs-wheel-spot:disabled{opacity:.6;cursor:default}
-.cs-wheel-icon{width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:2px solid #0b1015;background:radial-gradient(circle at 38% 28%,#3b4955,#18222b 70%);box-shadow:inset 0 0 0 2px var(--class),0 2px 0 #070b10;display:grid;place-items:center;color:color-mix(in srgb,var(--class) 55%,#fff);transition:transform .12s}
-.cs-wheel-icon svg{width:66%;height:66%}
-.cs-wheel-spot[data-empty=true] .cs-wheel-icon{background:#10171d;box-shadow:inset 0 0 0 1px #3a465166}
-.cs-wheel-spot.bench .cs-wheel-icon{box-shadow:inset 0 0 0 1.5px #3a4651,0 2px 0 #070b10;filter:saturate(.7)}
-.cs-wheel-spot.bench .cs-wheel-name{color:#8e979c}
-.cs-wheel-spot[data-picked=true] .cs-wheel-icon{transform:scale(1.08);box-shadow:0 0 0 3px #f4cf6a,0 0 14px #f4cf6aaa}
-.cs-wheel-name{max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.cs-wheel-gap{flex:none;width:1px;align-self:stretch;margin:4px 2px 18px;background:#2f3a46}
-.cs-wheel-panel{display:flex;flex-direction:column;gap:6px;min-width:0}
-#world-inventory #world-progression-view .cs-wheel-toggle{display:none}
-/* Short landscape screens: the wheel is one button that opens it as a panel over the trees. */
-@media(orientation:landscape) and (max-height:560px){
- .cs-head{flex-wrap:nowrap}
- .cs-head .cs-tabs{flex:1 1 0}
- .cs-wheel{flex:0 0 auto;position:relative;padding:0;background:none;border:0}
- .cs-wheel-label{display:none}
- #world-inventory #world-progression-view .cs-wheel-toggle{display:flex;align-items:center;gap:8px;min-height:40px;margin:0;padding:0 8px 0 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--class) 45%,#2f3a46);background:#151d26;color:#d9d4c8;font:700 11px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
- .cs-wheel-mini{display:flex}
- .cs-wheel-mini i{width:22px;height:22px;margin-left:-5px;border-radius:50%;border:1.5px solid #0b1015;background:#18222b;box-shadow:inset 0 0 0 1.5px var(--class);display:grid;place-items:center;color:color-mix(in srgb,var(--class) 55%,#fff)}
- .cs-wheel-mini i:first-child{margin-left:0}
- .cs-wheel-mini svg{width:66%;height:66%}
- .cs-wheel-toggle b{padding:5px 8px;border-radius:8px;background:var(--class);color:#0c1219;font:800 10px/1 system-ui,sans-serif;letter-spacing:.06em}
- .cs-wheel:not([data-open=true]) .cs-wheel-panel{display:none}
- .cs-wheel-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:6;width:max-content;max-width:min(560px,calc(100vw - 48px));padding:8px 10px;border-radius:14px;background:#111820;border:1px solid #26313d;box-shadow:0 10px 26px #000a}
-}
+.cs-wheel-icon{width:56px;height:56px;box-sizing:border-box;border-radius:50%;border:3px solid var(--ui2-ink);background:var(--ui2-orb-bg);box-shadow:inset 0 0 0 2.5px var(--class),0 3px 0 var(--ui2-ink);display:grid;place-items:center;transition:transform .12s}
+.cs-wheel-icon img{width:72%;height:72%;display:block}
+.cs-wheel-spot[data-empty=true] .cs-wheel-icon{background:var(--ui2-well);box-shadow:inset 0 0 0 2px #4b5d7c80}
+.cs-wheel-spot.bench .cs-wheel-icon{box-shadow:inset 0 0 0 2px #4b5d7c,0 3px 0 var(--ui2-ink)}
+.cs-wheel-spot.bench .cs-wheel-name{color:#b4c1d8}
+.cs-wheel-spot[data-picked=true] .cs-wheel-icon{transform:scale(1.08);box-shadow:0 0 0 3px var(--ui2-gold-hi),inset 0 0 0 2.5px var(--class)}
+.cs-wheel-name{max-width:76px;text-align:center;text-wrap:balance}
+.cs-wheel-gap{flex:none;width:2px;align-self:stretch;margin:4px 4px 18px;border-radius:1px;background:#4b5d7c}
 /* HUD v3: slate (mockup KLqEnsiJj2TSpY1KDRa9Jx, all A, 2026-11-09; was HUD v2 brass).
    Built like the Attack button and the field note: slate fill, dark outline, a thin pale-gold edge and a hard drop
    shadow. vitals_hud_v4.js draws the slate level disc with XP as a gold ring (from #world-level and #world-xp-bar,
@@ -2206,38 +2199,52 @@ html body #world-settings-view .st-line{flex-wrap:wrap}
 html body #world-settings-view .st-line>.st-name{flex:1 1 140px;min-width:0}
 html body #world-settings-view .st-line select{min-width:130px;max-width:100%}
 }
-/* One tree per class (constellation v7, 2026-11-25): the color key replaces the tree tabs; the tree is one tall SVG
-   drawn by class_skills_view_v1.js inside the scrolling body; skills open the centered card (.cs-bubble). */
-.cs-key{flex:1 1 320px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:4px 2px;font:700 13px/1.2 system-ui,sans-serif;color:#d8d0c0}
-.cs-key-chip{display:inline-flex;align-items:center;gap:6px}
-.cs-key-chip i{width:11px;height:11px;border-radius:50%;background:var(--tree);box-shadow:0 0 0 2px #0e141b,0 0 0 3px #3a4654}
-.cs-key-chip b{min-width:18px;padding:2px 5px;border-radius:8px;background:var(--tree);color:#0c1219;font:800 11px/1 system-ui,sans-serif;text-align:center}
-.cs-stage{position:relative;min-width:640px;max-width:780px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid #3a2e24;background:#0f0d0c}
-.cs-tree-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
-.cs-hub-gate{font:800 13px system-ui,sans-serif;pointer-events:none}
-.cs-hub-name{font:700 12px Georgia,"Times New Roman",serif;letter-spacing:.14em;paint-order:stroke;stroke:#0b0806;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.cs-node-rank{font:800 12px system-ui,sans-serif;pointer-events:none}
+/* One tree per class (constellation v7, 2026-11-25; homes 2026-12-29): one tall SVG drawn by class_skills_view_v1.js
+   over the class's home (class_home_scene_v1.js), inside the scrolling body; skills open the centered card (.cs-bubble).
+   The header is one row on wide screens; on the phone the three trees take a row of their own. */
+.cs-key{flex:1 1 300px;min-width:0;display:flex;gap:6px}
+.cs-key-chip{flex:1 1 0;min-width:0;max-width:190px;display:flex;align-items:center;gap:7px;box-sizing:border-box;height:34px;padding:0 9px 0 10px;border-radius:11px;border:2.5px solid var(--ui2-ink);background:var(--ui2-well);box-shadow:inset 0 -3px 0 var(--tree);font:900 14px/1 var(--ui2-body);color:#fff}
+.cs-key-chip span{flex:1;min-width:0}
+.cs-key-chip i,.cs-gem{flex:none;width:11px;height:11px;box-sizing:border-box;border-radius:3px;background:var(--tree);border:2px solid var(--ui2-ink);box-shadow:0 0 0 1px var(--tree);transform:rotate(45deg)}
+.cs-key-chip b{font:400 17px/1 var(--ui2-display);color:var(--tree)}
+.cs-stage{position:relative;max-width:560px;margin:0 auto;border-radius:14px;overflow:hidden;background:#22304f}
+.cs-home{position:absolute;inset:0;pointer-events:none}
+.cs-home img{position:absolute;left:0;width:100%;display:block}
+.cs-tree-svg{position:relative;display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.cs-hub-gate{font:900 17px var(--ui2-body);paint-order:stroke;stroke:var(--ui2-ink);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.cs-hub-name{font:400 20px var(--ui2-display);letter-spacing:.03em;paint-order:stroke;stroke:var(--ui2-ink);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.cs-node-rank{font:400 17px var(--ui2-display);letter-spacing:.03em;pointer-events:none}
 .cs-node[role=button]{cursor:pointer;outline:none}
-.cs-node[role=button]:focus-visible>rect:nth-of-type(1),.cs-node[role=button]:focus-visible>circle:nth-of-type(1){stroke:#fff6df}
+.cs-node[role=button]:focus-visible .cs-rim{stroke:#fff6dc;stroke-width:4}
 .cs-node .cs-ready{animation:cs-ready 1.8s ease-in-out infinite}
-@keyframes cs-ready{50%{opacity:.55}}
-.cs-node.learned{animation:cs-node-learn .55s ease-out;transform-box:fill-box;transform-origin:center}
-@keyframes cs-node-learn{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
-.cs-foot{padding:10px 0 4px}
-@media(orientation:landscape) and (max-height:560px){.cs-head .cs-key{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
-@media(prefers-reduced-motion:reduce){.cs-node .cs-ready,.cs-node.learned{animation:none}}
+@keyframes cs-ready{0%,100%{opacity:.7}50%{opacity:0}}
+.cs-foot{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:min(380px,calc(100vw - 48px))}
+.cs-foot:has(.cs-reset-row){padding:12px 14px;box-sizing:border-box;text-align:center;background:var(--ui2-panel);border:3px solid var(--ui2-ink);border-radius:16px;box-shadow:inset 0 0 0 1.5px #ddb15e73,0 4px 0 var(--ui2-ink)}
+html body #world-inventory #world-progression-view:has(>.cs-view:not([hidden])){padding:0;border:0;background:none}
+html body #world-inventory :is(.cs-wheel-head span,.cs-key-chip b,.cs-foot .cs-reset,.cs-toast span){font-family:var(--ui2-display)!important;font-weight:400!important}
+html body #world-inventory #world-progression-view .cs-aug{padding:5px 10px 6px}
+.cs-view>.cs-bubble .cs-augs{gap:5px}
+html body #world-inventory #world-progression-view .cs-foot .cs-reset{min-height:38px;padding:0 16px;font-size:14px!important}
+html body #world-inventory #world-progression-view .cs-attack{min-height:46px;border:3px solid var(--ui2-ink);border-radius:14px;background:var(--ui2-gloss);box-shadow:inset 0 3px 0 #ffffff33,0 4px 0 var(--ui2-ink);color:var(--ui2-gold-hi);font:900 15px/1 var(--ui2-body)}
+html body #world-inventory #world-progression-view .cs-attack:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 3px 0 #ffffff26,0 1px 0 var(--ui2-ink)}
+.cs-body{overflow-x:hidden}
+/* the three names stand over their three columns */
+@media(min-width:601px) and (min-height:561px){.cs-head{justify-content:space-between}.cs-key{flex:0 1 560px;order:3;margin:0 auto}.cs-key-chip{max-width:none}.cs-head::after{content:"";flex:1 1 100%;order:2}}
+@media(max-width:600px){.cs-head{justify-content:space-between}.cs-key{flex:1 1 100%;order:3}.cs-key-chip{max-width:none}}
+@media(orientation:landscape) and (max-height:560px){.cs-head{flex-wrap:nowrap}.cs-key-chip{padding:0 7px 0 8px;font-size:13px}.cs-points{min-height:44px}.cs-points b{min-width:34px;height:34px;font-size:19px}html body #world-inventory #world-progression-view .cs-wheel-toggle{min-height:44px;padding:4px 10px}.cs-wheel-label{display:none}}
+@media(prefers-reduced-motion:reduce){.cs-node .cs-ready{animation:none}}
 html body .cs-view>.cs-bubble{position:fixed;top:50%!important;left:50%;right:auto;bottom:auto!important;z-index:60;width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;transform:translate(-50%,-50%);box-shadow:0 18px 50px #000c,0 0 0 1px #0b0806}
 html body .cs-view>.cs-bubble::before{display:none}
 html body .cs-view>.cs-bubble .cs-learn{position:sticky;bottom:0;z-index:1;flex:none;box-shadow:0 -10px 14px #151d26,0 16px 0 #151d26}
-.cs-stage{touch-action:pan-x pan-y}
+.cs-stage{touch-action:pan-y}
 /* Learn feedback (2026-11-25): the effects layer over the tree, its rising words, and the points pill ticking down. */
 .cs-fx{pointer-events:none}
-.cs-fx-text{font:900 22px Georgia,"Times New Roman",serif;letter-spacing:.08em;paint-order:stroke;stroke:#0b0806;stroke-width:5px;stroke-linejoin:round}
-.cs-points.cs-spent b{display:inline-block;animation:cs-spent .5s cubic-bezier(.3,1.6,.5,1)}
+.cs-fx-text{font:400 28px var(--ui2-display);letter-spacing:.04em;paint-order:stroke;stroke:var(--ui2-ink);stroke-width:7px;stroke-linejoin:round}
+.cs-points.cs-spent b{animation:cs-spent .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes cs-spent{0%{transform:scale(1)}40%{transform:scale(1.45);color:#fff}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.cs-points.cs-spent b{animation:none}}
-.cs-toast{position:sticky;top:8px;left:0;z-index:4;height:0;display:flex;justify-content:center;pointer-events:none}
-.cs-toast span{display:block;padding:8px 16px;border-radius:999px;background:#1f2a35;border:2px solid #e2b55a;box-shadow:0 0 0 2px #0b0806,0 0 22px #ffb84a88;color:#ffe3a0;font:800 14px/1 Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(-10px)}
+.cs-toast{position:sticky;top:8px;left:0;z-index:4;height:0;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
+.cs-toast span{display:block;padding:8px 16px;border-radius:999px;background:var(--ui2-gloss);border:3px solid var(--ui2-ink);box-shadow:inset 0 0 0 2px var(--ui2-gold),0 4px 0 var(--ui2-ink);color:#fff;font:400 17px/1 var(--ui2-display);letter-spacing:.03em;-webkit-text-stroke:3px var(--ui2-ink);paint-order:stroke fill;opacity:0;transform:translateY(-10px)}
 .cs-toast.show span{animation:cs-toast 2.2s ease-out both}
 @keyframes cs-toast{0%{opacity:0;transform:translateY(-10px) scale(.9)}12%{opacity:1;transform:translateY(0) scale(1.06)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.cs-toast.show span{animation-duration:1.6s}}
@@ -2603,7 +2610,14 @@ html body .m2-notice[data-tone=rare]{box-shadow:inset 0 0 0 1.5px #bfe6ff,0 0 12
 /* ---- Constellation: the skill card is a slate sheet; the name is outlined; Learn is the brass button ---- */
 html body #world-inventory .cs-bubble{background:linear-gradient(180deg,#222d44 0%,#161e30 100%)!important;border:3px solid var(--ui2-ink)!important;border-top:3px solid var(--ui2-ink)!important;border-radius:18px!important;box-shadow:inset 0 4px 0 var(--tree,#ddb15e),inset 0 0 0 2px #ddb15e73,0 6px 0 var(--ui2-ink),0 18px 50px #000c!important}
 html body #world-inventory .cs-bubble::before{background:#1f2940!important}
-html body #world-inventory .cs-bubble-head strong{font:400 21px/1.1 var(--ui2-display)!important;letter-spacing:.02em;color:#fff!important;-webkit-text-stroke:3.5px var(--ui2-ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ui2-ink)}
+.cs-bubble-head{gap:12px}
+.cs-bubble-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.cs-bubble-title .cs-meta{display:flex;align-items:center;gap:8px}
+.cs-bubble-art{flex:none;width:64px;height:64px;box-sizing:border-box;display:grid;place-items:center;border:3px solid var(--ui2-ink);border-radius:16px;background:radial-gradient(circle at 50% 36%,color-mix(in srgb,var(--tree) 55%,#1a2338),color-mix(in srgb,var(--tree) 14%,#0f1522));box-shadow:inset 0 0 0 3px var(--tree),0 3px 0 var(--ui2-ink)}
+.cs-bubble-art[data-kind=passive]{border-radius:50%}
+.cs-bubble-art[data-kind=capstone]{border-radius:50%;box-shadow:inset 0 0 0 3px var(--ui2-gold),0 3px 0 var(--ui2-ink)}
+.cs-bubble-art img{width:72%;height:72%;display:block}
+html body #world-inventory .cs-bubble-head strong{font:400 23px/1.1 var(--ui2-display)!important;letter-spacing:.02em;color:#fff!important;-webkit-text-stroke:3.5px var(--ui2-ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ui2-ink)}
 html body #world-inventory .cs-bubble-head em{font-family:var(--ui2-display)!important;font-weight:400!important;font-size:15px!important;color:var(--ui2-gold-hi)!important;-webkit-text-stroke:3px var(--ui2-ink);paint-order:stroke fill}
 html body #world-inventory .cs-kind{background:var(--ui2-well)!important;border:2px solid var(--ui2-ink)!important;border-radius:8px!important;color:#c8d0de!important;font:900 9px/1 var(--ui2-body)!important}
 html body #world-inventory .cs-kind.active{color:var(--ui2-gold-hi)!important;box-shadow:inset 0 0 0 1.5px #ddb15e99!important}
