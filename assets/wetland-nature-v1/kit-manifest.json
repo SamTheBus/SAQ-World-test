@@ -224,9 +224,9 @@
   },
   {
    "path": "understory.webp",
-   "sha256": "f12ddc3b9f6f52a9de0a2eca1709b07ffc87391e6bb87604a821db37408a9d38",
-   "bytes": 116334,
-   "width": 1391,
+   "sha256": "6405eac9aa558d71b9b2206b311417506d76cbde25d157bbd7cfae9338a2d5ab",
+   "bytes": 116876,
+   "width": 1394,
    "height": 246,
    "decodeLimit": 512,
    "role": "understory",
@@ -261,8 +261,8 @@
      "id": 2,
      "kind": "bush",
      "seed": 175,
-     "x": 4,
-     "y": 151,
+     "x": 1249,
+     "y": 4,
      "width": 141,
      "height": 91,
      "anchor": [
@@ -365,39 +365,39 @@
      "id": 10,
      "kind": "sedge",
      "seed": 101,
-     "x": 1172,
+     "x": 727,
      "y": 151,
-     "width": 90,
-     "height": 55,
+     "width": 80,
+     "height": 72,
      "anchor": [
-      46,
-      51
+      40,
+      61
      ]
     },
     {
      "id": 11,
      "kind": "sedge",
      "seed": 138,
-     "x": 1075,
+     "x": 1030,
      "y": 151,
-     "width": 93,
-     "height": 56,
+     "width": 84,
+     "height": 67,
      "anchor": [
-      46,
-      52
+      41,
+      60
      ]
     },
     {
      "id": 12,
      "kind": "sedge",
      "seed": 175,
-     "x": 898,
+     "x": 811,
      "y": 151,
-     "width": 97,
-     "height": 63,
+     "width": 99,
+     "height": 72,
      "anchor": [
-      45,
-      59
+      48,
+      62
      ]
     },
     {
@@ -443,7 +443,7 @@
      "id": 16,
      "kind": "bigleaf",
      "seed": 101,
-     "x": 149,
+     "x": 4,
      "y": 151,
      "width": 112,
      "height": 91,
@@ -456,7 +456,7 @@
      "id": 17,
      "kind": "bigleaf",
      "seed": 138,
-     "x": 265,
+     "x": 210,
      "y": 151,
      "width": 105,
      "height": 89,
@@ -469,7 +469,7 @@
      "id": 18,
      "kind": "bigleaf",
      "seed": 175,
-     "x": 374,
+     "x": 319,
      "y": 151,
      "width": 110,
      "height": 88,
@@ -482,10 +482,10 @@
      "id": 19,
      "kind": "pitcher",
      "seed": 101,
-     "x": 1249,
-     "y": 4,
+     "x": 120,
+     "y": 151,
      "width": 86,
-     "height": 92,
+     "height": 91,
      "anchor": [
       42,
       80
@@ -495,7 +495,7 @@
      "id": 20,
      "kind": "pitcher",
      "seed": 138,
-     "x": 640,
+     "x": 585,
      "y": 151,
      "width": 71,
      "height": 85,
@@ -508,7 +508,7 @@
      "id": 21,
      "kind": "fern",
      "seed": 101,
-     "x": 488,
+     "x": 433,
      "y": 151,
      "width": 148,
      "height": 88,
@@ -521,7 +521,7 @@
      "id": 22,
      "kind": "fern",
      "seed": 138,
-     "x": 782,
+     "x": 914,
      "y": 151,
      "width": 112,
      "height": 71,
@@ -534,7 +534,7 @@
      "id": 23,
      "kind": "mushrooms",
      "seed": 101,
-     "x": 715,
+     "x": 660,
      "y": 151,
      "width": 63,
      "height": 77,
@@ -547,7 +547,7 @@
      "id": 24,
      "kind": "mushrooms",
      "seed": 138,
-     "x": 999,
+     "x": 1118,
      "y": 151,
      "width": 72,
      "height": 57,
@@ -560,35 +560,35 @@
      "id": 25,
      "kind": "tuft",
      "seed": 101,
-     "x": 1266,
+     "x": 1194,
      "y": 151,
-     "width": 59,
-     "height": 50,
+     "width": 65,
+     "height": 47,
      "anchor": [
-      31,
-      44
+      33,
+      40
      ]
     },
     {
      "id": 26,
      "kind": "tuft",
      "seed": 138,
-     "x": 1329,
+     "x": 1263,
      "y": 151,
-     "width": 58,
-     "height": 39,
+     "width": 59,
+     "height": 33,
      "anchor": [
-      28,
-      32
+      30,
+      26
      ]
     }
    ]
   },
   {
    "path": "rocks.webp",
-   "sha256": "76e3714864d80ec0fb622a901c2b3db1a611f403f0d787f56bc4df23e595bb5a",
-   "bytes": 11682,
-   "width": 361,
+   "sha256": "3a46d13ad11a45c07dcd37db65208f360fab42575154ceff4dda0b10a7a51236",
+   "bytes": 11780,
+   "width": 362,
    "height": 118,
    "decodeLimit": 512,
    "role": "rocks",
@@ -597,7 +597,7 @@
      "id": 0,
      "kind": "mossrock",
      "seed": 101,
-     "x": 231,
+     "x": 232,
      "y": 4,
      "width": 126,
      "height": 84,
@@ -612,10 +612,10 @@
      "seed": 138,
      "x": 104,
      "y": 4,
-     "width": 123,
+     "width": 124,
      "height": 97,
      "anchor": [
-      62,
+      63,
       82
      ]
     },
@@ -636,8 +636,8 @@
   },
   {
    "path": "accents.webp",
-   "sha256": "732af13c774c4337c3fb4363b2ee018612c93c97b933da816be200ed13beafc6",
-   "bytes": 13824,
+   "sha256": "a7aadbe29ba9e4e7e566b11d455bf2ec9a31f1e2b34f6b9e03d558f5c3e9201b",
+   "bytes": 13918,
    "width": 425,
    "height": 107,
    "decodeLimit": 512,

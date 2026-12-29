@@ -6,15 +6,15 @@
   {
    "path": "ring.webp",
    "place": "ring",
-   "sha256": "77998ff3381d3745881146f80557fd829c57bae33100a2b593915bba4d234549",
-   "bytes": 93844,
-   "width": 1308,
+   "sha256": "b4b2e36ec88c5eebd8201ca99c05851a8f8f48d27e4806ea5c52973bd5ccb8af",
+   "bytes": 95720,
+   "width": 1318,
    "height": 473,
    "slots": [
     {
      "kind": "ground",
      "base": 0,
-     "x": 637,
+     "x": 642,
      "y": 4,
      "width": 384,
      "height": 192,
@@ -38,7 +38,7 @@
     {
      "kind": "part",
      "base": -70,
-     "x": 545,
+     "x": 547,
      "y": 299,
      "width": 44,
      "height": 58,
@@ -50,19 +50,19 @@
     {
      "kind": "part",
      "base": -66.2,
-     "x": 503,
+     "x": 509,
      "y": 4,
-     "width": 130,
+     "width": 129,
      "height": 212,
      "anchor": [
-      -48,
+      -49,
       344
      ]
     },
     {
      "kind": "part",
      "base": -61.3,
-     "x": 351,
+     "x": 357,
      "y": 4,
      "width": 148,
      "height": 225,
@@ -76,20 +76,20 @@
      "base": -49.5,
      "x": 191,
      "y": 4,
-     "width": 156,
+     "width": 162,
      "height": 245,
      "anchor": [
-      -121,
+      -115,
       340
      ]
     },
     {
      "kind": "part",
      "base": -46.7,
-     "x": 1005,
+     "x": 1024,
      "y": 299,
-     "width": 32,
-     "height": 26,
+     "width": 33,
+     "height": 27,
      "anchor": [
       17,
       122
@@ -98,24 +98,24 @@
     {
      "kind": "part",
      "base": -46.2,
-     "x": 631,
+     "x": 634,
      "y": 299,
-     "width": 34,
+     "width": 36,
      "height": 32,
      "anchor": [
-      -1,
+      1,
       126
      ]
     },
     {
      "kind": "part",
      "base": -44.9,
-     "x": 745,
+     "x": 674,
      "y": 299,
-     "width": 35,
-     "height": 31,
+     "width": 37,
+     "height": 32,
      "anchor": [
-      79,
+      81,
       123
      ]
     },
@@ -134,9 +134,9 @@
     {
      "kind": "part",
      "base": -43.4,
-     "x": 669,
+     "x": 715,
      "y": 299,
-     "width": 34,
+     "width": 37,
      "height": 32,
      "anchor": [
       -50,
@@ -146,9 +146,9 @@
     {
      "kind": "part",
      "base": -40,
-     "x": 707,
+     "x": 756,
      "y": 299,
-     "width": 34,
+     "width": 36,
      "height": 32,
      "anchor": [
       98,
@@ -158,7 +158,7 @@
     {
      "kind": "part",
      "base": -38.6,
-     "x": 968,
+     "x": 987,
      "y": 299,
      "width": 33,
      "height": 28,
@@ -170,19 +170,19 @@
     {
      "kind": "part",
      "base": -33.9,
-     "x": 784,
+     "x": 796,
      "y": 299,
-     "width": 33,
+     "width": 34,
      "height": 30,
      "anchor": [
-      121,
+      122,
       96
      ]
     },
     {
      "kind": "part",
      "base": -31.5,
-     "x": 413,
+     "x": 415,
      "y": 299,
      "width": 128,
      "height": 79,
@@ -194,12 +194,12 @@
     {
      "kind": "part",
      "base": -31.2,
-     "x": 821,
+     "x": 834,
      "y": 299,
-     "width": 33,
-     "height": 29,
+     "width": 34,
+     "height": 30,
      "anchor": [
-      -78,
+      -77,
       90
      ]
     },
@@ -218,9 +218,9 @@
     {
      "kind": "part",
      "base": -28.3,
-     "x": 858,
+     "x": 872,
      "y": 299,
-     "width": 33,
+     "width": 34,
      "height": 29,
      "anchor": [
       111,
@@ -230,9 +230,9 @@
     {
      "kind": "part",
      "base": -24.4,
-     "x": 895,
+     "x": 910,
      "y": 299,
-     "width": 33,
+     "width": 34,
      "height": 29,
      "anchor": [
       -85,
@@ -242,7 +242,7 @@
     {
      "kind": "part",
      "base": -23.5,
-     "x": 1025,
+     "x": 1030,
      "y": 4,
      "width": 145,
      "height": 190,
@@ -254,36 +254,36 @@
     {
      "kind": "part",
      "base": -20.3,
-     "x": 593,
+     "x": 595,
      "y": 299,
-     "width": 34,
+     "width": 35,
      "height": 33,
      "anchor": [
-      100,
+      101,
       69
      ]
     },
     {
      "kind": "part",
      "base": -19.8,
-     "x": 932,
+     "x": 948,
      "y": 299,
-     "width": 32,
+     "width": 35,
      "height": 29,
      "anchor": [
-      -48,
+      -45,
       64
      ]
     },
     {
      "kind": "part",
      "base": -11.7,
-     "x": 1174,
+     "x": 1179,
      "y": 4,
-     "width": 130,
+     "width": 135,
      "height": 175,
      "anchor": [
-      -108,
+      -103,
       186
      ]
     },
@@ -304,10 +304,10 @@
      "base": -2.1,
      "x": 329,
      "y": 299,
-     "width": 80,
+     "width": 82,
      "height": 107,
      "anchor": [
-      -69,
+      -67,
       94
      ]
     }
@@ -316,9 +316,9 @@
   {
    "path": "oak.webp",
    "place": "oak",
-   "sha256": "0e6b443acd124be6e9366710fa5ecad847006f00b325f1542ebeb5673484bdb9",
-   "bytes": 95448,
-   "width": 1186,
+   "sha256": "52f564992e589d731d4d29d23639d0a73af413ef63ff0c6756f98bea4d940bfd",
+   "bytes": 96300,
+   "width": 1193,
    "height": 454,
    "slots": [
     {
@@ -350,10 +350,10 @@
      "base": 9,
      "x": 634,
      "y": 4,
-     "width": 548,
+     "width": 555,
      "height": 108,
      "anchor": [
-      282,
+      288,
       51
      ]
     }
@@ -362,15 +362,15 @@
   {
    "path": "stag.webp",
    "place": "stag",
-   "sha256": "24367f2455d0462ac04337fec0e41fe23d2e206348ddc6e0dcf4896561200f97",
-   "bytes": 75590,
-   "width": 1148,
+   "sha256": "957d42079f1db6c65e2d1dd7adca3f1a0f5e3b2c5db4873c1f2174ea012f9e4b",
+   "bytes": 79338,
+   "width": 1139,
    "height": 484,
    "slots": [
     {
      "kind": "ground",
      "base": 0,
-     "x": 776,
+     "x": 767,
      "y": 4,
      "width": 368,
      "height": 133,
@@ -384,22 +384,22 @@
      "base": -16,
      "x": 4,
      "y": 4,
-     "width": 310,
+     "width": 298,
      "height": 476,
      "anchor": [
-      162,
+      149,
       490
      ]
     },
     {
      "kind": "part",
      "base": -2,
-     "x": 318,
+     "x": 306,
      "y": 4,
-     "width": 454,
+     "width": 457,
      "height": 166,
      "anchor": [
-      240,
+      241,
       128
      ]
     }
@@ -408,9 +408,9 @@
   {
    "path": "pond.webp",
    "place": "pond",
-   "sha256": "f44e747a07724411dd4e40ee9254707024e217fcbbeb866588d3bf4d00cd870c",
-   "bytes": 65386,
-   "width": 920,
+   "sha256": "2198ea6afb982c8e356f2cfc7a69e91cd44f1909b5b4ec7fe40ffcb52baf548b",
+   "bytes": 66096,
+   "width": 956,
    "height": 402,
    "slots": [
     {
@@ -430,17 +430,17 @@
      "base": -60,
      "x": 536,
      "y": 4,
-     "width": 380,
+     "width": 416,
      "height": 163,
      "anchor": [
-      181,
+      203,
       267
      ]
     },
     {
      "kind": "part",
      "base": -20,
-     "x": 530,
+     "x": 528,
      "y": 246,
      "width": 199,
      "height": 107,
@@ -454,7 +454,7 @@
      "base": 10,
      "x": 4,
      "y": 246,
-     "width": 522,
+     "width": 520,
      "height": 152,
      "anchor": [
       268,
@@ -466,10 +466,10 @@
   {
    "path": "camp.webp",
    "place": "camp",
-   "sha256": "5f48235a382e996b5de3f9cde8658b7b41208fc8711c89ae58993416dc340dac",
-   "bytes": 60624,
-   "width": 1387,
-   "height": 296,
+   "sha256": "16f462ec32cf9b5a242d5c1d6b8559a5396208286a97f47244df6f3b9094b2af",
+   "bytes": 60892,
+   "width": 1390,
+   "height": 293,
    "slots": [
     {
      "kind": "ground",
@@ -486,7 +486,7 @@
     {
      "kind": "part",
      "base": -32,
-     "x": 757,
+     "x": 753,
      "y": 4,
      "width": 324,
      "height": 165,
@@ -498,7 +498,7 @@
     {
      "kind": "part",
      "base": -8,
-     "x": 79,
+     "x": 72,
      "y": 208,
      "width": 58,
      "height": 78,
@@ -512,7 +512,7 @@
      "base": -3,
      "x": 552,
      "y": 4,
-     "width": 201,
+     "width": 197,
      "height": 171,
      "anchor": [
       -41,
@@ -524,8 +524,8 @@
      "base": 2,
      "x": 4,
      "y": 208,
-     "width": 71,
-     "height": 84,
+     "width": 64,
+     "height": 81,
      "anchor": [
       30,
       78
@@ -534,7 +534,7 @@
     {
      "kind": "part",
      "base": 8,
-     "x": 141,
+     "x": 134,
      "y": 208,
      "width": 245,
      "height": 70,
@@ -546,12 +546,12 @@
     {
      "kind": "part",
      "base": 20,
-     "x": 1085,
+     "x": 1081,
      "y": 4,
-     "width": 298,
+     "width": 305,
      "height": 114,
      "anchor": [
-      249,
+      256,
       44
      ]
     }
@@ -560,15 +560,15 @@
   {
    "path": "well.webp",
    "place": "well",
-   "sha256": "539fd276a67509c86bde936b19345b5751a2e1934298b7a0a624daf87793d569",
-   "bytes": 39550,
-   "width": 845,
+   "sha256": "702b64c208e02eafe4504b0c7eb0031272e17355a7d390880760997664738788",
+   "bytes": 40012,
+   "width": 844,
    "height": 296,
    "slots": [
     {
      "kind": "ground",
      "base": 0,
-     "x": 234,
+     "x": 232,
      "y": 4,
      "width": 301,
      "height": 137,
@@ -582,19 +582,19 @@
      "base": -4,
      "x": 4,
      "y": 4,
-     "width": 226,
+     "width": 224,
      "height": 288,
      "anchor": [
-      114,
+      112,
       270
      ]
     },
     {
      "kind": "part",
      "base": 8,
-     "x": 539,
+     "x": 537,
      "y": 4,
-     "width": 302,
+     "width": 303,
      "height": 87,
      "anchor": [
       152,
@@ -606,10 +606,10 @@
   {
    "path": "hollow.webp",
    "place": "hollow",
-   "sha256": "85e17ca87691d78d72e243a1152d1a672efacc2cf492a4cd113367342abe422f",
-   "bytes": 89130,
+   "sha256": "37c004240f3b9d1f7887d0e4720179b9f0652f55cf69db97dc418b2f884bd488",
+   "bytes": 89434,
    "width": 1058,
-   "height": 768,
+   "height": 769,
    "slots": [
     {
      "kind": "ground",
@@ -640,10 +640,10 @@
      "base": 10,
      "x": 4,
      "y": 662,
-     "width": 496,
-     "height": 102,
+     "width": 500,
+     "height": 103,
      "anchor": [
-      246,
+      249,
       60
      ]
     }
@@ -652,8 +652,8 @@
   {
    "path": "bridge.webp",
    "place": "bridge",
-   "sha256": "e70dab89a1c6aa4b99a025dd774b82f4d36777a208c35df2d2456ee50a81b3f2",
-   "bytes": 94350,
+   "sha256": "cc3aec9e2061f68d277a6d6750a5b765a6eed2b323453008c9b7bede3f3c7457",
+   "bytes": 95052,
    "width": 1272,
    "height": 629,
    "slots": [
@@ -684,7 +684,7 @@
     {
      "kind": "part",
      "base": -47,
-     "x": 352,
+     "x": 357,
      "y": 495,
      "width": 341,
      "height": 118,
@@ -710,10 +710,10 @@
      "base": 70,
      "x": 4,
      "y": 495,
-     "width": 344,
+     "width": 349,
      "height": 130,
      "anchor": [
-      181,
+      186,
       -55
      ]
     }
@@ -1652,8 +1652,8 @@
   {
    "path": "bottles.webp",
    "place": "bottles",
-   "sha256": "5e657a30936b7d39aff72eee0aff56cd84f93dbe9e3d98282ec10f6bc171b958",
-   "bytes": 44566,
+   "sha256": "cbbcbac47dc89058d0208453c322e7eac8e138594e9ec3aa4b8cf932bd9e75c0",
+   "bytes": 44966,
    "width": 943,
    "height": 364,
    "slots": [
@@ -1686,47 +1686,47 @@
      "base": 0,
      "x": 726,
      "y": 4,
-     "width": 56,
-     "height": 71,
+     "width": 55,
+     "height": 73,
      "anchor": [
-      144,
-      64
+      145,
+      66
      ]
     },
     {
      "kind": "part",
      "base": 4,
-     "x": 786,
+     "x": 785,
      "y": 4,
-     "width": 51,
-     "height": 65,
+     "width": 50,
+     "height": 68,
      "anchor": [
-      -79,
-      50
+      -78,
+      52
      ]
     },
     {
      "kind": "part",
      "base": 6,
-     "x": 841,
+     "x": 839,
      "y": 4,
-     "width": 50,
-     "height": 42,
+     "width": 48,
+     "height": 58,
      "anchor": [
-      -26,
-      20
+      -27,
+      35
      ]
     },
     {
      "kind": "part",
      "base": 7,
-     "x": 895,
+     "x": 891,
      "y": 4,
-     "width": 44,
-     "height": 32,
+     "width": 48,
+     "height": 35,
      "anchor": [
-      77,
-      10
+      78,
+      13
      ]
     }
    ]
@@ -1874,9 +1874,9 @@
   {
    "path": "pitchers.webp",
    "place": "pitchers",
-   "sha256": "e2d52a4e09a6f65e30cde6a2a7e38938fbda6d2df12b270512de43e2733869a9",
-   "bytes": 63124,
-   "width": 1395,
+   "sha256": "2db40a3dd8b792ac65e09a8905b4bc6d6943f6cd65a49e79a5f94a10d14eb799",
+   "bytes": 63200,
+   "width": 1400,
    "height": 404,
    "slots": [
     {
@@ -1944,17 +1944,17 @@
      "base": 9,
      "x": 1047,
      "y": 4,
-     "width": 165,
+     "width": 170,
      "height": 111,
      "anchor": [
-      91,
+      96,
       81
      ]
     },
     {
      "kind": "part",
      "base": 2,
-     "x": 1216,
+     "x": 1221,
      "y": 4,
      "width": 91,
      "height": 58,
@@ -1966,7 +1966,7 @@
     {
      "kind": "part",
      "base": -2,
-     "x": 1311,
+     "x": 1316,
      "y": 4,
      "width": 80,
      "height": 48,
@@ -2132,10 +2132,10 @@
   {
    "path": "kettle.webp",
    "place": "kettle",
-   "sha256": "9adff29a10b1990adf753106a6f5fa38292be69b03a152ff225f134facc476e9",
-   "bytes": 52466,
+   "sha256": "007f16e4bafa1cbb580d32473d12f669787c105ee483bc287c195afa3e7a3097",
+   "bytes": 53656,
    "width": 1350,
-   "height": 276,
+   "height": 293,
    "slots": [
     {
      "kind": "ground",
@@ -2212,37 +2212,37 @@
     {
      "kind": "part",
      "base": 9,
-     "x": 89,
+     "x": 4,
      "y": 219,
-     "width": 61,
-     "height": 50,
+     "width": 57,
+     "height": 70,
      "anchor": [
-      178,
-      23
+      176,
+      42
      ]
     },
     {
      "kind": "part",
      "base": 6,
-     "x": 154,
+     "x": 141,
      "y": 219,
-     "width": 47,
-     "height": 36,
+     "width": 53,
+     "height": 41,
      "anchor": [
-      -178,
-      15
+      -177,
+      19
      ]
     },
     {
      "kind": "part",
      "base": -14,
-     "x": 4,
+     "x": 65,
      "y": 219,
-     "width": 81,
-     "height": 53,
+     "width": 72,
+     "height": 61,
      "anchor": [
-      248,
-      78
+      242,
+      85
      ]
     }
    ]

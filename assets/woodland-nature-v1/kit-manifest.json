@@ -5,8 +5,8 @@
  "files": [
   {
    "path": "trees.webp",
-   "sha256": "96aa9c2d1f9fdc6affa256c1be2d8ed34f0f627cf865d0661ed02309067a01d9",
-   "bytes": 253128,
+   "sha256": "bc8e955e01bee55bcdbfa9fc4ec4ec5ae37304b63d621befbd031d75af81d31a",
+   "bytes": 255318,
    "width": 1990,
    "height": 898,
    "decodeLimit": 512,
@@ -276,10 +276,10 @@
   },
   {
    "path": "understory.webp",
-   "sha256": "b17af6a953bd0900ce683128162fb7db31e8d1f279420d724798b5b26aca47a0",
-   "bytes": 96638,
-   "width": 1368,
-   "height": 312,
+   "sha256": "7f8a3f7090e4c8a15fa482c8320f1dbfa4c998d52f44ad2b6164c8c8e945c7e2",
+   "bytes": 135530,
+   "width": 1386,
+   "height": 341,
    "decodeLimit": 512,
    "role": "understory",
    "slots": [
@@ -287,7 +287,7 @@
      "id": 0,
      "kind": "bush",
      "seed": 101,
-     "x": 571,
+     "x": 1198,
      "y": 4,
      "width": 167,
      "height": 100,
@@ -300,8 +300,8 @@
      "id": 1,
      "kind": "bush",
      "seed": 138,
-     "x": 742,
-     "y": 4,
+     "x": 4,
+     "y": 175,
      "width": 154,
      "height": 93,
      "anchor": [
@@ -313,7 +313,7 @@
      "id": 2,
      "kind": "bush",
      "seed": 175,
-     "x": 307,
+     "x": 934,
      "y": 4,
      "width": 176,
      "height": 103,
@@ -326,8 +326,8 @@
      "id": 3,
      "kind": "bush",
      "seed": 212,
-     "x": 1050,
-     "y": 4,
+     "x": 312,
+     "y": 175,
      "width": 151,
      "height": 84,
      "anchor": [
@@ -339,8 +339,8 @@
      "id": 4,
      "kind": "bush",
      "seed": 249,
-     "x": 472,
-     "y": 169,
+     "x": 1035,
+     "y": 175,
      "width": 194,
      "height": 75,
      "anchor": [
@@ -352,8 +352,8 @@
      "id": 5,
      "kind": "fern",
      "seed": 101,
-     "x": 107,
-     "y": 169,
+     "x": 670,
+     "y": 175,
      "width": 137,
      "height": 78,
      "anchor": [
@@ -365,8 +365,8 @@
      "id": 6,
      "kind": "fern",
      "seed": 138,
-     "x": 900,
-     "y": 4,
+     "x": 162,
+     "y": 175,
      "width": 146,
      "height": 85,
      "anchor": [
@@ -378,8 +378,8 @@
      "id": 7,
      "kind": "fern",
      "seed": 175,
-     "x": 828,
-     "y": 169,
+     "x": 4,
+     "y": 272,
      "width": 151,
      "height": 65,
      "anchor": [
@@ -391,8 +391,8 @@
      "id": 8,
      "kind": "fern",
      "seed": 212,
-     "x": 1258,
-     "y": 169,
+     "x": 434,
+     "y": 272,
      "width": 106,
      "height": 57,
      "anchor": [
@@ -404,8 +404,8 @@
      "id": 9,
      "kind": "fern",
      "seed": 249,
-     "x": 248,
-     "y": 169,
+     "x": 811,
+     "y": 175,
      "width": 118,
      "height": 78,
      "anchor": [
@@ -417,8 +417,8 @@
      "id": 10,
      "kind": "flowers",
      "seed": 101,
-     "x": 670,
-     "y": 169,
+     "x": 1301,
+     "y": 175,
      "width": 81,
      "height": 66,
      "anchor": [
@@ -430,8 +430,8 @@
      "id": 11,
      "kind": "flowers",
      "seed": 138,
-     "x": 370,
-     "y": 169,
+     "x": 933,
+     "y": 175,
      "width": 98,
      "height": 76,
      "anchor": [
@@ -443,8 +443,8 @@
      "id": 12,
      "kind": "flowers",
      "seed": 175,
-     "x": 1162,
-     "y": 169,
+     "x": 338,
+     "y": 272,
      "width": 92,
      "height": 63,
      "anchor": [
@@ -456,8 +456,8 @@
      "id": 13,
      "kind": "flowers",
      "seed": 212,
-     "x": 983,
-     "y": 169,
+     "x": 159,
+     "y": 272,
      "width": 78,
      "height": 65,
      "anchor": [
@@ -469,7 +469,7 @@
      "id": 14,
      "kind": "flowers",
      "seed": 249,
-     "x": 487,
+     "x": 1114,
      "y": 4,
      "width": 80,
      "height": 101,
@@ -482,8 +482,8 @@
      "id": 15,
      "kind": "mushrooms",
      "seed": 101,
-     "x": 1205,
-     "y": 4,
+     "x": 570,
+     "y": 175,
      "width": 96,
      "height": 79,
      "anchor": [
@@ -495,8 +495,8 @@
      "id": 16,
      "kind": "mushrooms",
      "seed": 138,
-     "x": 1065,
-     "y": 169,
+     "x": 241,
+     "y": 272,
      "width": 93,
      "height": 64,
      "anchor": [
@@ -508,10 +508,10 @@
      "id": 17,
      "kind": "mushrooms",
      "seed": 175,
-     "x": 4,
-     "y": 169,
+     "x": 467,
+     "y": 175,
      "width": 99,
-     "height": 79,
+     "height": 80,
      "anchor": [
       47,
       64
@@ -521,59 +521,59 @@
      "id": 18,
      "kind": "tuft",
      "seed": 101,
-     "x": 4,
-     "y": 252,
-     "width": 66,
-     "height": 56,
+     "x": 544,
+     "y": 272,
+     "width": 70,
+     "height": 51,
      "anchor": [
-      34,
-      50
+      36,
+      44
      ]
     },
     {
      "id": 19,
      "kind": "tuft",
      "seed": 138,
-     "x": 156,
-     "y": 252,
-     "width": 58,
-     "height": 42,
+     "x": 707,
+     "y": 272,
+     "width": 59,
+     "height": 35,
      "anchor": [
-      29,
-      35
+      30,
+      28
      ]
     },
     {
      "id": 20,
      "kind": "tuft",
      "seed": 175,
-     "x": 74,
-     "y": 252,
-     "width": 78,
-     "height": 43,
+     "x": 618,
+     "y": 272,
+     "width": 85,
+     "height": 42,
      "anchor": [
-      39,
-      36
+      43,
+      35
      ]
     },
     {
      "id": 21,
      "kind": "tuft",
      "seed": 212,
-     "x": 755,
-     "y": 169,
-     "width": 69,
-     "height": 66,
+     "x": 1233,
+     "y": 175,
+     "width": 64,
+     "height": 67,
      "anchor": [
-      36,
-      59
+      32,
+      60
      ]
     },
     {
      "id": 22,
      "kind": "sapling",
      "seed": 101,
-     "x": 98,
+     "x": 301,
      "y": 4,
      "width": 111,
      "height": 141,
@@ -586,7 +586,7 @@
      "id": 23,
      "kind": "sapling",
      "seed": 138,
-     "x": 213,
+     "x": 629,
      "y": 4,
      "width": 90,
      "height": 127,
@@ -599,7 +599,7 @@
      "id": 24,
      "kind": "sapling",
      "seed": 175,
-     "x": 4,
+     "x": 207,
      "y": 4,
      "width": 90,
      "height": 161,
@@ -607,14 +607,53 @@
       44,
       144
      ]
+    },
+    {
+     "id": 25,
+     "kind": "bramble",
+     "seed": 101,
+     "x": 416,
+     "y": 4,
+     "width": 209,
+     "height": 139,
+     "anchor": [
+      108,
+      127
+     ]
+    },
+    {
+     "id": 26,
+     "kind": "bramble",
+     "seed": 138,
+     "x": 4,
+     "y": 4,
+     "width": 199,
+     "height": 167,
+     "anchor": [
+      95,
+      155
+     ]
+    },
+    {
+     "id": 27,
+     "kind": "bramble",
+     "seed": 175,
+     "x": 723,
+     "y": 4,
+     "width": 207,
+     "height": 111,
+     "anchor": [
+      104,
+      98
+     ]
     }
    ]
   },
   {
    "path": "rocks.webp",
-   "sha256": "88fcf2cc4fb692fc44896a77089ce76aae189ffc7f6616a442e46c3008f672f1",
-   "bytes": 27176,
-   "width": 939,
+   "sha256": "25047545794397e76d77e8d773827d65a350e9a2b9e2777d9e588c962f9ae59a",
+   "bytes": 27648,
+   "width": 953,
    "height": 140,
    "decodeLimit": 512,
    "role": "rocks",
@@ -623,12 +662,12 @@
      "id": 0,
      "kind": "mossrock",
      "seed": 101,
-     "x": 250,
+     "x": 253,
      "y": 4,
-     "width": 128,
+     "width": 130,
      "height": 97,
      "anchor": [
-      66,
+      67,
       82
      ]
     },
@@ -636,9 +675,9 @@
      "id": 1,
      "kind": "mossrock",
      "seed": 138,
-     "x": 115,
+     "x": 116,
      "y": 4,
-     "width": 131,
+     "width": 133,
      "height": 115,
      "anchor": [
       64,
@@ -649,9 +688,9 @@
      "id": 2,
      "kind": "mossrock",
      "seed": 175,
-     "x": 382,
+     "x": 387,
      "y": 4,
-     "width": 124,
+     "width": 128,
      "height": 88,
      "anchor": [
       63,
@@ -662,7 +701,7 @@
      "id": 3,
      "kind": "mossrock",
      "seed": 212,
-     "x": 510,
+     "x": 519,
      "y": 4,
      "width": 135,
      "height": 88,
@@ -677,7 +716,7 @@
      "seed": 249,
      "x": 4,
      "y": 4,
-     "width": 107,
+     "width": 108,
      "height": 132,
      "anchor": [
       41,
@@ -688,7 +727,7 @@
      "id": 5,
      "kind": "rocks",
      "seed": 101,
-     "x": 837,
+     "x": 851,
      "y": 4,
      "width": 98,
      "height": 53,
@@ -701,9 +740,9 @@
      "id": 6,
      "kind": "rocks",
      "seed": 138,
-     "x": 649,
+     "x": 658,
      "y": 4,
-     "width": 93,
+     "width": 97,
      "height": 63,
      "anchor": [
       46,
@@ -714,12 +753,12 @@
      "id": 7,
      "kind": "rocks",
      "seed": 175,
-     "x": 746,
+     "x": 759,
      "y": 4,
-     "width": 87,
+     "width": 88,
      "height": 54,
      "anchor": [
-      46,
+      47,
       40
      ]
     }
@@ -727,9 +766,9 @@
   },
   {
    "path": "accents.webp",
-   "sha256": "941f82080842ccc179f2439e0b62c79cd1431fafad374d59b5bef1c1fd29a8a6",
-   "bytes": 35574,
-   "width": 1233,
+   "sha256": "0956ed094da594dda1c6bf53790bf9a2f2ced98accb2958d1789b36664055476",
+   "bytes": 35790,
+   "width": 1235,
    "height": 127,
    "decodeLimit": 512,
    "role": "accents",
@@ -738,7 +777,7 @@
      "id": 0,
      "kind": "log",
      "seed": 101,
-     "x": 343,
+     "x": 344,
      "y": 4,
      "width": 210,
      "height": 100,
@@ -751,7 +790,7 @@
      "id": 1,
      "kind": "log",
      "seed": 138,
-     "x": 112,
+     "x": 113,
      "y": 4,
      "width": 227,
      "height": 113,
@@ -764,7 +803,7 @@
      "id": 2,
      "kind": "log",
      "seed": 175,
-     "x": 557,
+     "x": 558,
      "y": 4,
      "width": 188,
      "height": 95,
@@ -777,12 +816,12 @@
      "id": 3,
      "kind": "stump",
      "seed": 101,
-     "x": 749,
+     "x": 750,
      "y": 4,
-     "width": 108,
+     "width": 109,
      "height": 81,
      "anchor": [
-      54,
+      55,
       57
      ]
     },
@@ -792,10 +831,10 @@
      "seed": 138,
      "x": 4,
      "y": 4,
-     "width": 104,
+     "width": 105,
      "height": 119,
      "anchor": [
-      49,
+      50,
       93
      ]
     },
@@ -803,7 +842,7 @@
      "id": 5,
      "kind": "litter",
      "seed": 101,
-     "x": 1137,
+     "x": 1139,
      "y": 4,
      "width": 92,
      "height": 45,
@@ -816,7 +855,7 @@
      "id": 6,
      "kind": "litter",
      "seed": 138,
-     "x": 861,
+     "x": 863,
      "y": 4,
      "width": 85,
      "height": 48,
@@ -829,7 +868,7 @@
      "id": 7,
      "kind": "litter",
      "seed": 175,
-     "x": 950,
+     "x": 952,
      "y": 4,
      "width": 90,
      "height": 48,
@@ -842,7 +881,7 @@
      "id": 8,
      "kind": "litter",
      "seed": 212,
-     "x": 1044,
+     "x": 1046,
      "y": 4,
      "width": 89,
      "height": 46,
